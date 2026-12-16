@@ -450,6 +450,21 @@ examSeries.map(exam => `
     </button>
 </div>
 `).join("");
+    
+document.querySelectorAll("button").forEach(btn => {
+    if (
+        btn.textContent.trim() === "Coming Soon" &&
+        btn.parentElement.textContent.includes("RMLIMS")
+    ) {
+        btn.textContent = "Start Test";
+        btn.disabled = false;
+        btn.style.background = "#16a34a";
+        btn.onclick = function () {
+            window.location.href = "rml-test.html";
+        };
+    }
+});
+
 
 document.querySelector("nav").insertAdjacentHTML(
 "beforeend",
