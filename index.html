@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allied Health Care Academy</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f6fc;
+    color: #18334d;
+}
+
+header {
+    background: #073b65;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 10px;
+}
+
+nav {
+    background: #052b4b;
+    padding: 16px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    margin: 8px 15px;
+}
+
+nav a:hover {
+    color: #70e1ff;
+}
+
+.hero {
+    background: linear-gradient(135deg, #075985, #0891b2);
+    color: white;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 36px;
+}
+
+.button {
+    display: inline-block;
+    background: white;
+    color: #075985;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+section {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+section h2 {
+    text-align: center;
+    color: #073b65;
+}
+
+.courses {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border-top: 4px solid #0891b2;
+    box-shadow: 0 4px 15px #00000012;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #075985;
+}
+
+.about {
+    text-align: center;
+    line-height: 1.8;
+}
+
+footer {
+    background: #052b4b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Allied Health Care Academy</h1>
+    <p>Learn Today. Care Tomorrow.</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#courses">Courses</a>
+    <a href="#videos">Video Classes</a>
+    <a href="#notes">Study Material</a>
+    <a href="#test">Online Test</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+    <h2>Welcome to Allied Health Care Academy</h2>
+    <p>Your Learning Platform for Allied Health Sciences</p>
+    <p>Operation Theatre | Anaesthesia | Medical Education</p>
+    <a class="button" href="#courses">Explore Courses</a>
+</div>
+
+<section id="courses">
+    <h2>Our Courses</h2>
+
+    <div class="courses">
+
+        <div class="card">
+            <h3>Human Anatomy</h3>
+            <p>Learn the structure of the human body.</p>
+        </div>
+
+        <div class="card">
+            <h3>Human Physiology</h3>
+            <p>Understand the functions of human body systems.</p>
+        </div>
+
+        <div class="card">
+            <h3>Operation Theatre Technology</h3>
+            <p>Learn OT equipment, procedures and patient safety.</p>
+        </div>
+
+        <div class="card">
+            <h3>Anaesthesia Technology</h3>
+            <p>Learn anaesthesia machines, drugs and breathing circuits.</p>
+        </div>
+
+        <div class="card">
+            <h3>Surgical Instruments</h3>
+            <p>Identification and uses of surgical instruments.</p>
+        </div>
+
+        <div class="card">
+            <h3>Infection Control</h3>
+            <p>Sterilization, disinfection and hospital safety.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="about" class="about">
+    <h2>About Our Academy</h2>
+    <p>Allied Health Care Academy is an educational platform
+    dedicated to Allied Health Science students.</p>
+    <p>Our aim is to provide simple, practical and
+    quality medical education.</p>
+</section>
+
+<section>
+    <h2>Student Learning Zone</h2>
+
+    <div class="courses">
+
+        <div class="card" id="videos">
+            <h3>Video Classes</h3>
+            <p>Educational video lectures.</p>
+            <p>Coming Soon</p>
+        </div>
+
+        <div class="card" id="notes">
+            <h3>Study Material</h3>
+            <p>PDF notes, presentations and model papers.</p>
+            <p>Coming Soon</p>
+        </div>
+
+        <div class="card" id="test">
+            <h3>Online MCQ Test</h3>
+            <p>Practice questions and prepare for examinations.</p>
+            <p>Coming Soon</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact" class="about">
+    <h2>Contact Us</h2>
+    <p>Allied Health Care Academy</p>
+    <p>Chandan Singh</p>s
+    <p>Contact details will be added soon.</p>
+</section>
+
+<footer>
+    <p>Allied Health Care Academy</p>
+    <p>Designed for Allied Health Science Students</p>
+    <p>&copy; 2026 All Rights Reserved.</p>
+</footer>
+
+<script>
+const questions = [
+{
+    q: "How many bones are present in the adult human body?",
+    options: ["200", "206", "212", "208"],
+    answer: 1
+},
+{
+    q: "Which is the largest bone in the human body?",
+    options: ["Tibia", "Humerus", "Femur", "Radius"],
+    answer: 2
+},
+{
+    q: "Which chamber pumps blood into the aorta?",
+    options: ["Right atrium", "Left atrium", "Right ventricle", "Left ventricle"],
+    answer: 3
+},
+{
+    q: "Which instrument measures blood pressure?",
+    options: ["Sphygmomanometer", "Thermometer", "Spirometer", "Laryngoscope"],
+    answer: 0
+},
+{
+    q: "An autoclave sterilizes instruments using:",
+    options: ["Dry heat", "Steam under pressure", "UV radiation", "Alcohol"],
+    answer: 1
+},
+{
+    q: "Which instrument is used to visualize the glottis during intubation?",
+    options: ["Stethoscope", "Otoscope", "Laryngoscope", "Endoscope"],
+    answer: 2
+},
+{
+    q: "Which device measures peripheral oxygen saturation?",
+    options: ["ECG", "Capnograph", "Thermometer", "Pulse oximeter"],
+    answer: 3
+},
+{
+    q: "Which is an inhalational anaesthetic agent?",
+    options: ["Sevoflurane", "Propofol", "Ketamine", "Thiopentone"],
+    answer: 0
+},
+{
+    q: "Soda lime is used to absorb:",
+    options: ["Oxygen", "Carbon dioxide", "Nitrogen", "Helium"],
+    answer: 1
+},
+{
+    q: "Normal resting respiratory rate in adults is:",
+    options: ["5-8/min", "25-35/min", "12-20/min", "35-40/min"],
+    answer: 2
+}
+];
+
+const testBox = document.getElementById("test");
+
+testBox.innerHTML = `
+<h3>Online MCQ Test</h3>
+<p>10 Questions | 10 Marks</p>
+<button onclick="startTest()" style="
+background:#075985;color:white;padding:12px 20px;
+border:0;border-radius:8px;cursor:pointer;">
+Start Test
+</button>
+`;
+
+const quiz = document.createElement("section");
+quiz.id = "quizArea";
+quiz.style.display = "none";
+quiz.style.background = "white";
+quiz.style.borderRadius = "12px";
+
+testBox.closest("section").after(quiz);
+
+function startTest() {
+    quiz.style.display = "block";
+
+    quiz.innerHTML = `
+    <h2>Allied Health Care Academy</h2>
+    <h3 style="text-align:center">
+    Anatomy & OT Technology - Demo Test
+    </h3>
+    <p style="text-align:center">
+    Total Questions: 10 | Total Marks: 10
+    </p>
+    <form id="quizForm"></form>
+    <div id="result"></div>
+    `;
+
+    const form = document.getElementById("quizForm");
+
+    questions.forEach((item, i) => {
+        const box = document.createElement("div");
+        box.style.cssText =
+        "padding:20px;margin:15px 0;background:#f0f6fc;border-radius:10px;";
+
+        box.innerHTML = `
+        <h3>Q${i+1}. ${item.q}</h3>
+        ${item.options.map((option,j) => `
+        <label style="display:block;padding:10px;cursor:pointer;">
+        <input type="radio" name="q${i}" value="${j}">
+        ${option}
+        </label>
+        `).join("")}
+        <div id="feedback${i}"></div>
+        `;
+
+        form.appendChild(box);
+    });
+
+    form.insertAdjacentHTML("beforeend", `
+    <button type="button" onclick="submitTest()" style="
+    background:#075985;color:white;padding:15px 25px;
+    border:0;border-radius:8px;cursor:pointer;">
+    Submit Test
+    </button>
+    `);
+
+    quiz.scrollIntoView({behavior:"smooth"});
+}
+
+function submitTest() {
+    let score = 0;
+    let attempted = 0;
+
+    questions.forEach((item,i) => {
+        const selected = document.querySelector(
+        'input[name="q'+i+'"]:checked');
+
+        const feedback = document.getElementById("feedback"+i);
+
+        if(selected) attempted++;
+
+        if(selected && Number(selected.value) === item.answer) {
+            score++;
+            feedback.innerHTML =
+            '<p style="color:green">Correct Answer!</p>';
+        } else {
+            feedback.innerHTML =
+            '<p style="color:#b91c1c">Correct answer: '
+            + item.options[item.answer] + '</p>';
+        }
+    });
+
+    document.getElementById("result").innerHTML = `
+    <div style="background:#eaf4ff;padding:25px;
+    margin-top:25px;border-radius:12px;text-align:center;">
+        <h2>Your Test Result</h2>
+        <h1>${score} / 10</h1>
+        <h3>Percentage: ${score*10}%</h3>
+        <p>Attempted: ${attempted}</p>
+        <p>Correct: ${score}</p>
+        <p>Incorrect: ${attempted-score}</p>
+        <p>Unattempted: ${10-attempted}</p>
+        <button onclick="startTest()" style="
+        background:#075985;color:white;padding:12px 20px;
+        border:0;border-radius:8px;cursor:pointer;">
+        Try Again
+        </button>
+    </div>
+    `;
+
+    document.getElementById("result").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+</script>
+
+<section id="mockseries">
+<h2>OT & Anaesthesia Mock Test Series</h2>
+<p style="text-align:center;">
+Prepare for Government Recruitment Exams
+</p>
+
+<div class="courses" id="mockCards"></div>
+
+<div class="card" style="margin-top:25px;text-align:center;">
+<h2>All Exam Combo Pack</h2>
+<p>AIIMS + SGPGI + KGMU + RMLIMS</p>
+<p>4 Mock Tests | 400 MCQs</p>
+<h2 style="color:#078344;">₹149</h2>
+<p>Coming Soon</p>
+</div>
+
+<p style="text-align:center;color:#64748b;">
+Independent practice tests for exam preparation.
+</p>
+</section>
+
+<script>
+const examSeries = [
+    {name:"AIIMS CRE",technical:80,nontechnical:20,price:99},
+    {name:"SGPGI",technical:60,nontechnical:40,price:99},
+    {name:"KGMU",technical:60,nontechnical:40,price:99},
+    {name:"RMLIMS",technical:60,nontechnical:40,price:99}
+];
+
+document.getElementById("mockCards").innerHTML =
+examSeries.map(exam => `
+<div class="card">
+    <p style="color:#0891b2;font-weight:bold;">
+    MOCK TEST - SET 01
+    </p>
+    <h3>${exam.name}</h3>
+    <p>Total Questions: 100</p>
+    <p>Technical MCQs: ${exam.technical}</p>
+    <p>Non-Technical MCQs: ${exam.nontechnical}</p>
+    <hr>
+    <p>Exam Level Practice</p>
+    <p>Detailed Answer Explanations</p>
+    <p>Instant Result & Analysis</p>
+    <h2 style="color:#078344;">₹${exam.price}</h2>
+    <button disabled style="
+        background:#075985;
+        color:white;
+        padding:12px;
+        border:0;
+        border-radius:8px;
+        width:100%;">
+        Coming Soon
+    </button>
+</div>
+`).join("");
+
+document.querySelector("nav").insertAdjacentHTML(
+"beforeend",
+'<a href="#mockseries">Mock Test Series</a>'
+);
+</script>
+
+</body>
+</html>
