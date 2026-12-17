@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Student Portal | Allied Health Care Academy</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#f0f6fc;
+  font-family:Arial,sans-serif;
+  color:#18334d;
+}
+header{
+  background:#073b65;
+  color:white;
+  text-align:center;
+  padding:25px;
+}
+main{
+  max-width:480px;
+  margin:30px auto;
+  padding:16px;
+}
+.card{
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 4px 15px #00000012;
+  margin-bottom:20px;
+}
+h2{
+  color:#073b65;
+  text-align:center;
+}
+label{
+  display:block;
+  margin-top:12px;
+  font-weight:bold;
+}
+input{
+  width:100%;
+  padding:13px;
+  border:1px solid #cbd5e1;
+  border-radius:7px;
+  margin-top:6px;
+}
+button,.btn{
+  display:block;
+  width:100%;
+  padding:14px;
+  background:#075985;
+  color:white;
+  border:0;
+  border-radius:8px;
+  margin-top:15px;
+  cursor:pointer;
+  text-align:center;
+  text-decoration:none;
+  font-size:16px;
+}
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+.whatsapp{background:#15803d}
+[hidden]{display:none!important}
+#status{
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+footer{
+  text-align:center;
+  padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Allied Health Care Academy</h1>
+<p>Student Registration & Login</p>
+<a href="index.html" style="color:white">
+Back to Home
+</a>
+</header>
+
+<main>
+
+<p id="status" role="status" aria-live="polite">
+Checking availability...
+</p>
+
+<a id="whatsapp" class="btn whatsapp"
+target="_blank" rel="noopener noreferrer" hidden>
+Verify on WhatsApp
+</a>
+
+<div class="card" id="registerCard">
+
+<h2>Create Student Account</h2>
+
+<form id="register">
+
+<label for="name">Full Name</label>
+<input id="name" name="name"
+autocomplete="name"
+minlength="2" maxlength="100" required>
+
+<label for="mobile">Mobile Number</label>
+<input id="mobile" name="mobile" type="tel"
+pattern="[6-9][0-9]{9}" maxlength="10"
+autocomplete="tel-national" required>
+
+<label for="password">Create Password</label>
+<input id="password" name="password"
+type="password" minlength="12" maxlength="128"
+autocomplete="new-password" required>
+
+<label for="confirm">Confirm Password</label>
+<input id="confirm" type="password"
+minlength="12" maxlength="128"
+autocomplete="new-password" required>
+
+<p>
+Use at least 12 characters.
+Mobile verification requires WhatsApp
+and manual admin approval.
+</p>
+
+<button disabled>Register Now</button>
+
+</form>
+</div>
+
+<div class="card" id="loginCard">
+
+<h2>Student Login</h2>
+
+<form id="login">
+
+<label for="loginMobile">Mobile Number</label>
+<input id="loginMobile" name="mobile"
+type="tel" pattern="[6-9][0-9]{9}"
+maxlength="10" autocomplete="username" required>
+
+<label for="loginPassword">Password</label>
+<input id="loginPassword" name="password"
+type="password" maxlength="128"
+autocomplete="current-password" required>
+
+<button disabled>Login</button>
+
+</form>
+</div>
+
+<div class="card" id="dashboard" hidden>
+
+<h2>Student Dashboard</h2>
+
+<p id="welcome"></p>
+<p id="studentMobile"></p>
+<p>Account Status: Approved</p>
+
+<a class="btn" href="index.html#mockseries">
+Explore Mock Tests
+</a>
+
+<a class="btn" href="index.html#notes">
+Study Materials
+</a>
+
+<p>
+Purchased content and payment history
+are not yet available.
+</p>
+
+<button id="logout">Sign Out</button>
+
+</div>
+
+</main>
+
+<footer>
+Allied Health Care Academy &copy; 2026
+</footer>
+
+<script>
+
+const API = "https://allied-health-backend.onrender.com";
+
+const el = id => document.getElementById(id);
+
+let token = null;
+let available = false;
+let busy = false;
+
+function status(message){
+  el("status").textContent = message;
+}
+
+function buttons(){
+  document.querySelectorAll("form button").forEach(b => {
+    b.disabled = !available || busy;
+  });
+}
+
+function verification(url){
+
+  const link = new URL(url);
+
+  if(
+    link.origin !== "https://wa.me" ||
+    link.pathname !== "/918112951552"
+  ){
+    throw new Error("Invalid verification link");
+  }
+
+  el("whatsapp").href = link.href;
+  el("whatsapp").hidden = false;
+
+  status(
+    "Send the verification message from your registered mobile number. Wait for admin approval."
+  );
+}
+
+async function request(path,body){
+
+  const response = await fetch(API + path,{
+
+    method:body ? "POST" : "GET",
+
+    cache:"no-store",
+
+    headers:{
+      ...(body ? {"Content-Type":"application/json"} : {}),
+      ...(token ? {"Authorization":"Bearer "+token} : {})
+    },
+
+    ...(body ? {body:JSON.stringify(body)} : {})
+
+  });
+
+  const data = await response.json().catch(()=>({}));
+
+  if(!response.ok){
+    throw new Error(
+      data.message ||
+      "Request failed. Please try again."
+    );
+  }
+
+  return data;
+}
+
+async function initialize(){
+
+  try{
+
+    const config = await request("/student-config");
+
+    available = config.registrationEnabled === true;
+
+    status(
+      available
+      ? "Register or log in to continue."
+      : "Student registration is not open yet."
+    );
+
+  }catch{
+
+    status("Student portal is currently unavailable.");
+
+  }
+
+  buttons();
+}
+
+el("register").addEventListener("submit",async e=>{
+
+  e.preventDefault();
+
+  if(!available || busy)return;
+
+  if(el("password").value !== el("confirm").value){
+
+    status("Passwords do not match.");
+    return;
+
+  }
+
+  busy = true;
+  buttons();
+
+  el("whatsapp").hidden = true;
+
+  status("Creating your account...");
+
+  try{
+
+    const data = await request("/students/register",{
+
+      name:el("name").value.trim(),
+      mobile:el("mobile").value,
+      password:el("password").value
+
+    });
+
+    if(!data.success){
+      throw new Error("Registration failed");
+    }
+
+    verification(data.whatsapp);
+
+    e.target.reset();
+
+  }catch(error){
+
+    status(error.message);
+
+  }finally{
+
+    busy = false;
+    buttons();
+
+  }
+
+});
+
+el("login").addEventListener("submit",async e=>{
+
+  e.preventDefault();
+
+  if(!available || busy)return;
+
+  busy = true;
+  buttons();
+
+  el("whatsapp").hidden = true;
+
+  status("Signing in...");
+
+  try{
+
+    const data = await request("/students/login",{
+
+      mobile:el("loginMobile").value,
+      password:el("loginPassword").value
+
+    });
+
+    if(data.pending){
+
+      verification(data.whatsapp);
+      return;
+
+    }
+
+    if(!data.success || !data.token){
+
+      throw new Error("Login failed");
+
+    }
+
+    token = data.token;
+
+    const profile = await request("/students/me");
+
+    if(!profile.success){
+
+      throw new Error("Profile unavailable");
+
+    }
+
+    el("welcome").textContent =
+      "Welcome, " + profile.student.full_name;
+
+    el("studentMobile").textContent =
+      "Mobile: " + profile.student.mobile;
+
+    el("registerCard").hidden = true;
+    el("loginCard").hidden = true;
+    el("dashboard").hidden = false;
+
+    status("Login successful.");
+
+  }catch(error){
+
+    token = null;
+    status(error.message);
+
+  }finally{
+
+    el("loginPassword").value = "";
+    busy = false;
+    buttons();
+
+  }
+
+});
+
+el("logout").addEventListener("click",()=>{
+
+  token = null;
+
+  el("welcome").textContent = "";
+  el("studentMobile").textContent = "";
+
+  el("dashboard").hidden = true;
+  el("registerCard").hidden = false;
+  el("loginCard").hidden = false;
+
+  status("Signed out of this page.");
+
+});
+
+initialize();
+
+</script>
+
+</body>
+</html>
