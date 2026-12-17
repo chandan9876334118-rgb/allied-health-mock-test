@@ -472,5 +472,53 @@ document.querySelector("nav").insertAdjacentHTML(
 );
 </script>
 
+<section id="payment-demo">
+<div class="card" style="text-align:center">
+<h2>Razorpay Demo Payment</h2>
+<p>Test mode only — no real purchase or paid access.</p>
+<button id="demoPay" style="background:#075985;color:white;padding:14px 25px;border:0;border-radius:8px;cursor:pointer">Pay ₹99 (Test)</button>
+<p id="demoPayStatus" role="status" aria-live="polite"></p>
+</div>
+</section>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+(() => {
+ const api = "https://allied-health-backend.onrender.com";
+ const button = document.getElementById("demoPay");
+ const status = document.getElementById("demoPayStatus");
+ async function post(path, body) {
+   const response = await fetch(api + path, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+   const data = await response.json();
+   if (!response.ok || !data.success) throw new Error(data.message || "Request failed");
+   return data;
+ }
+ button.addEventListener("click", async () => {
+   button.disabled = true;
+   status.textContent = "Creating test order. Please wait...";
+   try {
+     const order = await post("/create-order", {productId:"demo-test"});
+     if (!order.keyId || !order.keyId.startsWith("rzp_test_") || order.amount !== 9900 || order.currency !== "INR" || !order.orderId) throw new Error("Unexpected test order details");
+     const checkout = new Razorpay({
+       key:order.keyId, amount:order.amount, currency:order.currency,
+       order_id:order.orderId, name:"Allied Health Care Academy", description:"Demo payment only",
+       handler:async function(payment) {
+         status.textContent = "Verifying test payment...";
+         try {
+           if (payment.razorpay_order_id !== order.orderId) throw new Error("Order mismatch");
+           await post("/verify-payment", payment);
+           status.textContent = "Test payment verified successfully.";
+         } catch(e) { status.textContent = "Verification not confirmed: " + e.message; }
+         finally { button.disabled = false; }
+       },
+       modal:{ondismiss:function(){button.disabled=false;status.textContent="Checkout closed.";}}
+     });
+     checkout.on("payment.failed", function(){status.textContent="Test payment failed. You may retry or close checkout.";});
+     status.textContent = "Test checkout opened.";
+     checkout.open();
+   } catch(e) {status.textContent = "Unable to start test payment: " + e.message;button.disabled=false;}
+ });
+})();
+</script>
+
 </body>
 </html>
