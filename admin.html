@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Admin Panel | Allied Health Care Academy</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f0f6fc;
+  color:#18334d;
+}
+header{
+  background:#073b65;
+  color:white;
+  text-align:center;
+  padding:25px;
+}
+main{
+  max-width:500px;
+  margin:30px auto;
+  padding:16px;
+}
+.card{
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 4px 15px #00000012;
+}
+h2{
+  color:#073b65;
+  text-align:center;
+}
+label{
+  display:block;
+  margin-top:16px;
+  font-weight:bold;
+}
+input{
+  width:100%;
+  padding:13px;
+  margin-top:7px;
+  border:1px solid #cbd5e1;
+  border-radius:7px;
+  font-size:16px;
+}
+button{
+  width:100%;
+  padding:14px;
+  margin-top:18px;
+  border:0;
+  border-radius:8px;
+  background:#15803d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+#status{
+  text-align:center;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+footer{
+  text-align:center;
+  padding:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Allied Health Care Academy</h1>
+<p>Administrator Panel</p>
+</header>
+
+<main>
+<div class="card">
+<h2>Student Approval</h2>
+<form id="approvalForm">
+
+<label for="adminToken">Admin Security Token</label>
+<input id="adminToken"
+type="password"
+minlength="32"
+autocomplete="off"
+required>
+
+<label for="mobile">Student Mobile Number</label>
+<input id="mobile"
+type="tel"
+pattern="[6-9][0-9]{9}"
+maxlength="10"
+required>
+
+<label for="code">WhatsApp Verification Code</label>
+<input id="code"
+type="text"
+pattern="[a-f0-9]{24}"
+maxlength="24"
+autocomplete="off"
+required>
+
+<p>
+Verify that the WhatsApp sender's number
+matches the registered mobile number
+before approving the student.
+</p>
+
+<button id="approveButton" type="submit">
+Approve Student
+</button>
+
+</form>
+
+<p id="status" role="status" aria-live="polite"></p>
+
+</div>
+</main>
+
+<footer>
+Allied Health Care Academy &copy; 2026
+</footer>
+
+<script>
+const API =
+"https://allied-health-backend.onrender.com";
+
+const el = id => document.getElementById(id);
+
+el("approvalForm").addEventListener(
+"submit", async event => {
+
+event.preventDefault();
+
+const mobile = el("mobile").value.trim();
+const code = el("code").value.trim();
+const token = el("adminToken").value;
+
+if(!confirm("Approve student " + mobile + "?")){
+  return;
+}
+
+el("approveButton").disabled = true;
+el("status").style.color = "#18334d";
+el("status").textContent = "Processing approval...";
+
+try{
+
+const response = await fetch(
+API + "/students/admin/approve",
+{
+method:"POST",
+cache:"no-store",
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer " + token
+},
+body:JSON.stringify({mobile,code})
+}
+);
+
+const data = await response.json().catch(()=>({}));
+
+if(response.status === 401){
+throw new Error("Invalid Admin Security Token.");
+}
+
+if(response.status === 503){
+throw new Error("Student registration is currently disabled or the database is unavailable.");
+}
+
+if(!response.ok){
+throw new Error("Approval request failed.");
+}
+
+if(!data.success){
+throw new Error("Incorrect verification code, student not found, or already approved.");
+}
+
+el("status").style.color = "#15803d";
+el("status").textContent =
+"Student approved successfully!";
+
+el("mobile").value = "";
+el("code").value = "";
+
+}catch(error){
+
+el("status").style.color = "#b91c1c";
+el("status").textContent = error.message;
+
+}finally{
+
+el("adminToken").value = "";
+el("approveButton").disabled = false;
+
+}
+
+});
+</script>
+</body>
+</html>
