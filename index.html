@@ -521,5 +521,20 @@ document.querySelector("nav").insertAdjacentHTML(
 })();
 </script>
 
+<script>
+document.querySelectorAll("#mockCards .card").forEach(card => {
+    if (card.querySelector("h3").textContent.trim() === "AIIMS CRE") {
+        const btn = card.querySelector("button");
+        btn.disabled = false;
+        btn.textContent = "Start Test - Free Preview";
+        btn.style.background = "#16a34a";
+        card.querySelector("h2").textContent = "Free Preview";
+        btn.onclick = function () {
+            window.location.href = "aiims-test.html";
+        };
+    }
+});
+</script>
+
 </body>
 </html>
