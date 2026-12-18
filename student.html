@@ -233,6 +233,7 @@ Buy Full Mock Test - ₹99
 role="status" aria-live="polite">
 Checking payment availability...
 </p>
+<button type="button" id="aiimsRefresh">Check Payment Status</button>
 
 </div>
 
@@ -514,288 +515,124 @@ el("logout").addEventListener("click",()=>{
 });
 
 async function checkAiimsPayment(){
-
-  const btn = el("aiimsBuy");
-  const msg = el("aiimsPaymentStatus");
-  const session = token;
-
-  btn.disabled = true;
-
+  const btn=el("aiimsBuy"), msg=el("aiimsPaymentStatus"), session=token;
+  btn.disabled=true;
+  btn.textContent="Buy Full Mock Test - ₹99";
   if(!session)return;
-
-  btn.textContent =
-    "Buy Full Mock Test - ₹99";
-
-  msg.textContent =
-    "Checking payment status...";
-
+  msg.textContent="Checking payment status...";
   try{
-
-    const data =
-      await request("/students/aiims/access");
-
-    if(token !== session)return;
-
-    if(data.mode !== "live"){
-
-      msg.textContent =
-        "Live payments are not enabled.";
-
-      return;
-    }
-
-    if(data.purchased === true){
-
-      btn.textContent =
-        "Payment Completed";
-
-      msg.textContent =
-        "Your purchase has been verified.";
-
-    }else if(data.liveEnabled === true){
-
-      if(typeof Razorpay !== "function"){
-
-        msg.textContent =
-          "Payment service unavailable. Please refresh.";
-
+    const data=await request("/students/aiims/access");
+    if(token!==session)return;
+    if(data.purchased===true){
+      btn.textContent="Start Mock Test";
+      btn.disabled=false;
+      msg.textContent="Payment verified. Your full test is available.";
+    }else if(data.pending===true){
+      msg.textContent="Payment pending. Check status again before paying.";
+    }else if(data.mode==="live" && data.liveEnabled===true){
+      if(typeof Razorpay!=="function"){
+        msg.textContent="Payment service unavailable. Please refresh.";
         return;
       }
-
-      btn.disabled = false;
-
-      msg.textContent =
-        "Secure payment via Razorpay.";
-
+      btn.disabled=false;
+      msg.textContent="Secure ₹99 payment via Razorpay.";
     }else{
-
-      msg.textContent =
-        "Payments are not open yet.";
-
+      msg.textContent="Live payments are not enabled.";
     }
-
   }catch(error){
-
-    if(token === session){
-
-      msg.textContent = error.message;
-
-    }
-
+    if(token===session)msg.textContent="Could not check status. Please try again.";
   }
-
 }
-
-el("aiimsBuy").addEventListener(
-"click",async ()=>{
-
+el("aiimsRefresh").addEventListener("click",checkAiimsPayment);
+async function openPaidTest(session){
+  const response=await fetch(API+"/students/aiims/test",{
+    headers:{Authorization:"Bearer "+session},
+    cache:"no-store"
+  });
+  if(!response.ok || token!==session)throw new Error("Test access could not be verified.");
+  if(!(response.headers.get("Content-Type")||"").startsWith("text/html"))
+    throw new Error("Test unavailable.");
+  const html=await response.text();
+  if(token!==session)return;
+  const url=URL.createObjectURL(new Blob([html],{type:"text/html;charset=UTF-8"}));
+  location.assign(url);
+}
+el("aiimsBuy").addEventListener("click",async()=>{
   if(!token || el("aiimsBuy").disabled)return;
-
-  const btn = el("aiimsBuy");
-  const msg = el("aiimsPaymentStatus");
-  const session = token;
-
-  btn.disabled = true;
-  el("logout").disabled = true;
-
-  msg.textContent =
-    "Creating secure payment order...";
-
+  const btn=el("aiimsBuy"),msg=el("aiimsPaymentStatus"),session=token;
+  btn.disabled=true;
+  el("aiimsRefresh").disabled=true;
+  el("logout").disabled=true;
+  let checkoutOpen=false;
   try{
-
-    const access =
-      await request("/students/aiims/access");
-
-    if(token !== session){
-
-      throw new Error("Session changed");
-
-    }
-
-    if(access.mode !== "live"){
-
-      throw new Error(
-        "Live payments are not enabled"
-      );
-
-    }
-
-    if(access.purchased === true){
-
-      await checkAiimsPayment();
-
-      el("logout").disabled = false;
-
+    const access=await request("/students/aiims/access");
+    if(token!==session)throw new Error("Session changed");
+    if(access.purchased===true){
+      msg.textContent="Opening your mock test...";
+      await openPaidTest(session);
       return;
-
     }
-
-    if(access.liveEnabled !== true){
-
-      throw new Error(
-        "Payments are not open yet"
-      );
-
-    }
-
-    const order =
-      await request("/students/aiims/order",{});
-
-    if(order.purchased === true){
-
-      await checkAiimsPayment();
-
-      el("logout").disabled = false;
-
+    if(access.pending || access.mode!=="live" || access.liveEnabled!==true)
+      throw new Error("Payment not available or pending. Check status.");
+    const order=await request("/students/aiims/order",{});
+    if(order.purchased===true){
+      await openPaidTest(session);
       return;
-
     }
-
-    if(
-      token !== session ||
-      typeof order.keyId !== "string" ||
-      !order.keyId.startsWith("rzp_live_") ||
-      order.amount !== 9900 ||
-      order.currency !== "INR" ||
-      typeof order.orderId !== "string" ||
-      !order.orderId.startsWith("order_")
-    ){
-
-      throw new Error(
-        "Invalid live payment order"
-      );
-
-    }
-
-    let verifying = false;
-    let paymentFailed = false;
-
-    const checkout = new Razorpay({
-
-      key:order.keyId,
-
-      amount:order.amount,
-
-      currency:order.currency,
-
-      order_id:order.orderId,
-
-      name:"Allied Health Care Academy",
-
+    if(token!==session || typeof order.keyId!=="string" ||
+       !order.keyId.startsWith("rzp_live_") || order.amount!==9900 ||
+       order.currency!=="INR" || typeof order.orderId!=="string" ||
+       !order.orderId.startsWith("order_")) throw new Error("Invalid live payment order");
+    let verifying=false;
+    const release=()=>{
+      el("logout").disabled=false;
+      el("aiimsRefresh").disabled=false;
+    };
+    const checkout=new Razorpay({
+      key:order.keyId,amount:order.amount,currency:"INR",
+      order_id:order.orderId,name:"Allied Health Care Academy",
       description:"AIIMS CRE Mock Test - 01",
-
       handler:async function(payment){
-
-        verifying = true;
-
+        verifying=true;
         try{
-
-          if(
-            token !== session ||
-            payment.razorpay_order_id !==
-            order.orderId
-          ){
-
-            throw new Error(
-              "Invalid payment session"
-            );
-
-          }
-
-          msg.textContent =
-            "Verifying your payment...";
-
-          const result = await request(
-            "/students/aiims/verify",
-            {
-              razorpay_payment_id:
-                payment.razorpay_payment_id,
-
-              razorpay_order_id:
-                payment.razorpay_order_id,
-
-              razorpay_signature:
-                payment.razorpay_signature
-            }
-          );
-
-          if(
-            result.success !== true ||
-            result.purchased !== true
-          ){
-
-            throw new Error(
-              "Payment verification pending"
-            );
-
-          }
-
+          if(token!==session || payment.razorpay_order_id!==order.orderId)
+            throw new Error("Invalid payment session");
+          msg.textContent="Verifying payment...";
+          const result=await request("/students/aiims/verify",{
+            razorpay_payment_id:payment.razorpay_payment_id,
+            razorpay_order_id:payment.razorpay_order_id,
+            razorpay_signature:payment.razorpay_signature
+          });
+          if(!result.success || !result.purchased)throw new Error("Verification pending");
           await checkAiimsPayment();
-
         }catch(error){
-
-          btn.disabled = true;
-
-          msg.textContent =
-            "Payment verification pending. Contact support before paying again.";
-
-        }finally{
-
-          el("logout").disabled = false;
-
-        }
-
+          btn.disabled=true;
+          msg.textContent="Verification pending. Check payment status before paying again.";
+        }finally{release();}
       },
-
-      modal:{
-
-        ondismiss:function(){
-
-          if(!verifying){
-
-            el("logout").disabled = false;
-
-            btn.disabled = true;
-
-            msg.textContent = paymentFailed
-              ? "Payment failed or pending. Contact support before retrying."
-              : "Checkout closed. If money was deducted, contact support before paying again.";
-
-          }
-
+      modal:{ondismiss:function(){
+        if(!verifying){
+          release();
+          btn.disabled=true;
+          msg.textContent="Checkout closed. Check payment status before retrying.";
         }
-
-      },
-
-      theme:{
-        color:"#075985"
-      }
-
+      }},
+      theme:{color:"#075985"}
     });
-
     checkout.on("payment.failed",function(){
-
-      paymentFailed = true;
-
-      msg.textContent =
-        "Payment failed or pending. Check payment status.";
-
+      msg.textContent="Payment failed or pending. Check payment status before retrying.";
     });
-
     checkout.open();
-
+    checkoutOpen=true;
   }catch(error){
-
-    msg.textContent = error.message;
-
-    btn.disabled = true;
-
-    el("logout").disabled = false;
-
+    msg.textContent=error.message;
+  }finally{
+    if(!checkoutOpen){
+      el("logout").disabled=false;
+      el("aiimsRefresh").disabled=false;
+    }
   }
-
 });
-
 initialize();
 
 </script>
