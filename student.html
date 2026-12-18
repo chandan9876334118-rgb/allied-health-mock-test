@@ -5,27 +5,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
+
 <title>Student Portal | Allied Health Care Academy</title>
 
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   background:#f0f6fc;
   font-family:Arial,sans-serif;
   color:#18334d;
 }
+
 header{
   background:#073b65;
   color:white;
   text-align:center;
   padding:25px;
 }
+
 main{
   max-width:480px;
   margin:30px auto;
   padding:16px;
 }
+
 .card{
   background:white;
   padding:25px;
@@ -33,15 +38,18 @@ main{
   box-shadow:0 4px 15px #00000012;
   margin-bottom:20px;
 }
+
 h2{
   color:#073b65;
   text-align:center;
 }
+
 label{
   display:block;
   margin-top:12px;
   font-weight:bold;
 }
+
 input{
   width:100%;
   padding:13px;
@@ -49,6 +57,7 @@ input{
   border-radius:7px;
   margin-top:6px;
 }
+
 button,.btn{
   display:block;
   width:100%;
@@ -63,16 +72,34 @@ button,.btn{
   text-decoration:none;
   font-size:16px;
 }
+
 button:disabled{
   opacity:.5;
   cursor:not-allowed;
 }
-.whatsapp{background:#15803d}
-[hidden]{display:none!important}
-#status{
+
+.whatsapp{
+  background:#15803d;
+}
+
+[hidden]{
+  display:none!important;
+}
+
+#status,#aiimsPaymentStatus{
   text-align:center;
   overflow-wrap:anywhere;
 }
+
+#aiimsPayment{
+  margin-top:20px;
+  padding:18px;
+  border:1px solid #cbd5e1;
+  border-radius:10px;
+  background:#f8fafc;
+  text-align:center;
+}
+
 footer{
   text-align:center;
   padding:20px;
@@ -85,6 +112,7 @@ footer{
 <header>
 <h1>Allied Health Care Academy</h1>
 <p>Student Registration & Login</p>
+
 <a href="index.html" style="color:white">
 Back to Home
 </a>
@@ -108,21 +136,28 @@ Verify on WhatsApp
 <form id="register">
 
 <label for="name">Full Name</label>
+
 <input id="name" name="name"
 autocomplete="name"
 minlength="2" maxlength="100" required>
 
 <label for="mobile">Mobile Number</label>
-<input id="mobile" name="mobile" type="tel"
-pattern="[6-9][0-9]{9}" maxlength="10"
+
+<input id="mobile" name="mobile"
+type="tel"
+pattern="[6-9][0-9]{9}"
+maxlength="10"
 autocomplete="tel-national" required>
 
 <label for="password">Create Password</label>
+
 <input id="password" name="password"
-type="password" minlength="12" maxlength="128"
+type="password"
+minlength="12" maxlength="128"
 autocomplete="new-password" required>
 
 <label for="confirm">Confirm Password</label>
+
 <input id="confirm" type="password"
 minlength="12" maxlength="128"
 autocomplete="new-password" required>
@@ -145,13 +180,18 @@ and manual admin approval.
 <form id="login">
 
 <label for="loginMobile">Mobile Number</label>
+
 <input id="loginMobile" name="mobile"
-type="tel" pattern="[6-9][0-9]{9}"
-maxlength="10" autocomplete="username" required>
+type="tel"
+pattern="[6-9][0-9]{9}"
+maxlength="10"
+autocomplete="username" required>
 
 <label for="loginPassword">Password</label>
+
 <input id="loginPassword" name="password"
-type="password" maxlength="128"
+type="password"
+maxlength="128"
 autocomplete="current-password" required>
 
 <button disabled>Login</button>
@@ -175,12 +215,30 @@ Explore Mock Tests
 Study Materials
 </a>
 
-<p>
-Purchased content and payment history
-are not yet available.
+<div id="aiimsPayment">
+
+<h3>AIIMS CRE Mock Test - 01</h3>
+
+<p>100 Questions | 90 Minutes</p>
+
+<p>80 Technical + 20 Non-Technical</p>
+
+<h2 style="color:green;">₹99</h2>
+
+<button type="button" id="aiimsBuy" disabled>
+Buy Full Mock Test - ₹99
+</button>
+
+<p id="aiimsPaymentStatus"
+role="status" aria-live="polite">
+Checking payment availability...
 </p>
 
-<button id="logout">Sign Out</button>
+</div>
+
+<button id="logout" type="button">
+Sign Out
+</button>
 
 </div>
 
@@ -190,9 +248,12 @@ are not yet available.
 Allied Health Care Academy &copy; 2026
 </footer>
 
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
 <script>
 
-const API = "https://allied-health-backend.onrender.com";
+const API =
+"https://allied-health-backend.onrender.com";
 
 const el = id => document.getElementById(id);
 
@@ -205,7 +266,8 @@ function status(message){
 }
 
 function buttons(){
-  document.querySelectorAll("form button").forEach(b => {
+  document.querySelectorAll("form button")
+  .forEach(b => {
     b.disabled = !available || busy;
   });
 }
@@ -238,15 +300,22 @@ async function request(path,body){
     cache:"no-store",
 
     headers:{
-      ...(body ? {"Content-Type":"application/json"} : {}),
-      ...(token ? {"Authorization":"Bearer "+token} : {})
+      ...(body
+        ? {"Content-Type":"application/json"}
+        : {}),
+      ...(token
+        ? {"Authorization":"Bearer "+token}
+        : {})
     },
 
-    ...(body ? {body:JSON.stringify(body)} : {})
+    ...(body
+      ? {body:JSON.stringify(body)}
+      : {})
 
   });
 
-  const data = await response.json().catch(()=>({}));
+  const data =
+    await response.json().catch(()=>({}));
 
   if(!response.ok){
     throw new Error(
@@ -262,9 +331,11 @@ async function initialize(){
 
   try{
 
-    const config = await request("/student-config");
+    const config =
+      await request("/student-config");
 
-    available = config.registrationEnabled === true;
+    available =
+      config.registrationEnabled === true;
 
     status(
       available
@@ -274,24 +345,28 @@ async function initialize(){
 
   }catch{
 
-    status("Student portal is currently unavailable.");
+    status(
+      "Student portal is currently unavailable."
+    );
 
   }
 
   buttons();
 }
 
-el("register").addEventListener("submit",async e=>{
+el("register").addEventListener(
+"submit",async e=>{
 
   e.preventDefault();
 
   if(!available || busy)return;
 
-  if(el("password").value !== el("confirm").value){
-
+  if(
+    el("password").value !==
+    el("confirm").value
+  ){
     status("Passwords do not match.");
     return;
-
   }
 
   busy = true;
@@ -303,7 +378,8 @@ el("register").addEventListener("submit",async e=>{
 
   try{
 
-    const data = await request("/students/register",{
+    const data =
+      await request("/students/register",{
 
       name:el("name").value.trim(),
       mobile:el("mobile").value,
@@ -332,7 +408,8 @@ el("register").addEventListener("submit",async e=>{
 
 });
 
-el("login").addEventListener("submit",async e=>{
+el("login").addEventListener(
+"submit",async e=>{
 
   e.preventDefault();
 
@@ -347,7 +424,8 @@ el("login").addEventListener("submit",async e=>{
 
   try{
 
-    const data = await request("/students/login",{
+    const data =
+      await request("/students/login",{
 
       mobile:el("loginMobile").value,
       password:el("loginPassword").value
@@ -369,7 +447,8 @@ el("login").addEventListener("submit",async e=>{
 
     token = data.token;
 
-    const profile = await request("/students/me");
+    const profile =
+      await request("/students/me");
 
     if(!profile.success){
 
@@ -389,14 +468,22 @@ el("login").addEventListener("submit",async e=>{
 
     status("Login successful.");
 
+    await checkAiimsPayment();
+
   }catch(error){
 
     token = null;
+
+    el("dashboard").hidden = true;
+    el("registerCard").hidden = false;
+    el("loginCard").hidden = false;
+
     status(error.message);
 
   }finally{
 
     el("loginPassword").value = "";
+
     busy = false;
     buttons();
 
@@ -411,11 +498,301 @@ el("logout").addEventListener("click",()=>{
   el("welcome").textContent = "";
   el("studentMobile").textContent = "";
 
+  el("aiimsBuy").disabled = true;
+
+  el("aiimsBuy").textContent =
+    "Buy Full Mock Test - ₹99";
+
+  el("aiimsPaymentStatus").textContent = "";
+
   el("dashboard").hidden = true;
   el("registerCard").hidden = false;
   el("loginCard").hidden = false;
 
   status("Signed out of this page.");
+
+});
+
+async function checkAiimsPayment(){
+
+  const btn = el("aiimsBuy");
+  const msg = el("aiimsPaymentStatus");
+  const session = token;
+
+  btn.disabled = true;
+
+  if(!session)return;
+
+  btn.textContent =
+    "Buy Full Mock Test - ₹99";
+
+  msg.textContent =
+    "Checking payment status...";
+
+  try{
+
+    const data =
+      await request("/students/aiims/access");
+
+    if(token !== session)return;
+
+    if(data.mode !== "live"){
+
+      msg.textContent =
+        "Live payments are not enabled.";
+
+      return;
+    }
+
+    if(data.purchased === true){
+
+      btn.textContent =
+        "Payment Completed";
+
+      msg.textContent =
+        "Your purchase has been verified.";
+
+    }else if(data.liveEnabled === true){
+
+      if(typeof Razorpay !== "function"){
+
+        msg.textContent =
+          "Payment service unavailable. Please refresh.";
+
+        return;
+      }
+
+      btn.disabled = false;
+
+      msg.textContent =
+        "Secure payment via Razorpay.";
+
+    }else{
+
+      msg.textContent =
+        "Payments are not open yet.";
+
+    }
+
+  }catch(error){
+
+    if(token === session){
+
+      msg.textContent = error.message;
+
+    }
+
+  }
+
+}
+
+el("aiimsBuy").addEventListener(
+"click",async ()=>{
+
+  if(!token || el("aiimsBuy").disabled)return;
+
+  const btn = el("aiimsBuy");
+  const msg = el("aiimsPaymentStatus");
+  const session = token;
+
+  btn.disabled = true;
+  el("logout").disabled = true;
+
+  msg.textContent =
+    "Creating secure payment order...";
+
+  try{
+
+    const access =
+      await request("/students/aiims/access");
+
+    if(token !== session){
+
+      throw new Error("Session changed");
+
+    }
+
+    if(access.mode !== "live"){
+
+      throw new Error(
+        "Live payments are not enabled"
+      );
+
+    }
+
+    if(access.purchased === true){
+
+      await checkAiimsPayment();
+
+      el("logout").disabled = false;
+
+      return;
+
+    }
+
+    if(access.liveEnabled !== true){
+
+      throw new Error(
+        "Payments are not open yet"
+      );
+
+    }
+
+    const order =
+      await request("/students/aiims/order",{});
+
+    if(order.purchased === true){
+
+      await checkAiimsPayment();
+
+      el("logout").disabled = false;
+
+      return;
+
+    }
+
+    if(
+      token !== session ||
+      typeof order.keyId !== "string" ||
+      !order.keyId.startsWith("rzp_live_") ||
+      order.amount !== 9900 ||
+      order.currency !== "INR" ||
+      typeof order.orderId !== "string" ||
+      !order.orderId.startsWith("order_")
+    ){
+
+      throw new Error(
+        "Invalid live payment order"
+      );
+
+    }
+
+    let verifying = false;
+    let paymentFailed = false;
+
+    const checkout = new Razorpay({
+
+      key:order.keyId,
+
+      amount:order.amount,
+
+      currency:order.currency,
+
+      order_id:order.orderId,
+
+      name:"Allied Health Care Academy",
+
+      description:"AIIMS CRE Mock Test - 01",
+
+      handler:async function(payment){
+
+        verifying = true;
+
+        try{
+
+          if(
+            token !== session ||
+            payment.razorpay_order_id !==
+            order.orderId
+          ){
+
+            throw new Error(
+              "Invalid payment session"
+            );
+
+          }
+
+          msg.textContent =
+            "Verifying your payment...";
+
+          const result = await request(
+            "/students/aiims/verify",
+            {
+              razorpay_payment_id:
+                payment.razorpay_payment_id,
+
+              razorpay_order_id:
+                payment.razorpay_order_id,
+
+              razorpay_signature:
+                payment.razorpay_signature
+            }
+          );
+
+          if(
+            result.success !== true ||
+            result.purchased !== true
+          ){
+
+            throw new Error(
+              "Payment verification pending"
+            );
+
+          }
+
+          await checkAiimsPayment();
+
+        }catch(error){
+
+          btn.disabled = true;
+
+          msg.textContent =
+            "Payment verification pending. Contact support before paying again.";
+
+        }finally{
+
+          el("logout").disabled = false;
+
+        }
+
+      },
+
+      modal:{
+
+        ondismiss:function(){
+
+          if(!verifying){
+
+            el("logout").disabled = false;
+
+            btn.disabled = true;
+
+            msg.textContent = paymentFailed
+              ? "Payment failed or pending. Contact support before retrying."
+              : "Checkout closed. If money was deducted, contact support before paying again.";
+
+          }
+
+        }
+
+      },
+
+      theme:{
+        color:"#075985"
+      }
+
+    });
+
+    checkout.on("payment.failed",function(){
+
+      paymentFailed = true;
+
+      msg.textContent =
+        "Payment failed or pending. Check payment status.";
+
+    });
+
+    checkout.open();
+
+  }catch(error){
+
+    msg.textContent = error.message;
+
+    btn.disabled = true;
+
+    el("logout").disabled = false;
+
+  }
 
 });
 
