@@ -588,6 +588,20 @@ document.querySelectorAll("#mockCards button").forEach(btn => {
 
 <style>#revision{max-width:980px;margin:auto;scroll-margin-top:90px}#revision details{margin:10px 0;padding:16px;border-radius:12px;background:white;text-align:left;line-height:1.65}#revision summary{cursor:pointer;color:#07456b;font-weight:bold}#revision svg{width:100%;max-width:620px;display:block;margin:18px auto}#revision details details{background:#edf7f6}#revision a{color:#075985}</style>
 <section id="revision"><h2>Free revision notes · हिन्दी / English</h2>
+<details id="ecg-rate" open><summary>ECG practice · ग्राफ से हृदय गति निकालें</summary>
+<p>Find two consecutive R peaks on a regular rhythm strip. Count the large squares between their tips. At a paper speed of <b>25 mm/s</b>, divide 300 by this count to get the heart rate in beats per minute.</p>
+<p lang="hi">पहले पेपर की गति देखें। 25 mm/s पर हर बड़ा खाना 0.20 सेकंड का है। चित्र में दोनों R शिखरों के बीच के बड़े खाने गिनें। फिर 300 को उस संख्या से भाग दें।</p>
+<svg viewBox="0 0 350 205" role="img" aria-label="Example regular ECG with R peaks at the second and fifth large grid lines, three large squares apart">
+<defs><pattern id="ecg-small" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10V0H10" fill="none" stroke="#efcfd4"/></pattern><pattern id="ecg-large" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#ecg-small)"/><path d="M0 50V0H50" fill="none" stroke="#cd7e8c" stroke-width="1.6"/></pattern></defs>
+<rect y="40" width="350" height="130" fill="url(#ecg-large)"/>
+<path d="M0 120H57Q67 104 77 120H90L95 128L100 50L107 143L114 120H127Q146 89 165 120H207Q217 104 227 120H240L245 128L250 50L257 143L264 120H277Q296 89 315 120H350" stroke="#073b65" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+<path d="M100 39V25H250V39M150 25V36M200 25V36" fill="none" stroke="#00756e" stroke-width="2"/>
+<g text-anchor="middle" fill="#075354" font-size="14" font-family="Arial" font-weight="bold"><text x="100" y="18">R</text><text x="250" y="18">R</text><text x="175" y="193">25 mm/s · Regular rhythm</text></g></svg>
+<p><b>Choose the rate · सही दर चुनें</b></p>
+<details><summary>75 beats/min</summary><p>That would require four large squares. Count the spaces between the green markers. चार खाने होने पर 75 आता। हरे निशानों के बीच की जगह गिनें।</p></details>
+<details><summary>100 beats/min</summary><p>Correct. Three squares take 0.60 s. A minute contains 60 ÷ 0.60 = 100 beats. तीन खानों में 0.60 सेकंड लगते हैं, इसलिए एक मिनट में 100 धड़कन होंगी।</p></details>
+<details><summary>150 beats/min</summary><p>Two squares would give 150. Include the last interval before the second R peak. दूसरे R शिखर के ठीक पहले का खाना भी गिनें।</p></details>
+<p><small>This shortcut assumes a regular rhythm at 25 mm/s. At 50 mm/s use 600 instead of 300. अनियमित लय में एक ही अंतराल से औसत दर तय न करें।</small></p></details>
 <details id="capnogram"><summary>Anaesthesia · Read a capnogram / CO₂ का ग्राफ पढ़ें</summary>
 <p>A capnogram displays exhaled and inspired carbon dioxide over time. Trace one breath from left to right. The numbered points below are for practice.</p>
 <svg viewBox="0 0 350 198" role="img" aria-label="One breath. A low baseline rises to a gently sloping plateau. Point 3 marks end-tidal carbon dioxide immediately before the line falls during inspiration.">
@@ -638,7 +652,7 @@ document.querySelectorAll("#mockCards button").forEach(btn => {
         </div>
 
         <div class="card" id="notes">
-            <h3>Study Material</h3><a href="#revision">7 free revision lessons</a>
+            <h3>Study Material</h3><a href="#revision">8 free revision lessons</a>
             <p>Six subjects · ₹399 each</p><a href="#subjects">Browse subjects</a> · <a href="anatomy.html">Free Anatomy demo</a>
         </div>
 
