@@ -158,33 +158,140 @@ footer {
 .academy-contact a:hover,.academy-contact a:focus-visible{border-color:#008478}
 .academy-contact a:hover span,.academy-contact a:focus-visible span{text-decoration:underline}
 </style>
-</head>
+<style>.mast{padding:0;background:white;color:#0a3049;text-align:left}
+.mastRow,.introRow{width:min(1220px,94%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.mastRow{min-height:84px;position:relative}
+.mast a,.startLinks a{text-decoration:none;font-weight:700}
+.wordmark{display:flex;align-items:center;color:#0c3651;gap:10px;white-space:nowrap;font-size:18px;letter-spacing:-.6px}
+.wordmark small{display:block;color:#006e6b;text-transform:uppercase;letter-spacing:3px;font-size:12px;margin-top:3px}
+#mainLinks{display:flex;align-items:center;justify-content:center;gap:clamp(11px,1.3vw,22px);padding:0;background:white}
+#mainLinks a{font-size:14px;color:#1c4056;margin:0;padding:12px 0;white-space:nowrap}
+#mainLinks a:hover,#mainLinks a:focus-visible,#mainLinks a:first-child{color:#00746f;text-decoration:underline;text-underline-offset:7px}
+.studentEntry{background:#006f70;color:white;border-radius:9px;padding:14px 16px;white-space:nowrap;font-size:14px}
+.studentEntry:hover{background:#074d55}
+#navToggle{display:none;border:1px solid #cddde2;border-radius:8px;background:white;color:#113f51;padding:8px;cursor:pointer}
+.academyIntro{background:radial-gradient(ellipse at 93% 80%,#00676e 0%,transparent 58%),linear-gradient(110deg,#06253e,#0b4059);color:#fff}
+.introRow{width:min(1160px,92%);padding:clamp(48px,5vw,76px) 0;gap:6%}
+.introText{flex:1}
+.overline,.traceTitle small{font-size:12px;letter-spacing:2px;font-weight:700;color:#91efda}
+.overline{display:flex;align-items:center;gap:12px}
+.overline:before{content:"";width:32px;height:2px;background:currentColor}
+.introText h1{font-size:clamp(49px,5.4vw,76px);letter-spacing:-.052em;line-height:1.03;margin:20px 0}
+.introText em{color:#85e9d4;font-style:normal}
+.introText p{font-size:clamp(17px,1.45vw,20px);line-height:1.58;color:#deedf4;max-width:510px;margin:0 0 28px}
+.startLinks{display:flex;flex-wrap:wrap;gap:12px}
+.startLinks a{color:white;border:1px solid #8baebc;border-radius:10px;display:flex;gap:14px;align-items:center;justify-content:center;padding:15px 19px;font-size:16px}
+.startLinks a:first-child{background:#91efda;border-color:#91efda;color:#063246}
+.startLinks a:hover,.startLinks a:focus-visible{background:white;color:#083046}
+.startLinks span{font-size:19px}
+.traceBox{width:43%;background:#072b41e6;padding:25px 28px 21px;border:1px solid #548598;border-radius:22px;box-shadow:0 20px 45px #02192433}
+.traceTitle{display:flex;justify-content:space-between;align-items:center;font-size:21px;font-weight:bold}
+.traceTitle small{font-size:10px;letter-spacing:1.65px}
+.ecg{display:block;margin:18px 0 12px;width:100%;background:#092f45;border-radius:8px}
+.ecg path.highlight{stroke:#78f2d0;stroke-width:4.5}
+.ecg text.highlight{fill:#78f2d0}
+.waveButtons{display:flex;gap:8px}
+.waveButtons button{cursor:pointer;background:transparent;border:1px solid #688d9b;color:white;font:600 14px Arial;padding:11px 5px;border-radius:8px;flex:1}
+.waveButtons button[aria-pressed=true]{color:#083443;background:#91efda;border-color:#91efda}
+.traceBox p{margin:14px 0 0;color:#e1f3f7;font-size:15px;line-height:1.5;min-height:4.5em}
+@media(max-width:1160px){
+#navToggle{display:flex}
+.studentEntry{margin-left:auto}
+#mainLinks{display:none}
+.expanded #mainLinks{display:grid;grid-template-columns:1fr 1fr;position:absolute;z-index:20;top:100%;left:0;right:0;gap:0;box-shadow:0 14px 26px #052d4e30;border-radius:0 0 15px 15px;padding:10px}
+#mainLinks a{padding:14px 3px}
+.introRow{gap:4%}.traceBox{width:44%;padding:20px}
+.startLinks a{font-size:14px;padding:12px;gap:6px}
+}
+@media(max-width:810px){
+.mastRow{min-height:72px;gap:9px}
+.introRow{flex-direction:column;align-items:stretch;max-width:570px;gap:30px;padding:38px 0}
+.traceBox{width:100%}
+.introText h1{font-size:clamp(40px,10.7vw,60px);margin:16px 0}
+.wordmark{font-size:15px;gap:6px}
+.wordmark svg{width:36px;height:36px}
+.wordmark small{font-size:10px}
+.studentEntry{padding:12px 10px;font-size:13px}
+.traceBox p{min-height:0}
+.overline{font-size:11px}
+.introText p{margin-bottom:22px;font-size:16px}
+}
+@media(max-width:460px){
+.mastRow{gap:6px}
+.startLinks{display:grid;grid-template-columns:1fr 1.14fr;gap:7px}
+.startLinks a{font-size:13px;padding:12px 4px;gap:4px}
+.startLinks span{font-size:15px}
+.traceBox{padding:17px}
+}
+@media(max-width:370px){.wordmark svg{display:none}.studentEntry{padding:10px 6px}.startLinks{grid-template-columns:1fr}.wordmark{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head>
 
 <body>
 
-<header>
-    <h1>Allied Health Care Academy</h1>
-    <p>Learn Today. Care Tomorrow.</p>
+<header id="home" class="mast">
+ <div class="mastRow">
+ <a href="#home" class="wordmark" aria-label="Allied Health Care Academy home">
+ <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">
+ <rect width="48" height="48" rx="13" fill="#006f70"/>
+ <path d="M8 12Q16 10 24 15Q32 10 40 12V34Q32 32 24 37Q16 32 8 34Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M7 24H17L20 19L24 29L28 15L32 24H41" fill="none" stroke="#9bf5dc" stroke-width="2.4" stroke-linejoin="round"/></svg>
+ <span>Allied Health Care<small>Academy</small></span></a>
+ <nav aria-label="Main navigation" id="mainLinks">
+ <a href="#home">Home</a><a href="#courses">Courses</a><a href="#notes">Study Material</a><a href="#videos">Video Classes</a><a href="#test">Online Test</a><a href="#mockseries">Mock Tests</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+ </nav>
+ <a class="studentEntry" href="student.html">Login / Register</a>
+ <button id="navToggle" type="button" aria-controls="mainLinks" aria-expanded="false" aria-label="Open menu"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H21M3 12H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+ </div>
 </header>
-
-<nav>
-    <a href="#home">Home</a>
-    <a href="#about">About Us</a>
-    <a href="#courses">Courses</a>
-    <a href="#videos">Video Classes</a>
-    <a href="#notes">Study Material</a>
-    <a href="#test">Online Test</a>
-    <a href="#contact">Contact</a>
-    <a href="student.html">Student Registration / Login</a>
-</nav>
-
-<div class="hero" id="home">
-    <h2>Welcome to Allied Health Care Academy</h2>
-    <p>Your Learning Platform for Allied Health Sciences</p>
-    <p>Operation Theatre | Anaesthesia | Medical Education</p>
-    <a class="button" href="#courses">Explore Courses</a>
+<div class="academyIntro">
+ <div class="introRow">
+ <div class="introText">
+ <div class="overline">ALLIED HEALTH EDUCATION</div>
+ <h1>Allied Health <br>Care <em>Academy</em></h1>
+ <p>Study anatomy, physiology and OT technology with Hindi and English notes, labelled diagrams and practice tests.</p>
+ <div class="startLinks"><a href="#courses">Explore courses <span aria-hidden="true">↓</span></a><a href="anatomy.html">Free Anatomy demo <span aria-hidden="true">→</span></a></div>
+ </div>
+ <div class="traceBox" role="group" aria-label="Interactive ECG diagram">
+ <div class="traceTitle"><span>ECG basics</span><small>PHYSIOLOGY</small></div>
+ <svg class="ecg" viewBox="0 0 440 180" role="img" aria-label="One schematic ECG cycle showing the P wave, QRS complex and T wave">
+ <defs><pattern id="ecgGrid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" stroke="#80c7cc" stroke-width="1" fill="none" opacity=".21"/></pattern></defs>
+ <rect width="440" height="180" fill="url(#ecgGrid)"/>
+ <g fill="none" stroke="#a8cdd7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M0 114H49M117 114H159M213 114H258M365 114H440"/>
+ <path data-part="0" d="M49 114C63 114 67 94 82 94S101 114 117 114"/>
+ <path data-part="1" d="M159 114L170 126L183 25L195 150L205 114H213"/>
+ <path data-part="2" d="M258 114C277 114 292 72 315 72S337 114 365 114"/>
+ </g>
+ <g font-size="16" font-weight="bold" fill="#cde6eb" text-anchor="middle"><text data-part="0" x="82" y="76">P</text><text data-part="1" x="228" y="40">QRS</text><text data-part="2" x="315" y="55">T</text></g>
+ </svg>
+ <div class="waveButtons" aria-label="Select a wave"><button type="button" aria-pressed="true">P wave</button><button type="button" aria-pressed="false">QRS</button><button type="button" aria-pressed="false">T wave</button></div>
+ <p aria-live="polite" id="ecgMeaning">The P wave shows atrial depolarisation, the electrical signal that precedes atrial contraction.</p>
+ </div>
+ </div>
 </div>
-
+<script>
+(()=>{
+const menu=document.getElementById('navToggle'),bar=document.querySelector('.mast');
+function setNav(open){
+ bar.classList.toggle('expanded',open);
+ menu.setAttribute('aria-expanded',String(open));
+ menu.setAttribute('aria-label',open?'Close menu':'Open menu');
+}
+menu.onclick=()=>setNav(!bar.classList.contains('expanded'));
+bar.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setNav(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.classList.contains('expanded')){setNav(false);menu.focus()}});
+const explanation=[document.getElementById('ecgMeaning').textContent,'The QRS complex shows ventricular depolarisation, the electrical signal that precedes ventricular contraction.','The T wave shows ventricular repolarisation as the ventricles recover electrically after activation.'];
+const waves=document.querySelectorAll('.waveButtons button');
+function showWave(n){
+ waves.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===n)));
+ document.querySelectorAll('.ecg [data-part]').forEach(part=>part.classList.toggle('highlight',Number(part.dataset.part)===n));
+ document.getElementById('ecgMeaning').textContent=explanation[n];
+}
+waves.forEach((btn,i)=>btn.onclick=()=>showWave(i));
+showWave(0);
+})();
+</script>
 <section id="courses">
     
 <div id="guide">
@@ -659,10 +766,7 @@ document.querySelectorAll("button").forEach(btn => {
 });
 
 
-document.querySelector("nav").insertAdjacentHTML(
-"beforeend",
-'<a href="#mockseries">Mock Test Series</a>'
-);
+
 </script>
 
 <section id="payment-demo">
