@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SGPGI Mock Test 01 | Allied Health Care Academy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f7;color:#17263b;font:16px system-ui}
+header{background:#12365a;color:white;padding:20px}
+main{max-width:1000px;margin:auto;padding:20px}
+section{background:white;border-radius:12px;padding:24px;margin-bottom:16px}
+button{padding:12px;border:0;border-radius:7px;background:#175b96;color:white;cursor:pointer;margin:4px;font:inherit}
+button:disabled{opacity:.4;cursor:default}
+.opt{display:block;width:100%;text-align:left;background:#edf2f8;color:#17263b}
+.chosen{background:#cce3ff;border:2px solid #175b96}
+.palette button{min-width:44px;background:#dbe3ec;color:#17263b}
+.palette .answered{background:#b6e4c4}
+.palette .review{background:#e0c9fa}
+.palette .current{outline:3px solid #175b96}
+.bar{display:flex;justify-content:space-between;flex-wrap:wrap}
+small{color:#536579}
+h2{font-size:22px}
+#clock{font-weight:bold;font-size:22px}
+article{border-top:1px solid #ddd;padding:14px 0}
+</style>
+</head>
+<body>
+<header>
+<strong>ALLIED HEALTH CARE ACADEMY</strong>
+<h1>SGPGI – OT & Anaesthesia Technician</h1>
+<h2>Mock Test - 01</h2>
+Independent Recruitment Practice Test (not an official paper)
+</header>
+<main>
+<section id="intro">
+<h2>General Instructions</h2>
+<p>Total Questions: 100</p>
+<p>Technical Questions: 60</p>
+<p>Non-Technical Questions: 40</p>
+<p>Duration: 90 Minutes</p>
+<p>Total Sections: 5</p>
+<p>Questions per Section: 20</p>
+<p>Correct Answer: +1 Mark</p>
+<p>Incorrect Answer: -0.25 Mark</p>
+<p>Unattempted Question: 0 Mark</p>
+<p>Once a section is submitted, you cannot return to it.</p>
+<p>Do not refresh the page during the examination.</p>
+<p>Independent academy practice set. Timing and scoring are for practice only.</p><button onclick="start()">Start Test</button>
+</section>
+<div id="exam" hidden>
+<section>
+<div class="bar">
+<strong id="sec"></strong>
+<span id="clock"></span>
+</div>
+<div id="palette" class="palette"></div>
+<small>Green: Answered | Purple: Marked for Review</small>
+</section>
+<section>
+<h2 id="question"></h2>
+<div id="options"></div>
+<button onclick="move(-1)" id="prev">Previous</button>
+<button onclick="move(1)" id="next">Next</button>
+<button onclick="review()">Mark for Review</button>
+<button onclick="clearAnswer()">Clear Response</button>
+<button onclick="submitSection()" id="submit">Submit Section</button>
+</section>
+</div>
+<section id="result" hidden></section>
+</main><script>
+const raw = `
+Which vessel carries blood from the right ventricle to the lungs?|Pulmonary vein|Pulmonary artery|Aorta|Superior vena cava|1|The pulmonary trunk arises from the right ventricle and divides into two pulmonary arteries.
+Which membrane directly covers the lung surface?|Parietal pleura|Pericardium|Visceral pleura|Peritoneum|2|Visceral pleura adheres to the lung while parietal pleura lines the chest wall.
+Which nerve provides motor supply to the diaphragm?|Vagus|Phrenic|Median|Radial|1|The phrenic nerve arises mainly from C3 to C5.
+Which bone forms the prominent tip of the elbow?|Radius|Humerus|Ulna|Scapula|2|The olecranon is the proximal projection of the ulna.
+Which cardiac structure normally initiates each heartbeat?|AV node|Bundle of His|Purkinje fibres|SA node|3|The sinoatrial node normally has the fastest spontaneous firing rate.
+Which chamber receives the pulmonary veins?|Right atrium|Left atrium|Right ventricle|Left ventricle|1|Pulmonary venous blood returns from the lungs to the left atrium.
+Which cranial nerve carries the main afferent limb of the gag reflex?|V|VII|XII|IX|3|Glossopharyngeal sensory fibres carry the pharyngeal stimulus.
+Where is cerebrospinal fluid found around the spinal cord?|Epidural space|Subarachnoid space|Central tendon|Pleural cavity|1|The subarachnoid space lies between arachnoid and pia.
+Which structure lies immediately posterior to the cervical trachea?|Oesophagus|Thyroid isthmus|Sternum|Hyoid body|0|The oesophagus descends behind the trachea.
+Which organ produces most plasma albumin?|Kidney|Liver|Spleen|Pancreas|1|Hepatocytes synthesise albumin, a major contributor to plasma oncotic pressure.
+Which device measures the pressure inside a tracheal tube cuff?|Flowmeter|Spirometer|Cuff manometer|Vaporizer|2|A manometer measures pressure rather than gas flow.
+Which laryngoscope blade is curved and usually placed in the vallecula?|Macintosh|Miller|Wisconsin straight|Magill forceps|0|The curved blade lifts the epiglottis indirectly through the vallecula.
+Which airway sits above the glottis?|Tracheostomy tube|Endotracheal tube|Laryngeal mask|Bronchial blocker|2|The mask seals around the laryngeal inlet without passing through the cords.
+Which tool guides an endotracheal tube when only a limited glottic view is available?|Yankauer tip|Tracheal introducer|Chest drain|Nasal cannula|1|A bougie provides a guide over which the tube can pass.
+Which part of a circle system prevents backward gas flow in each limb?|Reservoir bag|Flow control knob|Unidirectional valve|Pressure gauge|2|Each valve opens in one direction during the appropriate phase.
+Which Mapleson circuit is a Bain system based on?|D|A|B|C|0|The Bain circuit is a coaxial modification of Mapleson D.
+Which device removes waste anaesthetic gases from the work area?|Oxygen analyser|Scavenging system|Humidifier|CO₂ absorber|1|Scavenging collects excess anaesthetic gases for disposal.
+What is the main purpose of a cylinder pressure regulator?|Add water vapour|Reduce high pressure|Remove CO₂|Measure tidal volume|1|The regulator supplies gas at a lower controlled working pressure.
+Which safety feature helps prevent fitting the wrong small gas cylinder to a yoke?|Pin index|APL valve|Flow tube|Pop-off bag|0|Gas-specific pin positions correspond to holes on the cylinder valve.
+What does an oxygen analyser in the inspiratory limb measure?|Inspired oxygen concentration|Blood oxygen content|End-tidal CO₂|Pulse rate|0|The sensor samples breathing gas rather than blood.
+An ECG QRS complex represents which event?|Atrial repolarisation alone|Ventricular filling|Ventricular depolarisation|Atrial depolarisation|2|Electrical activation of the ventricles produces the QRS complex.
+Which unit is commonly used for end-tidal CO₂ partial pressure?|mL|mmHg|L/min|Beats/min|1|Partial pressure can be displayed in mmHg or kPa.
+Which monitoring technique uses an inflatable arm cuff?|Capnography|Oscillometric blood pressure|Electroencephalography|Pulse oximetry|1|Cuff pressure oscillations are used to estimate arterial pressure.
+What effect can a cuff that is too small have on a blood pressure reading?|Falsely high|Falsely low|Always zero|No effect|0|A narrow cuff generally needs greater pressure to compress the artery.
+Which waveform is displayed by a pulse oximeter to indicate pulsatile blood flow?|Capnogram|Electromyogram|Plethysmogram|Spirogram|2|The pleth waveform reflects pulsatile changes in optical absorption.
+What is tidal volume?|Gas left after maximal expiration|Maximum exhaled volume after full inspiration|Breaths per minute|Volume of one normal breath|3|Tidal volume refers to air moved during one quiet respiratory cycle.
+Tidal volume is 500 mL and rate is 12 per minute. What is minute ventilation?|6 L/min|4 L/min|5 L/min|12 L/min|0|Multiply 500 mL by 12 to obtain 6000 mL per minute.
+Which measurement directly reflects arterial carbon dioxide partial pressure?|SpO₂|PaCO₂|FiO₂|PEEP|1|PaCO₂ comes from analysis of arterial blood.
+What does PEEP maintain above atmospheric pressure?|Heart rate|Inspired oxygen percentage|Airway pressure at end expiration|Central temperature|2|Positive end-expiratory pressure helps keep alveoli open.
+Which sensor is used to monitor neuromuscular block with train-of-four stimulation?|Peripheral nerve stimulator with response monitor|Oximeter|Gas analyser|Thermistor|0|The monitor quantifies muscle responses to four nerve stimuli.
+Which drug is an intravenous hypnotic commonly supplied as a white lipid emulsion?|Fentanyl|Atropine|Lidocaine|Propofol|3|Propofol is poorly soluble in water and is commonly formulated in lipid.
+Which agent is a volatile inhalational anaesthetic?|Sevoflurane|Ketamine|Midazolam|Rocuronium|0|Sevoflurane is delivered as vapour via a calibrated vaporizer.
+Which medicine antagonises opioid effects?|Flumazenil|Naloxone|Neostigmine|Dantrolene|1|Naloxone competes at opioid receptors.
+Which agent is a depolarising neuromuscular blocker?|Succinylcholine|Atracurium|Vecuronium|Rocuronium|0|Succinylcholine activates nicotinic receptors and sustains initial depolarisation.
+Which class does bupivacaine belong to?|Ester local anaesthetic|Amide local anaesthetic|Opioid|Benzodiazepine|1|Bupivacaine has an amide linkage in its chemical structure.
+Which drug specifically treats a malignant hyperthermia crisis?|Adrenaline|Dantrolene|Atropine|Naloxone|1|Dantrolene reduces excessive calcium release in skeletal muscle.
+Which route deposits anaesthetic directly into cerebrospinal fluid?|Epidural|Subcutaneous|Intramuscular|Intrathecal|3|Intrathecal injection enters the subarachnoid space.
+What is the main purpose of an epidural catheter?|Allow repeated epidural dosing|Measure urine flow|Drain the pleura|Secure a tracheal tube|0|The catheter provides ongoing access to the epidural space.
+Which drug is a benzodiazepine?|Morphine|Thiopental|Glycopyrrolate|Midazolam|3|Midazolam enhances GABA-A receptor activity.
+What is the pharmacological role of ondansetron in perioperative care?|Muscle relaxant|Anticoagulant|Antiemetic|Local anaesthetic|2|It blocks 5-HT3 receptors involved in nausea and vomiting.
+Which forceps have fenestrated rounded jaws for holding bowel atraumatically?|Allis|Babcock|Kocher|Backhaus|1|The rounded jaws distribute pressure over delicate tissue.
+Which instrument secures a towel to a surgical drape?|Backhaus clamp|Deaver retractor|Mayo scissors|Probe|0|The pointed towel clamp is designed to hold drapes.
+Which scissors are designed for delicate soft tissue dissection?|Lister bandage|Metzenbaum|Wire cutters|Heavy straight Mayo|1|Long shanks and fine blades suit delicate dissection.
+Which instrument is a self-retaining retractor?|Langenbeck|Deaver|Army-Navy|Weitlaner|3|A ratchet holds the retractor open without continuous manual traction.
+Which suture is typically nonabsorbable and monofilament?|Polypropylene|Plain gut|Polyglactin 910|Poliglecaprone|0|Polypropylene is a synthetic suture that resists absorption.
+Which blade is narrow and pointed for a stab incision?|No. 11|No. 10|No. 15|No. 20|0|The triangular blade has a sharp pointed tip.
+Which circuit requires a separate patient return electrode in conventional electrosurgery?|Monopolar|Bipolar|Ultrasonic|Mechanical stapling|0|Monopolar current passes through tissue to a dispersive return electrode.
+What is the purpose of a surgical swab count?|Assess anaesthetic depth|Measure pressure|Prevent retained items|Estimate pulse|2|Counts reconcile items entering and leaving the operative field.
+Which position places the patient face down?|Supine|Lithotomy|Sitting|Prone|3|In prone positioning the anterior body faces the supporting surface.
+Which nerve is particularly vulnerable to pressure at the fibular head in lithotomy?|Median nerve|Ulnar nerve|Common fibular nerve|Axillary nerve|2|The nerve runs superficially near the fibular neck.
+Which step removes visible soil before disinfection or sterilisation?|Packaging|Labelling|Storage|Cleaning|3|Residual organic matter can shield microorganisms.
+Which item is classified as critical under Spaulding classification?|Surgical implant|Blood pressure cuff|Bed rail|Stethoscope on intact skin|0|Implants enter sterile tissue and require sterility.
+What does an external chemical indicator on a sterile pack demonstrate?|Exposure to processing conditions|Guaranteed sterility|Correct instrument count|Absence of all spores|0|A process indicator distinguishes exposed from unprocessed packs.
+What does a Bowie-Dick test evaluate in a pre-vacuum steam steriliser?|Water hardness|Packaging strength|Air removal and steam penetration|Surface cleanliness|2|Trapped air interferes with uniform steam penetration.
+Which Indian biomedical waste container is intended for contaminated metal sharps?|White translucent puncture-proof container|Red bag|Yellow bag|Blue glass container|0|Sharps need a puncture-resistant leak-proof and tamper-proof container.
+Which action is appropriate if a sterile glove is torn during a procedure?|Report and replace it promptly using aseptic technique|Cover with adhesive tape|Continue until closure|Rinse it in saline|0|A tear breaches the protective barrier.
+Which precaution is required in addition to standard precautions for infectious pulmonary tuberculosis?|Contact alone|Droplet alone|Reverse isolation alone|Airborne|3|Infectious aerosols can remain suspended in air.
+Which component is primarily given to increase oxygen-carrying capacity in anaemia?|Packed red cells|Platelets|Plasma|Cryoprecipitate|0|Haemoglobin in transfused red cells carries oxygen.
+Which pair provides two appropriate patient identifiers?|Ward and bed number|Room and floor|Diagnosis and surgeon|Full name and hospital ID|3|Identifiers should be specific to the patient and independent of location.
+Which event marks WHO checklist sign-out?|Initial admission|Start of induction|First skin incision|Team review before the patient leaves the operating room|3|The team checks counts, specimens and recovery concerns before departure.
+What is 15% of 240?|36|24|32|40|0|Multiply 240 by 15 and divide by 100.
+A 5:3 ratio divides 64 items. Find the larger share.|40|24|32|48|0|Each of eight parts is 8, so five parts give 40.
+Find the mean of 12, 18 and 30.|18|22|20|24|2|The sum 60 divided by three is 20.
+Convert 2.75 L to mL.|275|2705|27500|2750|3|One litre equals 1000 mL.
+A shift starts at 08:40 and ends at 15:15. Find its duration.|7 h 25 min|6 h 25 min|7 h 35 min|6 h 35 min|3|From 08:40 to 14:40 is six hours, then add 35 minutes.
+A price rises from ₹80 to ₹100. Find the percentage increase.|20%|15%|30%|25%|3|Divide the increase of 20 by the original 80.
+Find simple interest on ₹2000 at 5% per year for 3 years.|₹300|₹100|₹200|₹350|0|Multiply principal by rate and years, then divide by 100.
+A car covers 150 km in 3 hours. Find average speed.|45 km/h|60 km/h|50 km/h|75 km/h|2|Divide distance by elapsed time.
+Solve 3x + 7 = 28.|6|8|7|9|2|Subtract 7 and divide 21 by 3.
+What is the area of a 9 m by 6 m rectangle?|30 m²|45 m²|54 m²|27 m²|2|Area equals length times width.
+Complete 4, 9, 16, 25, …|30|32|49|36|3|These are consecutive squares from 2 onward.
+Complete A, D, G, J, …|K|L|N|M|3|Each letter advances three places.
+Which is not a polygon?|Triangle|Circle|Square|Pentagon|1|A polygon has straight sides.
+Facing north you turn right and then turn 180 degrees. Which direction now?|South|North|West|East|2|Turning right gives east and reversing gives west.
+A person is 8th from the top and 13th from the bottom. How many people are there?|21|19|22|20|3|Add both ranks and subtract the person counted twice.
+If CAT becomes DBU by shifting each letter forward, what does DOG become?|EPH|DPH|EOF|FQI|0|D, O and G advance to E, P and H.
+All nurses in a unit wear IDs. Rina is a nurse in that unit. What follows?|Everyone with an ID is a nurse|Rina wears an ID|Rina is the only nurse|No nurse wears an ID|1|The general rule applies to each member.
+Complete 81, 27, 9, 3, …|0|1|2|6|1|Each term is divided by three.
+If today is Monday, which day is 17 days later?|Friday|Wednesday|Thursday|Saturday|2|Two full weeks leave three days.
+Book is to reading as pen is to what?|Painting a wall|Writing|Listening|Measuring|1|Each pair connects an object with its usual use.
+Choose the correct spelling.|Separate|Seperate|Seprate|Separete|0|Separate has an a after the p.
+Choose the plural of diagnosis.|Diagnosises|Diagnosi|Diagnosis|Diagnoses|3|The ending changes from is to es.
+Choose a synonym of rapid.|Delayed|Slow|Late|Swift|3|Swift describes quick movement.
+Choose the opposite of temporary.|Brief|Short|Transient|Permanent|3|Permanent means lasting.
+Fill the gap. She ___ to work every day.|go|going|gone|goes|3|A singular third-person subject takes goes.
+Choose the article before honest person.|A|No article ever|An|Any only|2|Honest begins with a vowel sound.
+Select the past tense of teach.|Teached|Teaching|Teaches|Taught|3|Teach has an irregular past tense.
+Which word is an adverb in “The nurse spoke softly”?|Nurse|Spoke|Softly|The|2|Softly modifies the verb spoke.
+Fill the gap. They have worked here ___ 2022.|for|during|since|by|2|Since introduces a starting point.
+What does confidential mean?|Open to everyone|Unrelated|Already printed|Restricted to authorised people|3|Confidential information requires controlled access.
+Which computer memory typically loses data when power is off?|ROM|SSD|RAM|DVD|2|Ordinary RAM is volatile.
+Which Windows shortcut copies selected text?|Ctrl+C|Ctrl+V|Ctrl+Z|Ctrl+P|0|C invokes Copy.
+Which application is best suited to tabular calculations?|Media player|Paint program|Browser alone|Spreadsheet|3|Spreadsheets support cell formulas.
+What does URL stand for?|Universal Record List|User Routing Link|Uniform Resource Locator|Unified Reader Label|2|A URL locates a resource on a network.
+Which device converts a paper page into a digital image?|Printer|Scanner|Speaker|Projector|1|A scanner captures paper content digitally.
+Where is WHO headquarters located?|Paris|Geneva|Rome|Vienna|1|WHO is based in Geneva, Switzerland.
+Which Indian constitutional article protects life and personal liberty?|14|21|19|32|1|Article 21 covers life and personal liberty.
+Which river flows through Lucknow?|Gomti|Yamuna|Narmada|Godavari|0|Lucknow lies along the Gomti.
+Which is the SI unit of electric current?|Ampere|Volt|Watt|Ohm|0|The ampere is the base unit for current.
+When is World Health Day observed?|7 April|12 May|1 December|5 June|0|The date marks the founding of WHO in 1948.
+`.trim();
+
+const questions = raw.split('\n').map(line => {
+  const [q,a,b,c,d,key,explanation] = line.split('|');
+  return {
+    q,
+    options:[a,b,c,d],
+    answer:Number(key),
+    explanation
+  };
+});
+
+questions.forEach((item,i)=>{
+  const shift=(i*7+Math.floor(i/4))%4;
+  item.options=item.options.slice(shift)
+    .concat(item.options.slice(0,shift));
+  item.answer=(item.answer-shift+4)%4;
+});
+
+let section=0,pos=0,answers=Array(100).fill(null),marks=new Set(),deadline,timer,finished=false;
+const el=id=>document.getElementById(id);
+function start(){el('intro').hidden=true;el('exam').hidden=false;deadline=Date.now()+5400000;render();tick();timer=setInterval(tick,250);}
+function tick(){let t=Math.max(0,Math.ceil((deadline-Date.now())/1000));el('clock').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(!t)finish();}
+function render(){let i=section*20+pos,q=questions[i];el('sec').textContent=`Section ${section+1}/5 — ${section<3?'Technical':'Non-Technical'}`;el('question').textContent=`${i+1}. ${q.q}`;el('options').replaceChildren();q.options.forEach((o,k)=>{let b=document.createElement('button');b.className='opt'+(answers[i]===k?' chosen':'');b.textContent='ABCD'[k]+'. '+o;b.onclick=()=>{answers[i]=k;render()};el('options').append(b)});el('palette').replaceChildren();for(let j=0;j<20;j++){let n=section*20+j,b=document.createElement('button');b.textContent=n+1;b.className=(marks.has(n)?'review':answers[n]!==null?'answered':'')+(j===pos?' current':'');b.onclick=()=>{pos=j;render()};el('palette').append(b)}el('prev').disabled=pos===0;el('next').disabled=pos===19;el('submit').textContent=section===4?'Final Submit':'Submit Section';}
+function move(d){pos=Math.max(0,Math.min(19,pos+d));render()}
+function review(){let i=section*20+pos;marks.has(i)?marks.delete(i):marks.add(i);render()}
+function clearAnswer(){answers[section*20+pos]=null;render()}
+function submitSection(){if(!confirm('Submit this section? You cannot return to it.'))return;if(section===4)finish();else{section++;pos=0;render()}}
+function finish(){if(finished)return;finished=true;clearInterval(timer);el('exam').hidden=true;let r=el('result');r.hidden=false;let correct=0,wrong=0;questions.forEach((q,i)=>{if(answers[i]===q.answer)correct++;else if(answers[i]!==null)wrong++});r.innerHTML=`<h2>Result</h2><p>Score: ${correct-wrong*.25}/100 | Correct: ${correct} | Incorrect: ${wrong} | Unattempted: ${100-correct-wrong}</p>`;questions.forEach((q,i)=>{let a=document.createElement('article');a.textContent=`${i+1}. ${q.q} — Your answer: ${answers[i]===null?'Unattempted':q.options[answers[i]]} | Correct: ${q.options[q.answer]} | Explanation: ${q.explanation}`;r.append(a)});window.scrollTo(0,0)}
+</script>
+</body>
+</html>
