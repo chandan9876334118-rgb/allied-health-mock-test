@@ -116,7 +116,42 @@ footer {
     padding: 25px;
 }
 </style>
-</head>
+<style>#guide{line-height:1.5;--navy:#073b65;--sea:#006962}
+#guide *{box-sizing:border-box;scroll-behavior:auto}
+#guide [hidden]{display:none!important}
+.gtop,.pbar,.filters{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.gtop h2{text-align:left;margin:0;font-size:32px;letter-spacing:-1px}
+.gtop p{margin:3px 0}
+#guide a{color:#006962;font-weight:600;text-underline-offset:3px}
+.notice{border-left:4px solid #119a98;background:#def3f4;padding:12px 16px;font-size:15px}
+.filters{align-items:end;padding:20px;background:#073b65;color:white;border-radius:14px}
+.filters label{font-size:14px;font-weight:bold;flex:1 1 180px;min-width:0}
+.filters label:first-child{flex-grow:1.6}
+.filters input,.filters select,#guide button{font:16px Arial;padding:11px;border:1px solid #bdd3e0;background:white;border-radius:8px;min-height:46px;color:var(--navy)}
+.filters input,.filters select{display:block;width:100%;margin-top:6px}
+#guide button{cursor:pointer;font-weight:bold;padding-inline:20px}
+.pbar{margin:18px 0 10px;font-size:14px}
+#pCount{font-weight:bold}
+#pList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:start}
+.programme{background:white;border:1px solid #c8dde9;border-radius:12px;overflow-wrap:anywhere}
+.programme summary{cursor:pointer;list-style:none;position:relative;padding:17px 44px 17px 18px;color:var(--navy);min-height:120px}
+.programme summary::-webkit-details-marker{display:none}
+.programme summary:after{content:'+';position:absolute;right:16px;top:12px;font-size:24px;color:var(--sea)}
+.programme[open] summary:after{content:'−'}
+.programme[open],.programme:hover{border-color:#088882}
+.pmeta{display:block;font-size:12px;text-transform:uppercase;font-weight:bold;letter-spacing:1px;color:var(--sea);margin-bottom:7px}
+.programme[data-draft="1"] .pmeta{color:#994700}
+.pinfo{margin:0 18px 18px;border-top:1px solid #deedf3;font-size:14px}
+.related{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 15px}
+.related a{padding:5px 9px;background:#e4f5f1;border-radius:6px;text-decoration:none}
+#guide #pMore{display:block;margin:18px auto;background:var(--navy);color:white}
+.psource,#subjects{text-align:center}
+.psource{font-size:14px;margin:25px auto;max-width:830px}
+#subjects{border-top:1px solid #bfd6e3;padding-top:18px}
+#courses [id^="study-"]:target{outline:3px solid #007d77}
+@media(max-width:940px){#pList{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#pList{grid-template-columns:1fr}.programme summary{min-height:0}.filters{padding:14px;gap:10px}.filters label{flex-basis:100%}#courses{padding:26px 14px}.gtop h2{font-size:28px}.pbar{gap:6px}.filters button{width:100%}}
+</style></head>
 
 <body>
 
@@ -144,44 +179,187 @@ footer {
 </div>
 
 <section id="courses">
-    <h2>Our Courses</h2>
+    
+<div id="guide">
+<div class="gtop"><div><h2>Our Courses</h2><p>Explore allied health programmes by qualification or field.</p></div><a href="#subjects">Academy study materials ↓</a></div>
+<p class="notice">Use this guide to explore study options. Allied Health Care Academy provides subject revision materials. Degrees and diplomas are awarded by the relevant institutions.</p>
+<div class="filters">
+<label>Search courses<input id="pSearch" type="search" placeholder="Try OT, BPT, DMLT or dialysis"></label>
+<label>Qualification<select id="pLevel"><option value="">All levels</option><option value="D">Diploma</option><option value="B">Bachelor</option><option value="M">Master</option><option value="P">PhD</option><option value="T">Clinical training</option><option value="F">Specialty</option></select></label>
+<label>Field<select id="pField"><option value="">All fields</option><option value="Behavioural health">Behavioural health</option><option value="Cardiac care">Cardiac care</option><option value="Dialysis">Dialysis</option><option value="Emergency &amp; trauma">Emergency &amp; trauma</option><option value="Eye care">Eye care</option><option value="Health information">Health information</option><option value="Imaging &amp; radiation">Imaging &amp; radiation</option><option value="Laboratory science">Laboratory science</option><option value="Medical equipment">Medical equipment</option><option value="Nutrition">Nutrition</option><option value="OT &amp; Anaesthesia">OT &amp; Anaesthesia</option><option value="Occupational therapy">Occupational therapy</option><option value="Physician associates">Physician associates</option><option value="Physiotherapy">Physiotherapy</option><option value="Respiratory care">Respiratory care</option></select></label>
+<button type="button" id="pReset">Reset</button></div>
+<div class="pbar"><span id="pCount" role="status"></span><label><input id="pDraft" type="checkbox"> Include draft curricula</label></div>
+<div id="pList"><details class="programme" data-level="D" data-field="OT &amp; Anaesthesia" data-alias="DAOTT DOTT Diploma in OT anaesthesia anesthesia theatre theater OT" data-draft="0">
+  <summary><span class="pmeta">Diploma  · DAOTT</span><strong>Diploma in Anaesthesia &amp; Operation Theatre Technology</strong></summary>
+  <div class="pinfo"><p>OT preparation, surgical instruments, airway equipment and patient safety.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-ot">Operation Theatre Technology</a><a href="#study-anaesthesia">Anaesthesia Technology</a><a href="#study-instruments">Surgical Instruments</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Operation%20&amp;%20Theatre%20Technology.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="B" data-field="OT &amp; Anaesthesia" data-alias="BAOTT BOTT Bachelor in OT BSc OT &amp; AT anaesthesia anesthesia theatre theater OT" data-draft="0">
+  <summary><span class="pmeta">Bachelor  · BAOTT</span><strong>Bachelor in Anaesthesia &amp; Operation Theatre Technology</strong></summary>
+  <div class="pinfo"><p>OT preparation, surgical instruments, airway equipment and patient safety.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-ot">Operation Theatre Technology</a><a href="#study-anaesthesia">Anaesthesia Technology</a><a href="#study-instruments">Surgical Instruments</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Operation%20&amp;%20Theatre%20Technology.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="D" data-field="Physiotherapy" data-alias="DPT" data-draft="0">
+  <summary><span class="pmeta">Diploma  · DPT</span><strong>Diploma in Physiotherapy</strong></summary>
+  <div class="pinfo"><p>Movement, exercise therapy and rehabilitation.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div></div></details><details class="programme" data-level="B" data-field="Physiotherapy" data-alias="BPT" data-draft="0">
+  <summary><span class="pmeta">Bachelor  · BPT</span><strong>Bachelor of Physiotherapy</strong></summary>
+  <div class="pinfo"><p>Movement assessment, therapeutic exercise and rehabilitation.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Physiotherapy.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="D" data-field="Laboratory science" data-alias="DMLT" data-draft="0">
+  <summary><span class="pmeta">Diploma  · DMLT</span><strong>Diploma in Medical Laboratory Technology</strong></summary>
+  <div class="pinfo"><p>Specimen collection, blood tests and laboratory safety.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/DMLTCurriculum.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="B" data-field="Laboratory science" data-alias="BMLS BMLT" data-draft="0">
+  <summary><span class="pmeta">Bachelor  · BMLS</span><strong>Bachelor of Medical Laboratory Science</strong></summary>
+  <div class="pinfo"><p>Haematology, clinical biochemistry, microbiology and quality control.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/MLS%20Curriculum%20NCAHP%202025%20Final.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="D" data-field="Imaging &amp; radiation" data-alias="DMRIT DRT" data-draft="0">
+  <summary><span class="pmeta">Diploma  · DMRIT</span><strong>Diploma in Medical Radiology and Imaging Technology</strong></summary>
+  <div class="pinfo"><p>Patient positioning, X-ray imaging and radiation protection.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Curriculum_Diploma%20in%20MRIT.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="B" data-field="Imaging &amp; radiation" data-alias="BMRIT BSc MRIT radiography" data-draft="0">
+  <summary><span class="pmeta">Bachelor  · BMRIT</span><strong>Bachelor in Medical Radiology and Imaging Technology</strong></summary>
+  <div class="pinfo"><p>Radiographic anatomy, CT, MRI and image quality.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/MEDICAL%20RADIOLOGY%20AND%20IMAGING%20TECHNOLOGY.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="D" data-field="Imaging &amp; radiation" data-alias="DRTT" data-draft="0">
+  <summary><span class="pmeta">Diploma  · DRTT</span><strong>Diploma in Radiotherapy Technology</strong></summary>
+  <div class="pinfo"><p>Oncology, patient positioning and radiation treatment planning.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/RADIOTHERAPY%20TECHNOLOGY.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="B" data-field="Imaging &amp; radiation" data-alias="BRTT" data-draft="0">
+  <summary><span class="pmeta">Bachelor  · BRTT</span><strong>Bachelor of Radiation Therapy Technology</strong></summary>
+  <div class="pinfo"><p>Oncology, patient positioning and radiation treatment planning.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/RADIOTHERAPY%20TECHNOLOGY.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="B" data-field="Imaging &amp; radiation" data-alias="BSc NMT" data-draft="0">
+  <summary><span class="pmeta">Bachelor  · BSc</span><strong>B.Sc. in Nuclear Medicine Technology</strong></summary>
+  <div class="pinfo"><p>Radiopharmaceuticals, PET and SPECT imaging and radiation safety.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/CurriculumNuclearMedicineTechnology.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="D" data-field="Imaging &amp; radiation" data-alias="" data-draft="0">
+  <summary><span class="pmeta">Diploma </span><strong>Post-M.Sc. Diploma in Medical / Radiological Physics</strong></summary>
+  <div class="pinfo"><p>Radiation measurement, dosimetry and equipment quality assurance.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/MedicalPhysicsCurriculum.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="D" data-field="Dialysis" data-alias="DDT" data-draft="0">
+  <summary><span class="pmeta">Diploma  · DDT</span><strong>Diploma in Dialysis Technology</strong></summary>
+  <div class="pinfo"><p>Kidney function, fluid balance and dialysis equipment.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Dialysis%20Technology%20&amp;%20Therapy.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="B" data-field="Dialysis" data-alias="BDTT" data-draft="0">
+  <summary><span class="pmeta">Bachelor  · BDTT</span><strong>Bachelor of Dialysis Therapy Technology</strong></summary>
+  <div class="pinfo"><p>Kidney function, fluid balance and dialysis equipment.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Dialysis%20Technology%20&amp;%20Therapy.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="B" data-field="Respiratory care" data-alias="BSc RT respiratory therapy" data-draft="0">
+  <summary><span class="pmeta">Bachelor  · BSc</span><strong>Bachelor of Respiratory Technology</strong></summary>
+  <div class="pinfo"><p>Lung function, oxygen delivery and ventilatory support.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-anaesthesia">Anaesthesia Technology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Respiratory%20Technology_26122025.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="B" data-field="Emergency &amp; trauma" data-alias="BEMT" data-draft="0">
+  <summary><span class="pmeta">Bachelor  · BEMT</span><strong>Bachelor of Emergency Medical Technology (Paramedic)</strong></summary>
+  <div class="pinfo"><p>Emergency assessment, prehospital care, trauma and burns.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Curriculum%20Taurma%20Burn.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="B" data-field="Occupational therapy" data-alias="BOT" data-draft="0">
+  <summary><span class="pmeta">Bachelor  · BOT</span><strong>Bachelor of Occupational Therapy</strong></summary>
+  <div class="pinfo"><p>Activities of daily living, function and assistive equipment.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Curriculum%20of%20Occupational%20Therapy_2025v1.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="D" data-field="Eye care" data-alias="DOA" data-draft="0">
+  <summary><span class="pmeta">Diploma  · DOA</span><strong>Diploma in Ophthalmic Assistant</strong></summary>
+  <div class="pinfo"><p>Vision screening, eye examination support and ophthalmic equipment.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Diploma%20in%20Ophthalmic%20Assistant.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="B" data-field="Eye care" data-alias="BOptom" data-draft="0">
+  <summary><span class="pmeta">Bachelor  · BOptom</span><strong>Bachelor of Optometry</strong></summary>
+  <div class="pinfo"><p>Refraction, visual function, contact lenses and low vision.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Optometry.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="B" data-field="Nutrition" data-alias="BND" data-draft="0">
+  <summary><span class="pmeta">Bachelor  · BND</span><strong>Bachelor of Nutrition and Dietetics</strong></summary>
+  <div class="pinfo"><p>Nutrition assessment, diet planning and clinical nutrition.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Nutrition%20and%20Dietetics.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="B" data-field="Behavioural health" data-alias="BPsy" data-draft="0">
+  <summary><span class="pmeta">Bachelor  · BPsy</span><strong>Bachelor in Psychology (Applied Psychology &amp; Behavioural Health)</strong></summary>
+  <div class="pinfo"><p>Human behaviour, psychological assessment and mental health.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Psychology-Behavioural%20Health.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="B" data-field="Behavioural health" data-alias="BMPSW" data-draft="0">
+  <summary><span class="pmeta">Bachelor  · BMPSW</span><strong>Bachelor in Medical and Psychiatric Social Work</strong></summary>
+  <div class="pinfo"><p>Patient support, family counselling and community services.</p><p>Programme information only</p><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Final_Medical%20%20and%20Psychiatric%20Social%20%20Work_16012026.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="D" data-field="Health information" data-alias="DHIM" data-draft="0">
+  <summary><span class="pmeta">Diploma  · DHIM</span><strong>Diploma in Health Information Management</strong></summary>
+  <div class="pinfo"><p>Medical records, clinical coding, privacy and health data quality.</p><p>Programme information only</p><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Health%20Information%20Management.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="B" data-field="Health information" data-alias="BHIM" data-draft="0">
+  <summary><span class="pmeta">Bachelor  · BHIM</span><strong>B.Sc. in Health Information Management</strong></summary>
+  <div class="pinfo"><p>Medical records, clinical coding, privacy and health data quality.</p><p>Programme information only</p><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Health%20Information%20Management.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="B" data-field="Physician associates" data-alias="BPA Physician Assistant" data-draft="0">
+  <summary><span class="pmeta">Bachelor  · BPA</span><strong>Bachelor of Physician Associate Studies</strong></summary>
+  <div class="pinfo"><p>Patient history, clinical examination and team-based care.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Physician%20Associate.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="D" data-field="Medical equipment" data-alias="DMET" data-draft="0">
+  <summary><span class="pmeta">Diploma  · DMET</span><strong>Diploma in Medical Equipment Technology</strong></summary>
+  <div class="pinfo"><p>Medical devices, electrical safety, maintenance and testing.</p><b>Related academy subjects</b><div class="related"><a href="#study-ot">Operation Theatre Technology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Diploma%20in%20Medical%20Equipment%20Technology.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="OT &amp; Anaesthesia" data-alias="MAOTT MSc OT anaesthesia anesthesia theatre theater OT" data-draft="0">
+  <summary><span class="pmeta">Master  · MAOTT</span><strong>Master in Anaesthesia &amp; Operation Theatre Technology</strong></summary>
+  <div class="pinfo"><p>OT preparation, surgical instruments, airway equipment and patient safety.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-ot">Operation Theatre Technology</a><a href="#study-anaesthesia">Anaesthesia Technology</a><a href="#study-instruments">Surgical Instruments</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Operation%20&amp;%20Theatre%20Technology.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="P" data-field="OT &amp; Anaesthesia" data-alias=" anaesthesia anesthesia theatre theater OT" data-draft="0">
+  <summary><span class="pmeta">PhD </span><strong>PhD in Anaesthesia &amp; Operation Theatre Technology</strong></summary>
+  <div class="pinfo"><p>OT preparation, surgical instruments, airway equipment and patient safety.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-ot">Operation Theatre Technology</a><a href="#study-anaesthesia">Anaesthesia Technology</a><a href="#study-instruments">Surgical Instruments</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Operation%20&amp;%20Theatre%20Technology.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="Physiotherapy" data-alias="MPT" data-draft="0">
+  <summary><span class="pmeta">Master  · MPT</span><strong>Master of Physiotherapy</strong></summary>
+  <div class="pinfo"><p>Movement assessment, therapeutic exercise and rehabilitation.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Physiotherapy.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="P" data-field="Physiotherapy" data-alias="" data-draft="0">
+  <summary><span class="pmeta">PhD </span><strong>PhD in Physiotherapy</strong></summary>
+  <div class="pinfo"><p>Movement assessment, therapeutic exercise and rehabilitation.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Physiotherapy.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="T" data-field="Physiotherapy" data-alias="" data-draft="0">
+  <summary><span class="pmeta">Clinical training </span><strong>Clinical Fellowship in Physiotherapy</strong></summary>
+  <div class="pinfo"><p>Movement assessment, therapeutic exercise and rehabilitation.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Physiotherapy.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="Laboratory science" data-alias="MMLS MMLT" data-draft="0">
+  <summary><span class="pmeta">Master  · MMLS</span><strong>Master of Medical Laboratory Science</strong></summary>
+  <div class="pinfo"><p>Haematology, clinical biochemistry, microbiology and quality control.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/MLS%20Curriculum%20NCAHP%202025%20Final.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="Imaging &amp; radiation" data-alias="MMRIT MSc MRIT" data-draft="0">
+  <summary><span class="pmeta">Master  · MMRIT</span><strong>Master in Medical Radiology and Imaging Technology</strong></summary>
+  <div class="pinfo"><p>Radiographic anatomy, CT, MRI and image quality.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/MEDICAL%20RADIOLOGY%20AND%20IMAGING%20TECHNOLOGY.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="P" data-field="Imaging &amp; radiation" data-alias="" data-draft="0">
+  <summary><span class="pmeta">PhD </span><strong>PhD in Medical Radiology and Imaging Technology</strong></summary>
+  <div class="pinfo"><p>Radiographic anatomy, CT, MRI and image quality.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/MEDICAL%20RADIOLOGY%20AND%20IMAGING%20TECHNOLOGY.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="Imaging &amp; radiation" data-alias="MRTT" data-draft="0">
+  <summary><span class="pmeta">Master  · MRTT</span><strong>Master of Radiation Therapy Technology</strong></summary>
+  <div class="pinfo"><p>Oncology, patient positioning and radiation treatment planning.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/RADIOTHERAPY%20TECHNOLOGY.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="Imaging &amp; radiation" data-alias="MSc NMT" data-draft="0">
+  <summary><span class="pmeta">Master  · MSc</span><strong>M.Sc. in Nuclear Medicine Technology</strong></summary>
+  <div class="pinfo"><p>Radiopharmaceuticals, PET and SPECT imaging and radiation safety.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/CurriculumNuclearMedicineTechnology.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="T" data-field="Imaging &amp; radiation" data-alias="" data-draft="0">
+  <summary><span class="pmeta">Clinical training </span><strong>Nuclear Medicine Technology Residency / Internship</strong></summary>
+  <div class="pinfo"><p>Radiopharmaceuticals, PET and SPECT imaging and radiation safety.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/CurriculumNuclearMedicineTechnology.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="P" data-field="Imaging &amp; radiation" data-alias="" data-draft="0">
+  <summary><span class="pmeta">PhD </span><strong>PhD in Nuclear Medicine Technology</strong></summary>
+  <div class="pinfo"><p>Radiopharmaceuticals, PET and SPECT imaging and radiation safety.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/CurriculumNuclearMedicineTechnology.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="Imaging &amp; radiation" data-alias="" data-draft="0">
+  <summary><span class="pmeta">Master </span><strong>M.Sc. in Medical Physics</strong></summary>
+  <div class="pinfo"><p>Radiation measurement, dosimetry and equipment quality assurance.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/MedicalPhysicsCurriculum.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="Imaging &amp; radiation" data-alias="" data-draft="0">
+  <summary><span class="pmeta">Master </span><strong>Advanced Master’s in Radiological / Medical Physics</strong></summary>
+  <div class="pinfo"><p>Radiation measurement, dosimetry and equipment quality assurance.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/MedicalPhysicsCurriculum.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="T" data-field="Imaging &amp; radiation" data-alias="" data-draft="0">
+  <summary><span class="pmeta">Clinical training </span><strong>Medical Physics Residency</strong></summary>
+  <div class="pinfo"><p>Radiation measurement, dosimetry and equipment quality assurance.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/MedicalPhysicsCurriculum.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="P" data-field="Imaging &amp; radiation" data-alias="" data-draft="0">
+  <summary><span class="pmeta">PhD </span><strong>PhD in Medical Physics</strong></summary>
+  <div class="pinfo"><p>Radiation measurement, dosimetry and equipment quality assurance.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/MedicalPhysicsCurriculum.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="Dialysis" data-alias="MDT" data-draft="0">
+  <summary><span class="pmeta">Master  · MDT</span><strong>Master of Dialysis Therapy</strong></summary>
+  <div class="pinfo"><p>Kidney function, fluid balance and dialysis equipment.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Dialysis%20Technology%20&amp;%20Therapy.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="P" data-field="Dialysis" data-alias="" data-draft="0">
+  <summary><span class="pmeta">PhD </span><strong>PhD in Dialysis Therapy</strong></summary>
+  <div class="pinfo"><p>Kidney function, fluid balance and dialysis equipment.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Dialysis%20Technology%20&amp;%20Therapy.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="Respiratory care" data-alias="MSc RT" data-draft="0">
+  <summary><span class="pmeta">Master  · MSc</span><strong>Master of Respiratory Technology</strong></summary>
+  <div class="pinfo"><p>Lung function, oxygen delivery and ventilatory support.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-anaesthesia">Anaesthesia Technology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Respiratory%20Technology_26122025.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="P" data-field="Respiratory care" data-alias="" data-draft="0">
+  <summary><span class="pmeta">PhD </span><strong>PhD in Respiratory Technology</strong></summary>
+  <div class="pinfo"><p>Lung function, oxygen delivery and ventilatory support.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-anaesthesia">Anaesthesia Technology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Respiratory%20Technology_26122025.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="Emergency &amp; trauma" data-alias="MACP" data-draft="0">
+  <summary><span class="pmeta">Master  · MACP</span><strong>Master of Advanced Care Paramedic</strong></summary>
+  <div class="pinfo"><p>Emergency assessment, prehospital care, trauma and burns.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Curriculum%20Taurma%20Burn.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="F" data-field="Emergency &amp; trauma" data-alias="Burn Care Technology" data-draft="0">
+  <summary><span class="pmeta">Specialty </span><strong>Burn Care Technologist</strong></summary>
+  <div class="pinfo"><p>Emergency assessment, prehospital care, trauma and burns.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Curriculum%20Taurma%20Burn.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="P" data-field="Emergency &amp; trauma" data-alias="" data-draft="0">
+  <summary><span class="pmeta">PhD </span><strong>PhD in Trauma and Burn Care</strong></summary>
+  <div class="pinfo"><p>Emergency assessment, prehospital care, trauma and burns.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Curriculum%20Taurma%20Burn.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="Occupational therapy" data-alias="MOT" data-draft="0">
+  <summary><span class="pmeta">Master  · MOT</span><strong>Master of Occupational Therapy</strong></summary>
+  <div class="pinfo"><p>Activities of daily living, function and assistive equipment.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Curriculum%20of%20Occupational%20Therapy_2025v1.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="P" data-field="Occupational therapy" data-alias="" data-draft="0">
+  <summary><span class="pmeta">PhD </span><strong>PhD in Occupational Therapy</strong></summary>
+  <div class="pinfo"><p>Activities of daily living, function and assistive equipment.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Curriculum%20of%20Occupational%20Therapy_2025v1.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="Eye care" data-alias="MOptom" data-draft="0">
+  <summary><span class="pmeta">Master  · MOptom</span><strong>Master of Optometry</strong></summary>
+  <div class="pinfo"><p>Refraction, visual function, contact lenses and low vision.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Optometry.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="P" data-field="Eye care" data-alias="" data-draft="0">
+  <summary><span class="pmeta">PhD </span><strong>PhD in Optometry</strong></summary>
+  <div class="pinfo"><p>Refraction, visual function, contact lenses and low vision.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Optometry.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="Nutrition" data-alias="MND" data-draft="0">
+  <summary><span class="pmeta">Master  · MND</span><strong>Master of Nutrition and Dietetics</strong></summary>
+  <div class="pinfo"><p>Nutrition assessment, diet planning and clinical nutrition.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Nutrition%20and%20Dietetics.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="P" data-field="Nutrition" data-alias="" data-draft="0">
+  <summary><span class="pmeta">PhD </span><strong>PhD in Nutrition and Dietetics</strong></summary>
+  <div class="pinfo"><p>Nutrition assessment, diet planning and clinical nutrition.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Nutrition%20and%20Dietetics.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="Behavioural health" data-alias="MMSW" data-draft="0">
+  <summary><span class="pmeta">Master  · MMSW</span><strong>Master in Medical Social Work</strong></summary>
+  <div class="pinfo"><p>Patient support, family counselling and community services.</p><p>Programme information only</p><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Final_Medical%20%20and%20Psychiatric%20Social%20%20Work_16012026.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="Behavioural health" data-alias="MPSW" data-draft="0">
+  <summary><span class="pmeta">Master  · MPSW</span><strong>Master in Psychiatric Social Work</strong></summary>
+  <div class="pinfo"><p>Patient support, family counselling and community services.</p><p>Programme information only</p><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Final_Medical%20%20and%20Psychiatric%20Social%20%20Work_16012026.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="P" data-field="Behavioural health" data-alias="" data-draft="0">
+  <summary><span class="pmeta">PhD </span><strong>PhD in Medical / Psychiatric Social Work</strong></summary>
+  <div class="pinfo"><p>Patient support, family counselling and community services.</p><p>Programme information only</p><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Final_Medical%20%20and%20Psychiatric%20Social%20%20Work_16012026.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="Health information" data-alias="MHIM" data-draft="0">
+  <summary><span class="pmeta">Master  · MHIM</span><strong>M.Sc. in Health Information Management</strong></summary>
+  <div class="pinfo"><p>Medical records, clinical coding, privacy and health data quality.</p><p>Programme information only</p><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Health%20Information%20Management.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="P" data-field="Health information" data-alias="" data-draft="0">
+  <summary><span class="pmeta">PhD </span><strong>PhD in Health Information Management</strong></summary>
+  <div class="pinfo"><p>Medical records, clinical coding, privacy and health data quality.</p><p>Programme information only</p><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Health%20Information%20Management.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="M" data-field="Physician associates" data-alias="MPA" data-draft="0">
+  <summary><span class="pmeta">Master  · MPA</span><strong>Master of Physician Associate Studies</strong></summary>
+  <div class="pinfo"><p>Patient history, clinical examination and team-based care.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Physician%20Associate.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="P" data-field="Physician associates" data-alias="" data-draft="0">
+  <summary><span class="pmeta">PhD </span><strong>PhD in Physician Associate Studies</strong></summary>
+  <div class="pinfo"><p>Patient history, clinical examination and team-based care.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/Curriculum/Physician%20Associate.pdf">NCAHP handbook ↗</a></div></details><details class="programme" data-level="B" data-field="Cardiac care" data-alias="BSc PrT" data-draft="1">
+  <summary><span class="pmeta">Draft · Bachelor  · BSc</span><strong>B.Sc. in Perfusion Technology</strong></summary>
+  <div class="pinfo"><p>Cardiopulmonary bypass, circulation and perfusion equipment.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-anaesthesia">Anaesthesia Technology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/DraftCurriculum/BScPrTDraftCurriculum.pdf">Draft curriculum ↗</a></div></details><details class="programme" data-level="D" data-field="Emergency &amp; trauma" data-alias="DEMTCT" data-draft="1">
+  <summary><span class="pmeta">Draft · Diploma  · DEMTCT</span><strong>Diploma in Emergency Medical and Trauma Care Technology</strong></summary>
+  <div class="pinfo"><p>Emergency response, trauma assessment and patient transport.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-physiology">Human Physiology</a><a href="#study-infection">Infection Control</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/DraftCurriculum/DraftCurriculumDEMTCT.pdf">Draft curriculum ↗</a></div></details><details class="programme" data-level="B" data-field="Medical equipment" data-alias="BME" data-draft="1">
+  <summary><span class="pmeta">Draft · Bachelor  · BME</span><strong>Undergraduate Programme in Biomedical Engineering</strong></summary>
+  <div class="pinfo"><p>Medical instrumentation, device design and hospital engineering.</p><b>Related academy subjects</b><div class="related"><a href="#study-anatomy">Human Anatomy</a><a href="#study-ot">Operation Theatre Technology</a></div><a target="_blank" rel="noopener noreferrer" href="https://ncahp.abdm.gov.in/DraftCurriculum/DraftUG_BMEcurriculum.pdf">Draft curriculum ↗</a></div></details></div>
+<button type="button" id="pMore" hidden>Show more</button>
+<p class="psource">Check <a href="https://ncahp.abdm.gov.in/Curriculum" target="_blank" rel="noopener">NCAHP curricula and corrections ↗</a> and <a href="https://ncahp.abdm.gov.in/DraftCurriculum" target="_blank" rel="noopener">drafts ↗</a> for current guidance. Confirm programme titles, admission and eligibility with the institution.</p>
+</div>
+<div id="subjects"><h2>Academy study materials</h2><p>Hindi and English notes, diagrams and practice questions. ₹399 per subject. The Anatomy terminology demo is free.</p></div>
+<div class="courses">
 
-    <div class="courses">
-
-        <div class="card">
+        <div class="card" id="study-anatomy">
             <h3>Human Anatomy</h3>
             <p>Learn the structure of the human body, semester by semester.</p><p><a href="anatomy.html">Free terminology demo</a></p>
-<a style="display:inline-block;background:#075985;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:bold;margin:5px" href="student.html?course=anatomy">Full course · ₹399</a>
+<a style="display:inline-block;background:#075985;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:bold;margin:5px" href="student.html?course=anatomy">Subject · ₹399</a>
 </div>
 
-        <div class="card">
+        <div class="card" id="study-physiology">
             <h3>Human Physiology</h3>
             <p>Understand the functions of human body systems.</p>
-<a style="display:inline-block;background:#075985;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:bold;margin:5px" href="student.html?course=physiology">Full course · ₹399</a>
+<a style="display:inline-block;background:#075985;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:bold;margin:5px" href="student.html?course=physiology">Subject · ₹399</a>
 </div>
 
-        <div class="card">
+        <div class="card" id="study-ot">
             <h3>Operation Theatre Technology</h3>
             <p>Learn OT equipment, procedures and patient safety.</p>
-<a style="display:inline-block;background:#075985;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:bold;margin:5px" href="student.html?course=ot">Full course · ₹399</a>
+<a style="display:inline-block;background:#075985;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:bold;margin:5px" href="student.html?course=ot">Subject · ₹399</a>
 </div>
 
-        <div class="card">
+        <div class="card" id="study-anaesthesia">
             <h3>Anaesthesia Technology</h3>
             <p>Learn anaesthesia machines, drugs and breathing circuits.</p>
-<a style="display:inline-block;background:#075985;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:bold;margin:5px" href="student.html?course=anaesthesia">Full course · ₹399</a>
+<a style="display:inline-block;background:#075985;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:bold;margin:5px" href="student.html?course=anaesthesia">Subject · ₹399</a>
 </div>
 
-        <div class="card">
+        <div class="card" id="study-instruments">
             <h3>Surgical Instruments</h3>
             <p>Identification and uses of surgical instruments.</p>
-<a style="display:inline-block;background:#075985;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:bold;margin:5px" href="student.html?course=instruments">Full course · ₹399</a>
+<a style="display:inline-block;background:#075985;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:bold;margin:5px" href="student.html?course=instruments">Subject · ₹399</a>
 </div>
 
-        <div class="card">
+        <div class="card" id="study-infection">
             <h3>Infection Control</h3>
             <p>Sterilization, disinfection and hospital safety.</p>
-<a style="display:inline-block;background:#075985;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:bold;margin:5px" href="student.html?course=infection">Full course · ₹399</a>
+<a style="display:inline-block;background:#075985;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:bold;margin:5px" href="student.html?course=infection">Subject · ₹399</a>
 </div>
 
     </div>
@@ -208,7 +386,7 @@ footer {
 
         <div class="card" id="notes">
             <h3>Study Material</h3>
-            <p>Six courses · ₹399 each</p><a href="#courses">Browse courses</a> · <a href="anatomy.html">Free Anatomy demo</a>
+            <p>Six subjects · ₹399 each</p><a href="#subjects">Browse subjects</a> · <a href="anatomy.html">Free Anatomy demo</a>
         </div>
 
         <div class="card" id="test">
@@ -541,6 +719,31 @@ document.querySelectorAll("#mockCards .card").forEach(card => {
 });
 </script>
 
-</body>
+<script>(()=>{
+const by=id=>document.getElementById('p'+id);
+const list=[...by('List').querySelectorAll('details')];
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const index=list.map(d=>norm(d.querySelector('summary').textContent+' '+d.dataset.alias+' '+d.dataset.field));
+let limit=12;
+function update(reset=true){
+ if(reset)limit=12;
+ const otOnly=norm(by('Search').value)==='ot';const words=by('Search').value.trim().split(/\s+/).map(norm);
+ const field=by('Field').value,level=by('Level').value;
+ let matches=0;
+ list.forEach((d,i)=>{
+ const ok=(!otOnly||['OT & Anaesthesia','Occupational therapy'].includes(d.dataset.field))&&(!field||field===d.dataset.field)&&(!level||level===d.dataset.level)&&(by('Draft').checked||d.dataset.draft==="0")&&(otOnly||words.every(w=>index[i].includes(w)));
+ d.hidden=!(ok&&++matches<=limit);
+ if(d.hidden)d.open=false;
+ });
+ by('Count').textContent=matches?'Showing '+Math.min(matches,limit)+' of '+matches+' entries':'No matches. Try another name or reset the filters.';
+ by('More').hidden=matches<=limit;
+ by('More').textContent='Show '+Math.min(12,Math.max(0,matches-limit))+' more';
+}
+for(const k of ['Search','Level','Field','Draft'])by(k).oninput=()=>update();
+by('More').onclick=()=>{limit+=12;update(false)};
+by('Reset').onclick=()=>{for(const k of ['Search','Level','Field'])by(k).value='';by('Draft').checked=false;list.forEach(d=>d.open=false);update();by('Search').focus()};
+update();
+})();
+</script></body>
 </html>
 
