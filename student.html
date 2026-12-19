@@ -206,7 +206,7 @@ autocomplete="current-password" required>
 <p id="welcome"></p>
 <p id="studentMobile"></p>
 <p>Account Status: Approved</p>
-<section style="padding:16px;background:#edf7fa;border-radius:12px;margin:16px 0"><h3>My Performance</h3><p id="performanceStatus" role="status">Account-linked results are not available yet.</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div style="background:white;padding:12px;border-radius:8px"><small>Tests attempted</small><p style="font-size:24px;margin:8px 0">—</p></div><div style="background:white;padding:12px;border-radius:8px"><small>Latest score</small><p style="font-size:24px;margin:8px 0">—</p></div><div style="background:white;padding:12px;border-radius:8px"><small>Best score</small><p style="font-size:24px;margin:8px 0">—</p></div><div style="background:white;padding:12px;border-radius:8px"><small>Accuracy</small><p style="font-size:24px;margin:8px 0">—</p></div></div><h4>Subject-wise performance</h4><p>Available after account-linked test results are enabled.</p><h4>Test history &amp; incorrect answers</h4><p>Results and review practice will appear here when result saving is enabled.</p><a class="btn" href="index.html#mockseries">Explore free practice tests</a></section>
+<section style="padding:16px;background:#edf7fa;border-radius:12px;margin:16px 0"><h3>My Performance</h3><p id="performanceStatus" role="status"></p><div id="performanceStats" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"></div><h4>Account-linked free mock test</h4><select id="performanceExam" style="width:100%;padding:10px"><option value="sgpgi">SGPGI</option><option value="kgmu">KGMU</option><option value="bhu">BHU</option><option value="aiims">AIIMS</option><option value="ot">OT</option><option value="rml">RMLIMS</option></select><button type="button" id="performanceStart">Start 10 free questions</button><form id="performanceQuiz" hidden></form><h4>Test history (latest 100)</h4><div id="performanceHistory"></div></section>
 
 <a class="btn" href="index.html#mockseries">
 Explore Mock Tests
@@ -491,7 +491,7 @@ el("login").addEventListener(
 
     el("registerCard").hidden = true;
     el("loginCard").hidden = true;
-    el("dashboard").hidden = false;
+    el("dashboard").hidden = false; refreshPerformance();
 
     status("Login successful.");
 
@@ -762,6 +762,27 @@ window.addEventListener("pageshow",e=>{if(e.persisted&&token)checkCourse()});
  window.addEventListener('storage',show);window.addEventListener('focus',show);show();
 })();
 </script>
-</body>
+<script>
+async function refreshPerformance(){
+ const session=token, status=el("performanceStatus"), stats=el("performanceStats"), history=el("performanceHistory");
+ stats.replaceChildren();history.replaceChildren();el("performanceQuiz").hidden=true;el("performanceQuiz").replaceChildren();
+ try{
+ const {results}=await request("/students/performance");if(!session||session!==token)return;
+ const total=results.reduce((n,r)=>n+r.total,0),correct=results.reduce((n,r)=>n+r.correct,0);
+ for(const [label,value] of [["Recent attempts",results.length],["Latest score",results.length?results[0].correct+"/"+results[0].total:"—"],["Best score",results.length?Math.max(...results.map(r=>Math.round(100*r.correct/r.total)))+"%":"—"],["Accuracy",total?Math.round(100*correct/total)+"%":"—"]]){
+ const p=document.createElement("p");p.textContent=label+": "+value;stats.append(p);}
+ for(const r of results){const d=document.createElement("details"),t=document.createElement("summary");t.textContent=r.exam.toUpperCase()+" · "+r.correct+"/"+r.total+" · "+new Date(r.created_at).toLocaleDateString();d.append(t);for(const q of r.review){const p=document.createElement("p");p.textContent=q.question+" — Correct: "+q.answer+". "+q.explanation;d.append(p);}history.append(d);}
+ status.textContent=results.length?"Results saved to your account.":"No attempts yet.";
+ }catch{if(session===token)status.textContent="Results service unavailable. Try again after login.";}
+}
+el("performanceStart").onclick=async()=>{
+ const session=token,exam=el("performanceExam").value,f=el("performanceQuiz");f.replaceChildren();f.hidden=true;
+ try{const {questions}=await request("/students/preview/"+exam);if(!session||session!==token)return;
+ questions.forEach((q,i)=>{const field=document.createElement("fieldset"),legend=document.createElement("legend");legend.textContent=(i+1)+". "+q[0];field.append(legend);q.slice(1).forEach((v,j)=>{const l=document.createElement("label"),a=document.createElement("input");a.type="radio";a.name="q"+i;a.value=j;a.required=true;l.append(a,document.createTextNode(v));field.append(l,document.createElement("br"));});f.append(field);});
+ const submit=document.createElement("button");submit.textContent="Submit and save result";f.append(submit);f.hidden=false;
+ f.onsubmit=async e=>{e.preventDefault();if(session!==token||submit.disabled)return;submit.disabled=true;try{const answers=questions.map((_,i)=>Number(new FormData(f).get("q"+i)));await request("/students/preview/"+exam,{answers});if(session===token)await refreshPerformance();}catch{if(session===token){submit.disabled=false;el("performanceStatus").textContent="Could not save result. Please retry.";}}};
+ }catch{if(session===token)el("performanceStatus").textContent="Could not load test.";}
+};
+</script></body>
 </html>
 
