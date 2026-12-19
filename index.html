@@ -265,7 +265,7 @@ footer {
 @media(max-width:370px){.wordmark span{font-size:15px}}
 </style>
 <style>.quickStart{text-align:center;padding:36px 20px}.quickStart h2{margin:0 0 8px}.quickStart>p{color:#405b70;margin:0 0 22px}.quickGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.quickGrid a{display:flex;flex-direction:column;gap:8px;text-align:left;text-decoration:none;background:white;border:1px solid #c8dde9;border-radius:12px;padding:20px;color:#073b65}.quickGrid a:hover,.quickGrid a:focus-visible{border-color:#006f70;outline:2px solid #006f70;outline-offset:2px}.quickGrid span{font-size:14px;line-height:1.5;color:#405b70}@media(max-width:460px){.startLinks{grid-template-columns:1fr}.quickStart{padding:26px 14px}}</style>
-<style>.youtubeLink{display:inline-block;background:#b91c1c;color:#fff!important;border-radius:8px;padding:12px 18px;text-decoration:none;font-weight:700;max-width:100%;box-sizing:border-box}.youtubeLink:focus-visible{outline:3px solid #075985;outline-offset:3px}</style></head>
+<style>.youtubeLink{display:inline-block;background:#b91c1c;color:#fff!important;border-radius:8px;padding:12px 18px;text-decoration:none;font-weight:700;max-width:100%;box-sizing:border-box}.youtubeLink:focus-visible{outline:3px solid #075985;outline-offset:3px}</style><style>.revisionGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;text-align:left}.revisionGrid details{border:1px solid #b9d3e2;border-radius:10px;padding:14px;background:#fff;color:#163b53}.revisionGrid summary{cursor:pointer;font-weight:700}.revisionGrid p{line-height:1.6}</style></head>
 
 <body>
 
@@ -278,7 +278,7 @@ footer {
  <path d="M7 24H17L20 19L24 29L28 15L32 24H41" fill="none" stroke="#9bf5dc" stroke-width="2.4" stroke-linejoin="round"/></svg>
  <span>Allied Health Care<small>Academy</small></span></a>
  <nav aria-label="Main navigation" id="mainLinks">
- <a href="#home">Home</a><a href="#courses">Courses</a><a href="#notes">Study Material</a><a href="#videos">Video Classes</a><a href="#test">Online Test</a><a href="#mockseries">Mock Tests</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+ <a href="#home">Home</a><a href="#courses">Courses</a><a href="#notes">Study Material</a><a href="#revision">Free Notes</a><a href="#videos">Video Classes</a><a href="#test">Online Test</a><a href="#mockseries">Mock Tests</a><a href="#about">About Us</a><a href="#contact">Contact</a>
  </nav>
  <a class="studentEntry" href="student.html">Login / Register</a>
  <button id="navToggle" type="button" aria-controls="mainLinks" aria-expanded="false" aria-label="Open menu"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H21M3 12H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -525,13 +525,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.classList.conta
 
         <div class="card" id="test">
             <h3>Online MCQ Test</h3>
-            <p>Practice questions and prepare for examinations.</p>
-            <p>Coming Soon</p>
+            <p>Practice questions and prepare for examinations.</p><p><a href="#quizForm">Start free 10-question practice</a></p>
         </div>
 
     </div>
 </section>
 
+<section id="revision" class="about"><h2>Free OT &amp; Anaesthesia Revision Notes</h2><p>Quick revision for allied health students. These summaries are educational and do not replace clinical protocols.</p><div class="revisionGrid">
+<details><summary>Vital signs</summary><p>Typical resting adult values: pulse 60–100/min, respiratory rate 12–20/min, and temperature approximately 36.5–37.5°C. Interpret blood pressure and oxygen saturation in clinical context.</p></details>
+<details><summary>Sterilization and disinfection</summary><p>Sterilization eliminates all forms of microbial life including bacterial spores. Disinfection reduces or eliminates many pathogenic microorganisms on objects. Steam under pressure is commonly used for compatible instruments; follow validated cycles and manufacturer instructions.</p></details>
+<details><summary>Anaesthesia breathing systems</summary><p>Breathing systems deliver gases to patients and remove exhaled gases. Mapleson systems depend on fresh gas flow and ventilation mode. Circle systems use unidirectional valves and a carbon dioxide absorber to permit rebreathing of gas after CO₂ removal.</p></details>
+<details><summary>Monitoring during anaesthesia</summary><p>Pulse oximetry estimates arterial oxygen saturation; ECG monitors cardiac electrical activity; capnography measures exhaled carbon dioxide; non-invasive blood pressure monitoring estimates arterial pressure. Monitoring must follow local clinical standards.</p></details>
+<details><summary>Surgical instruments</summary><p>Scalpels cut tissue, haemostats clamp vessels, retractors expose the operative field, needle holders hold suture needles, and tissue forceps grasp tissue. Instrument selection depends on tissue and procedure.</p></details>
+<details><summary>Infection prevention</summary><p>Hand hygiene, appropriate personal protective equipment, aseptic technique, safe sharps disposal and validated instrument reprocessing reduce healthcare-associated infection risk.</p></details>
+</div></section>
 <section id="contact" class="about" aria-labelledby="contact-title">
     <h2 id="contact-title">Contact Us</h2>
     <p><strong>Allied Health Care Academy</strong></p>
