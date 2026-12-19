@@ -1,4 +1,56 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIIMS CRE Mock Test | Allied Health Care Academy</title>
-<style>body{margin:0;font:16px Arial,sans-serif;background:#eef2f7;color:#17263b}header{background:#073b65;color:white;padding:24px;text-align:center}main{max-width:480px;margin:32px auto;padding:24px;background:white;border-radius:12px}a{display:block;text-align:center;background:#075985;color:white;border-radius:8px;padding:14px;text-decoration:none}p{line-height:1.5}</style></head>
-<body><header><h1>Allied Health Care Academy</h1></header><main><h2>AIIMS CRE Mock Test – 01</h2><p>100 questions · 90 minutes · ₹99</p><p>Sign in to the student dashboard to check payment availability or open your purchased test.</p><a href="student.html">Student Login / Register</a><p><a href="index.html">Back to Home</a></p></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIIMS CRE • Free practice | Allied Health Care Academy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff6fa;color:#103553;font:17px/1.55 Arial,sans-serif}header{background:#073b65;padding:18px;text-align:center}header a{color:white;font-weight:bold;text-decoration:none}main{max-width:720px;margin:auto;padding:18px}h1{font-size:1.7rem;margin:10px 0}a{color:#075985}fieldset,#result{min-width:0;background:white;border:1px solid #ccdfea;border-radius:16px;margin:16px 0;padding:18px}label{display:block;border:1px solid #ccdfea;border-radius:10px;padding:11px;margin:8px 0;cursor:pointer}label:has(:checked){border-color:#047a74;background:#e0f6ef}input{accent-color:#047a74}button,select{font:inherit;border-radius:9px;padding:10px 15px;border:1px solid #075985;background:white;color:#075985;cursor:pointer}button[type=submit],#again{background:#075985;color:white;width:100%}aside{position:sticky;top:0;background:#eff6fa;padding:8px 0;display:flex;align-items:center;justify-content:space-between;z-index:1}small{color:#08665e;font-weight:bold}#result{scroll-margin-top:80px}h2{margin:0}p{margin:10px 0}footer{padding:20px 0}button[hidden]{display:none}
+</style></head><body><header><a href="index.html#mockseries">← Allied Health Care Academy</a></header>
+<main><small>OT &amp; ANAESTHESIA • FREE PREVIEW</small><h1>AIIMS CRE practice</h1>
+<p id="intro"></p><aside><strong id="count"></strong><select id="lang" aria-label="Language"><option value="0">English</option><option value="1">हिन्दी</option></select></aside>
+<div id="result" tabindex="-1" hidden></div><form><div id="items"></div><button type="submit" id="submit"></button></form>
+<button id="again" hidden></button>
+<footer>Full mock · 100 questions · 90 minutes · ₹99<br><a href="student.html">Student login &amp; access status</a> · <a href="index.html#courses">Courses</a></footer>
+<script>
+const bank=[
+["Which monitor displays a waveform of exhaled CO₂?","साँस छोड़ते समय CO₂ का ग्राफ किससे मिलता है?","ECG|Capnograph|Pulse oximeter|Spirometer",1,"Capnography plots carbon dioxide through the breathing cycle.","Capnography में श्वसन चक्र के दौरान CO₂ का स्तर ग्राफ पर दिखता है।"],
+["What does a pulse oximeter estimate?","Pulse oximeter किसका अनुमान लगाता है?","PaCO₂|Blood pressure|SpO₂|Tidal volume",2,"SpO₂ estimates arterial oxygen saturation. It does not measure ventilation directly.","SpO₂ धमनी के रक्त में ऑक्सीजन संतृप्ति का अनुमान है। इससे वेंटिलेशन सीधे नहीं मापा जाता।"],
+["Which material absorbs CO₂ in a circle system?","Circle system में CO₂ कौन सोखता है?","Soda lime|Silica gel|Gauze|Saline",0,"Soda lime removes carbon dioxide from exhaled gas before reuse.","Soda lime बाहर छोड़ी गई गैस से CO₂ हटाता है ताकि गैस का दोबारा उपयोग हो सके।"],
+["Which instrument is designed to hold a suture needle?","टाँके की सुई पकड़ने के लिए कौन सा उपकरण बनाया गया है?","Babcock forceps|Mayo scissors|Langenbeck retractor|Mayo-Hegar needle holder",3,"The short, firm jaws hold the needle while suturing.","इसके छोटे और मजबूत जबड़े सिलाई के दौरान सुई पकड़ते हैं।"],
+["Which structure separates the thoracic and abdominal cavities?","छाती और पेट की गुहाओं को कौन अलग करता है?","Pleura|Diaphragm|Pericardium|Sternum",1,"The diaphragm forms the muscular floor of the thorax.","Diaphragm छाती की गुहा का पेशीय तल बनाता है।"],
+["Which process uses saturated steam under pressure?","किस प्रक्रिया में दबाव के साथ संतृप्त भाप का प्रयोग होता है?","Dry heat|UV irradiation|Autoclaving|Filtration",2,"Steam transfers heat as it condenses on cooler surfaces.","भाप ठंडी सतह पर संघनित होकर ऊष्मा छोड़ती है।"],
+["Which device delivers a controlled concentration of volatile anaesthetic into the gas flow?","गैस प्रवाह में वाष्पशील एनेस्थेटिक की नियंत्रित मात्रा कौन मिलाता है?","Vaporizer|Reservoir bag|APL valve|CO₂ absorber",0,"A vaporizer converts liquid agent to vapour and regulates its output.","Vaporizer तरल दवा को वाष्प में बदलकर उसका आउटपुट नियंत्रित करता है।"],
+["When does the WHO surgical safety checklist time-out occur?","WHO की सर्जिकल सेफ्टी चेकलिस्ट में टाइम-आउट कब होता है?","Before admission|Before discharge|After wound closure|Before skin incision",3,"The team confirms key safety details together before incision.","चीरा लगाने से पहले टीम मिलकर ज़रूरी सुरक्षा जाँच की पुष्टि करती है।","भर्ती से पहले|छुट्टी से पहले|घाव बंद करने के बाद|चीरा लगाने से पहले"],
+["A student answers 36 of 45 questions correctly. What percentage is correct?","45 में से 36 उत्तर सही हैं। कितने प्रतिशत सही हैं?","75%|80%|85%|90%",1,"36 ÷ 45 × 100 = 80%.","36 ÷ 45 × 100 = 80%।"],
+["Find the next term in 3, 6, 12, 24, …","अगली संख्या चुनें। 3, 6, 12, 24, …","30|36|48|60",2,"Each term is twice the previous term.","हर संख्या पिछली संख्या की दोगुनी है।"]
+];
+const $=id=>document.getElementById(id), answers=Array(bank.length).fill(-1);
+let done=false;
+function draw(){
+ const hi=+$('lang').value,t=(en,h)=>hi?h:en;
+ document.documentElement.lang=t('en','hi');
+ $('intro').textContent=t('8 technical + 2 general questions. Practice scoring only. Correct +1, incorrect −0.25, skipped 0.','8 तकनीकी और 2 सामान्य प्रश्न। अभ्यास के अंक • सही +1, गलत −0.25, छोड़ा हुआ 0।');
+ const attempted=answers.filter(a=>a>=0).length;
+ $('count').textContent=attempted+' / 10 '+t('answered','हल किए');
+ $('items').innerHTML=bank.map((q,i)=>{
+ const opts=(hi&&q[6]||q[2]).split('|'),a=answers[i];
+ return '<fieldset aria-labelledby="q'+i+'"><small>'+ (i+1)+' / 10 · '+(i<8?t('Technical','तकनीकी'):t('General','सामान्य'))+'</small><p id="q'+i+'"><b>'+q[hi]+'</b></p>'+opts.map((o,j)=>'<label><input type="radio" name="n'+i+'" value="'+j+'" '+(a===j?'checked ':'')+(done?'disabled':'')+'> '+o+'</label>').join('')+(done?'<p><b>'+(a<0?t('Skipped','छोड़ा'):a===q[3]?t('Correct','सही'):t('Incorrect','गलत'))+' · '+t('Answer','उत्तर')+' — '+opts[q[3]]+'</b></p>'+q[4+hi]:'<button type="button" data-clear="'+i+'">'+t('Clear','उत्तर हटाएँ')+'</button>')+'</fieldset>'
+ }).join('');
+ $('submit').textContent=t('Submit & review','जमा करें और उत्तर देखें');
+ $('again').textContent=t('Try again','फिर से हल करें');
+ $('submit').hidden=done;$('result').hidden=$('again').hidden=!done;
+ if(done){
+ const right=bank.filter((q,i)=>q[3]===answers[i]).length,wrong=attempted-right,score=right-wrong*.25;
+ $('result').innerHTML='<h2>'+score+' / 10</h2>'+right+t(' correct · ',' सही · ')+wrong+t(' incorrect · ',' गलत · ')+(10-attempted)+t(' skipped',' छोड़े');
+ return score;
+ }
+}
+$('lang').onchange=draw;
+$('items').onchange=e=>{answers[+e.target.name.slice(1)]=+e.target.value;$('count').textContent=answers.filter(a=>a>=0).length+' / 10 '+(+$('lang').value?'हल किए':'answered')};
+$('items').onclick=e=>{const i=e.target.dataset.clear;if(i!==undefined){answers[i]=-1;draw();document.querySelector('[name=n'+i+']').focus({preventScroll:true})}};
+document.forms[0].onsubmit=e=>{
+ e.preventDefault();if(done)return;done=true;const score=draw();
+ try{const k='ahca.preview.v1',old=JSON.parse(localStorage.getItem(k)||'{}');localStorage.setItem(k,JSON.stringify({last:score,best:Math.max(old.best??score,score)}))}catch{}
+ $('result').focus();$('result').scrollIntoView();
+};
+$('again').onclick=()=>{answers.fill(-1);done=false;draw();window.scrollTo(0,0)};
+draw();
+</script></main></body></html>
