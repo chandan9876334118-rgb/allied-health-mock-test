@@ -118,7 +118,7 @@ Back to Home
 </a>
 </header>
 
-<main>
+<main><p id="courseIntro" hidden style="background:#e0f3f1;padding:14px;border-radius:10px;font-weight:bold"></p>
 
 <p id="status" role="status" aria-live="polite">
 Checking availability...
@@ -215,6 +215,24 @@ Explore Mock Tests
 Study Materials
 </a>
 
+<section style="margin:20px 0;border-top:1px solid #bfdbec;border-bottom:1px solid #bfdbec;padding-bottom:18px">
+<h2>My courses</h2>
+<a href="anatomy.html" target="_blank" rel="noopener">Free Anatomy demo</a>
+<label for="coursePicker">Full course · ₹399 each</label>
+<select id="coursePicker" style="width:100%;padding:12px;font-size:16px;border-radius:8px"></select>
+<p id="courseMsg" role="status"></p>
+<button type="button" hidden id="courseBuy">Buy selected course · ₹399</button>
+<button type="button" hidden id="readCourse">Open course</button>
+<button type="button" id="courseRefresh" style="background:#116b61">Check course payment</button>
+</section>
+<dialog id="readerDialog" style="width:min(1060px,98vw);height:96dvh;border:0;border-radius:12px;padding:5px">
+<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:5px">
+<b id="readerTitle" style="margin-right:auto"></b>
+<button id="lessons" style="width:auto;margin:0;padding:8px">Lessons</button>
+<button id="revision" style="width:auto;margin:0;padding:8px">Sem 1–8</button>
+<button id="closeReader" style="width:auto;margin:0;padding:8px">Close</button></div>
+<iframe sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" title="Private course reader" id="reader" style="border:0;width:100%;height:calc(100% - 85px)"></iframe>
+</dialog>
 <div id="aiimsPayment">
 
 <h3>AIIMS CRE Mock Test - 01</h3>
@@ -469,11 +487,12 @@ el("login").addEventListener(
 
     status("Login successful.");
 
+    checkCourse();
     await checkAiimsPayment();
 
   }catch(error){
 
-    token = null;
+    token = null; clearReader();
 
     el("dashboard").hidden = true;
     el("registerCard").hidden = false;
@@ -494,7 +513,7 @@ el("login").addEventListener(
 
 el("logout").addEventListener("click",()=>{
 
-  token = null;
+  token = null; clearReader();
 
   el("welcome").textContent = "";
   el("studentMobile").textContent = "";
@@ -635,7 +654,91 @@ el("aiimsBuy").addEventListener("click",async()=>{
 });
 initialize();
 
+
+const catalog={"anatomy": "Human Anatomy", "physiology": "Human Physiology", "ot": "Operation Theatre Technology", "anaesthesia": "Anaesthesia Technology", "instruments": "Surgical Instruments", "infection": "Infection Control"};
+const chosen=new URLSearchParams(location.search).get("course");
+const picker=el("coursePicker");
+for(const [id,name] of Object.entries(catalog)) picker.add(new Option(name,id));
+if(Object.hasOwn(catalog,chosen)){
+ picker.value=chosen;
+ el("courseIntro").hidden=false;
+ el("courseIntro").textContent=catalog[chosen]+" · ₹399 — Sign in to check access or purchase this course.";
+}
+let courseSession=0;
+const cmsg=el("courseMsg"),buy=el("courseBuy"),openReader=el("readCourse");
+function clearReader(){
+ courseSession++;
+ el("reader").removeAttribute("srcdoc");
+ el("readerDialog").close();
+ el("revision").onclick=null;
+ el("lessons").onclick=null;
+ buy.hidden=openReader.hidden=true;
+ cmsg.textContent="";
+}
+async function checkCourse(){
+ clearReader();
+ if(!token)return;
+ const current=courseSession;
+ cmsg.textContent="Checking your course…";
+ try{
+  const state=await request("/students/courses/"+picker.value+"/access");
+  if(current!==courseSession)return;
+  if(state.purchased){
+   openReader.hidden=false;
+   cmsg.textContent="Purchased · Access confirmed.";
+  }else if(state.pending){
+   cmsg.textContent="Payment pending. Check status before paying again.";
+  }else if(state.liveEnabled && state.mode==="live" && window.Razorpay){
+   buy.hidden=false;
+   cmsg.textContent="₹399 for "+catalog[picker.value]+" only.";
+  }else cmsg.textContent="₹399 · Enrolment is not open yet. No payment will be taken.";
+ }catch{
+  if(current===courseSession)cmsg.textContent="Access check unavailable. Please retry before paying.";
+ }
+}
+picker.onchange=checkCourse;
+el("courseRefresh").onclick=checkCourse;
+openReader.onclick=async()=>{
+ const current=courseSession;
+ try{
+  const data=await request("/students/courses/"+picker.value+"/read");
+  if(current!==courseSession||!token)return;
+  if(!data.success||!data.html)throw Error();
+  el("readerTitle").textContent=catalog[picker.value];
+  el("revision").hidden=el("lessons").hidden=!data.revision;
+  el("revision").onclick=()=>el("reader").srcdoc=data.revision;
+  el("lessons").onclick=()=>el("reader").srcdoc=data.html;
+  el("lessons").click();
+  el("readerDialog").showModal();
+ }catch{if(current===courseSession)cmsg.textContent="Unable to open. Check access again."}
+};
+el("closeReader").onclick=()=>el("readerDialog").close();
+el("readerDialog").onclose=()=>el("reader").removeAttribute("srcdoc");
+buy.onclick=async()=>{
+ if(!token||buy.hidden||buy.disabled)return;
+ const id=picker.value,current=courseSession,path="/students/courses/"+id;
+ buy.disabled=picker.disabled=el("courseRefresh").disabled=true;
+ const unlock=()=>{buy.disabled=picker.disabled=el("courseRefresh").disabled=false};
+ const pending=()=>{unlock();if(current===courseSession){buy.hidden=true;cmsg.textContent="Check payment status before trying again."}};
+ try{
+  const order=await request(path+"/order",{});
+  if(current!==courseSession){unlock();return}
+  if(order.purchased){unlock();return checkCourse()}
+  if(order.amount!==39900||order.currency!=="INR"||!order.keyId?.startsWith("rzp_live_")||!order.orderId?.startsWith("order_"))throw Error();
+  const checkout=new Razorpay({key:order.keyId,amount:39900,currency:"INR",order_id:order.orderId,
+    name:"Allied Health Care Academy",description:catalog[id]+" · Full course",
+    modal:{ondismiss:pending},handler:async p=>{
+     if(current!==courseSession||p.razorpay_order_id!==order.orderId){pending();return}
+     cmsg.textContent="Verifying your payment…";
+     try{await request(path+"/verify",p);unlock();if(current===courseSession)await checkCourse()}catch{pending()}
+    }});
+  checkout.open();
+ }catch{pending()}
+};
+window.addEventListener("pagehide",clearReader);
+window.addEventListener("pageshow",e=>{if(e.persisted&&token)checkCourse()});
 </script>
 
 </body>
 </html>
+
