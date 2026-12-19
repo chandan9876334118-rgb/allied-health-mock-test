@@ -105,7 +105,7 @@ footer{
   padding:20px;
 }
 </style>
-</head>
+<style>.password-toggle{display:flex;align-items:center;gap:8px;margin:8px 0 14px;font-size:14px}.password-toggle input{width:auto;margin:0;flex:none}details summary{cursor:pointer;color:#075985}#registerCard,#loginCard{scroll-margin-top:20px}</style></head>
 
 <body>
 
@@ -169,6 +169,7 @@ and manual admin approval.
 </p>
 
 <button disabled>Register Now</button>
+<p><a href="#loginCard">Already registered? Sign in</a></p>
 
 </form>
 </div>
@@ -179,6 +180,7 @@ and manual admin approval.
 
 <form id="login">
 
+<p>New student? <a href="#registerCard">Create an account</a>.</p>
 <label for="loginMobile">Mobile Number</label>
 
 <input id="loginMobile" name="mobile"
@@ -195,6 +197,7 @@ maxlength="128"
 autocomplete="current-password" required>
 
 <button disabled>Login</button>
+<details style="margin-top:16px"><summary>Forgot password?</summary><p>Contact the academy administrator using your registered mobile number to request account recovery. Never share your password or OTP. Automated password reset is not available yet.</p></details>
 
 </form>
 </div>
@@ -739,6 +742,16 @@ window.addEventListener("pagehide",clearReader);
 window.addEventListener("pageshow",e=>{if(e.persisted&&token)checkCourse()});
 </script>
 
-</body>
+<script>
+for(const ids of [["password","confirm"],["loginPassword"]]){
+ const input=document.getElementById(ids[ids.length-1]);
+ const label=document.createElement("label");label.className="password-toggle";
+ const toggle=document.createElement("input");toggle.type="checkbox";
+ label.append(toggle,document.createTextNode("Show password"));input.after(label);
+ toggle.addEventListener("change",()=>{for(const id of ids)document.getElementById(id).type=toggle.checked?"text":"password"});
+ input.form.addEventListener("reset",()=>{toggle.checked=false;for(const id of ids)document.getElementById(id).type="password"});
+ input.form.addEventListener("submit",()=>{toggle.checked=false;for(const id of ids)document.getElementById(id).type="password"});
+}
+</script></body>
 </html>
 
