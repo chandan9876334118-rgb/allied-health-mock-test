@@ -302,6 +302,96 @@ bar.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setNav(false
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.classList.contains('expanded')){setNav(false);menu.focus()}});
 })();
 </script>
+<style>
+.quickRow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:16px;background:#fff}
+.quickRow a{color:#07466b;text-decoration:none;font-weight:bold;padding:10px 14px;border-radius:9px;background:#e8f4fa}
+.quickRow a:hover,.quickRow a:focus{background:#073b65;color:white}
+#mockCards button:enabled{cursor:pointer;font-weight:bold}
+#mockCards h2{font-size:22px}
+#mockseries,#courses,#test,#notes,#videos,#papers{scroll-margin-top:95px}
+</style>
+<div class="quickRow" role="navigation" aria-label="Quick links"><a href="#courses">Courses</a><a href="#notes">Notes</a><a href="#test">MCQs</a><a href="#mockseries">Mock Tests</a><a href="#papers">Past Papers</a><a href="student.html">Student Login</a></div>
+<section id="mockseries">
+<h2>OT & Anaesthesia Mock Test Series</h2>
+<p style="text-align:center;">
+Prepare for Government Recruitment Exams
+</p>
+
+<div class="courses" id="mockCards"></div>
+
+<div class="card" style="margin-top:25px;text-align:center;">
+<h2>All Exam Combo Pack</h2>
+<p>AIIMS + SGPGI + KGMU + RMLIMS</p>
+<p>4 Mock Tests | 400 MCQs</p>
+<h2 style="color:#078344;">₹149</h2>
+<p>Coming Soon</p>
+</div>
+
+<p style="text-align:center;color:#64748b;">
+Independent practice tests for exam preparation.
+</p>
+</section>
+
+<script>
+const examSeries = [
+    {name:"AIIMS CRE",technical:80,nontechnical:20,price:99},
+    {name:"SGPGI",technical:60,nontechnical:40,price:99},
+    {name:"KGMU",technical:60,nontechnical:40,price:99},
+    {name:"RMLIMS",technical:60,nontechnical:40,price:99}
+];
+
+document.getElementById("mockCards").innerHTML =
+examSeries.map(exam => `
+<div class="card">
+    <p style="color:#0891b2;font-weight:bold;">
+    MOCK TEST - SET 01
+    </p>
+    <h3>${exam.name}</h3>
+    <p>Total Questions: 100</p>
+    <p>Technical MCQs: ${exam.technical}</p>
+    <p>Non-Technical MCQs: ${exam.nontechnical}</p>
+    <hr>
+    <p>Exam Level Practice</p>
+    <p>Detailed Answer Explanations</p>
+    <p>Instant Result & Analysis</p>
+    <h2 style="color:#078344;">Full set · ₹${exam.price}</h2>
+    <button disabled style="
+        background:#075985;
+        color:white;
+        padding:12px;
+        border:0;
+        border-radius:8px;
+        width:100%;">
+        Coming Soon
+    </button>
+</div>
+`).join("");
+    
+const preview=document.querySelector("#mockCards .card button");
+preview.textContent="Free preview · 10 MCQs";
+preview.disabled=false;
+preview.style.background="#04776e";
+preview.onclick=()=>location.href="aiims-test.html";
+preview.insertAdjacentHTML("afterend",'<p>English / हिन्दी · No login</p><a href="student.html">Full test access</a>');
+document.querySelectorAll("#mockCards button").forEach(btn => {
+    if (
+        btn.textContent.trim() === "Coming Soon" &&
+        btn.parentElement.textContent.includes("RMLIMS")
+    ) {
+        btn.textContent = "Start Test";
+        btn.disabled = false;
+        btn.style.background = "#16a34a";
+        btn.onclick = function () {
+            window.location.href = "rml-test.html";
+        };
+    }
+});
+
+
+
+</script>
+
+
 <section id="courses">
     
 <div id="guide">
@@ -502,10 +592,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.classList.conta
 
     <div class="courses">
 
+        <div class="card" id="papers"><h3>Previous question papers</h3><p>Search the official Kerala PSC archive by post or exam. Try “Operation Theatre Technician”.</p><a href="https://www.keralapsc.gov.in/previous-question-papers" target="_blank" rel="noopener">Kerala PSC archive ↗</a></div>
         <div class="card" id="videos">
             <h3>Video Classes</h3>
-            <p>Educational video lectures.</p>
-            <p>Coming Soon</p>
+            <p>Video lessons are being prepared.</p>
+            <a href="anatomy.html">Read the free Anatomy lesson</a><p></p>
         </div>
 
         <div class="card" id="notes">
@@ -703,143 +794,6 @@ function submitTest() {
         behavior:"smooth"
     });
 }
-</script>
-
-<section id="mockseries">
-<h2>OT & Anaesthesia Mock Test Series</h2>
-<p style="text-align:center;">
-Prepare for Government Recruitment Exams
-</p>
-
-<div class="courses" id="mockCards"></div>
-
-<div class="card" style="margin-top:25px;text-align:center;">
-<h2>All Exam Combo Pack</h2>
-<p>AIIMS + SGPGI + KGMU + RMLIMS</p>
-<p>4 Mock Tests | 400 MCQs</p>
-<h2 style="color:#078344;">₹149</h2>
-<p>Coming Soon</p>
-</div>
-
-<p style="text-align:center;color:#64748b;">
-Independent practice tests for exam preparation.
-</p>
-</section>
-
-<script>
-const examSeries = [
-    {name:"AIIMS CRE",technical:80,nontechnical:20,price:99},
-    {name:"SGPGI",technical:60,nontechnical:40,price:99},
-    {name:"KGMU",technical:60,nontechnical:40,price:99},
-    {name:"RMLIMS",technical:60,nontechnical:40,price:99}
-];
-
-document.getElementById("mockCards").innerHTML =
-examSeries.map(exam => `
-<div class="card">
-    <p style="color:#0891b2;font-weight:bold;">
-    MOCK TEST - SET 01
-    </p>
-    <h3>${exam.name}</h3>
-    <p>Total Questions: 100</p>
-    <p>Technical MCQs: ${exam.technical}</p>
-    <p>Non-Technical MCQs: ${exam.nontechnical}</p>
-    <hr>
-    <p>Exam Level Practice</p>
-    <p>Detailed Answer Explanations</p>
-    <p>Instant Result & Analysis</p>
-    <h2 style="color:#078344;">₹${exam.price}</h2>
-    <button disabled style="
-        background:#075985;
-        color:white;
-        padding:12px;
-        border:0;
-        border-radius:8px;
-        width:100%;">
-        Coming Soon
-    </button>
-</div>
-`).join("");
-    
-document.querySelectorAll("button").forEach(btn => {
-    if (
-        btn.textContent.trim() === "Coming Soon" &&
-        btn.parentElement.textContent.includes("RMLIMS")
-    ) {
-        btn.textContent = "Start Test";
-        btn.disabled = false;
-        btn.style.background = "#16a34a";
-        btn.onclick = function () {
-            window.location.href = "rml-test.html";
-        };
-    }
-});
-
-
-
-</script>
-
-<section id="payment-demo">
-<div class="card" style="text-align:center">
-<h2>Razorpay Demo Payment</h2>
-<p>Test mode only — no real purchase or paid access.</p>
-<button id="demoPay" style="background:#075985;color:white;padding:14px 25px;border:0;border-radius:8px;cursor:pointer">Pay ₹99 (Test)</button>
-<p id="demoPayStatus" role="status" aria-live="polite"></p>
-</div>
-</section>
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script>
-(() => {
- const api = "https://allied-health-backend.onrender.com";
- const button = document.getElementById("demoPay");
- const status = document.getElementById("demoPayStatus");
- async function post(path, body) {
-   const response = await fetch(api + path, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-   const data = await response.json();
-   if (!response.ok || !data.success) throw new Error(data.message || "Request failed");
-   return data;
- }
- button.addEventListener("click", async () => {
-   button.disabled = true;
-   status.textContent = "Creating test order. Please wait...";
-   try {
-     const order = await post("/create-order", {productId:"demo-test"});
-     if (!order.keyId || !order.keyId.startsWith("rzp_test_") || order.amount !== 9900 || order.currency !== "INR" || !order.orderId) throw new Error("Unexpected test order details");
-     const checkout = new Razorpay({
-       key:order.keyId, amount:order.amount, currency:order.currency,
-       order_id:order.orderId, name:"Allied Health Care Academy", description:"Demo payment only",
-       handler:async function(payment) {
-         status.textContent = "Verifying test payment...";
-         try {
-           if (payment.razorpay_order_id !== order.orderId) throw new Error("Order mismatch");
-           await post("/verify-payment", payment);
-           status.textContent = "Test payment verified successfully.";
-         } catch(e) { status.textContent = "Verification not confirmed: " + e.message; }
-         finally { button.disabled = false; }
-       },
-       modal:{ondismiss:function(){button.disabled=false;status.textContent="Checkout closed.";}}
-     });
-     checkout.on("payment.failed", function(){status.textContent="Test payment failed. You may retry or close checkout.";});
-     status.textContent = "Test checkout opened.";
-     checkout.open();
-   } catch(e) {status.textContent = "Unable to start test payment: " + e.message;button.disabled=false;}
- });
-})();
-</script>
-
-<script>
-document.querySelectorAll("#mockCards .card").forEach(card => {
-    if (card.querySelector("h3").textContent.trim() === "AIIMS CRE") {
-        const btn = card.querySelector("button");
-        btn.disabled = false;
-        btn.textContent = "Start Test - Free Preview";
-        btn.style.background = "#16a34a";
-        card.querySelector("h2").textContent = "Free Preview";
-        btn.onclick = function () {
-            window.location.href = "aiims-test.html";
-        };
-    }
-});
 </script>
 
 <script>(()=>{
