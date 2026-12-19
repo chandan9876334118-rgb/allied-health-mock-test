@@ -716,7 +716,7 @@ Prepare for Government Recruitment Exams
 <div class="card" style="margin-top:25px;text-align:center;">
 <h2>All Exam Combo Pack</h2>
 <p>AIIMS + SGPGI + KGMU + RMLIMS</p>
-<p>4 Mock Tests | 400 MCQs</p>
+<p>Planned: 4 Mock Tests | 400 MCQs</p>
 <h2 style="color:#078344;">₹149</h2>
 <p>Coming Soon</p>
 </div>
@@ -766,7 +766,8 @@ document.querySelectorAll("button").forEach(btn => {
         btn.textContent.trim() === "Coming Soon" &&
         btn.parentElement.textContent.includes("RMLIMS")
     ) {
-        btn.textContent = "Start Test";
+        btn.textContent = "Start Free Practice";
+        btn.parentElement.querySelector("h2").textContent = "Free Practice";
         btn.disabled = false;
         btn.style.background = "#16a34a";
         btn.onclick = function () {
@@ -832,9 +833,9 @@ document.querySelectorAll("#mockCards .card").forEach(card => {
     if (card.querySelector("h3").textContent.trim() === "AIIMS CRE") {
         const btn = card.querySelector("button");
         btn.disabled = false;
-        btn.textContent = "Start Test - Free Preview";
+        btn.textContent = "View Test / Login";
         btn.style.background = "#16a34a";
-        card.querySelector("h2").textContent = "Free Preview";
+        card.querySelector("h2").textContent = "₹99";
         btn.onclick = function () {
             window.location.href = "aiims-test.html";
         };
