@@ -69,108 +69,16 @@ Independent Recruitment Practice Test
 </div>
 <section id="result" hidden></section>
 </main><script>
-const raw = `
-During which phase of the WHO Surgical Safety Checklist is the surgical site confirmed before induction?|Sign In|Time Out|Sign Out|Debriefing|0|Sign In occurs before induction of anaesthesia.
+const raw = `During which phase of the WHO Surgical Safety Checklist is the surgical site confirmed before induction?|Sign In|Time Out|Sign Out|Debriefing|0|Sign In occurs before induction of anaesthesia.
 The surgical team confirms the planned incision immediately before surgery during which phase?|Sign In|Time Out|Sign Out|Recovery|1|Time Out is performed before skin incision.
 Instrument and sponge counts are verbally confirmed during which checklist phase?|Admission|Sign In|Sign Out|Induction|2|Sign Out includes confirmation of surgical counts.
 When should routine cefazolin prophylaxis generally be administered?|After wound closure|Two hours after incision|After discharge|Within 60 minutes before incision|3|Adequate tissue antibiotic levels are needed at incision.
 Which inhalational anaesthetic has the lowest blood-gas partition coefficient?|Desflurane|Isoflurane|Halothane|Sevoflurane|0|Desflurane has low blood solubility and rapid recovery.
 Which volatile agent is commonly preferred for inhalational induction in children?|Desflurane|Sevoflurane|Isoflurane|Enflurane|1|Sevoflurane is relatively non-pungent.
-MAC prevents movement in what percentage of patients exposed to a surgical stimulus?|25%|95%|50%|100%|2|MAC represents the median effective alveolar concentration.
-Which volatile agent is classically associated with severe immune-mediated hepatitis?|Sevoflurane|Desflurane|Nitrous oxide|Halothane|3|Halothane can cause severe hepatic injury.
-Which agent can expand a closed pneumothorax?|Nitrous oxide|Propofol|Ketamine|Etomidate|0|Nitrous oxide diffuses rapidly into closed gas spaces.
-The specific treatment for malignant hyperthermia is which drug?|Atropine|Dantrolene|Naloxone|Flumazenil|1|Dantrolene reduces excessive skeletal muscle calcium release.
-What oxygen flow is commonly used with an adult NRBM?|1-2 L/min|3-4 L/min|10-15 L/min|0.5 L/min|2|High flow helps maintain reservoir inflation.
-If the NRBM reservoir collapses during inspiration, what should be checked first?|ECG electrodes|Blood glucose|Urinary catheter|Oxygen flow and reservoir system|3|Adequate flow is needed to keep the reservoir inflated.
-Which Mapleson circuit is most efficient for spontaneous ventilation?|Mapleson A|Mapleson B|Mapleson C|Mapleson D|0|Mapleson A is efficient during spontaneous breathing.
-The Bain circuit is a coaxial modification of which system?|Mapleson A|Mapleson D|Mapleson B|Mapleson C|1|The Bain circuit is a coaxial Mapleson D system.
-Which substance removes carbon dioxide in a circle breathing system?|Activated charcoal|Silica gel|Soda lime|Normal saline|2|Soda lime chemically absorbs carbon dioxide.
-A raised inspiratory carbon dioxide baseline suggests what problem?|Hypothermia|Hypoglycaemia|Low haemoglobin|Rebreathing|3|Rebreathing can elevate inspired carbon dioxide.
-Which muscle initiates the first approximately 15 degrees of shoulder abduction?|Supraspinatus|Deltoid|Teres major|Pectoralis major|0|Supraspinatus initiates shoulder abduction.
-Which muscle is the main abductor of the shoulder from approximately 15 to 90 degrees?|Triceps|Deltoid|Latissimus dorsi|Biceps|1|The middle fibres of deltoid abduct the shoulder.
-Which nerve supplies the diaphragm?|Vagus|Accessory|Phrenic|Hypoglossal|2|The phrenic nerve arises mainly from C3-C5.
-Which muscle is primarily responsible for extension at the elbow?|Biceps|Brachialis|Brachioradialis|Triceps|3|Triceps extends the elbow.
-Which muscle is a powerful supinator of the forearm when the elbow is flexed?|Biceps brachii|Pronator teres|Triceps|Flexor carpi ulnaris|0|Biceps is a strong supinator with the elbow flexed.
-Foot drop commonly follows injury to which nerve?|Femoral|Common fibular|Obturator|Tibial|1|Common fibular nerve injury impairs dorsiflexion.
-Which muscle group extends the knee?|Hamstrings|Adductors|Quadriceps|Gluteal muscles|2|Quadriceps femoris extends the knee.
-Which nerve is commonly injured in a fracture of the surgical neck of the humerus?|Median|Ulnar|Musculocutaneous|Axillary|3|The axillary nerve passes near the surgical neck.
-The sinoatrial node is located in which chamber?|Right atrium|Left atrium|Right ventricle|Left ventricle|0|The SA node lies near the superior vena cava opening.
-Which condition shifts the oxygen dissociation curve to the right?|Hypothermia|Acidosis|Alkalosis|Reduced carbon dioxide|1|Acidosis reduces haemoglobin affinity for oxygen.
-Pulmonary surfactant is mainly produced by which cells?|Type I pneumocytes|Macrophages|Type II pneumocytes|Goblet cells|2|Type II pneumocytes produce surfactant.
-What is the primary function of pulmonary surfactant?|Increase airway resistance|Increase surface tension|Increase mucus secretion|Reduce alveolar surface tension|3|Surfactant helps prevent alveolar collapse.
-Which instrument is designed for atraumatic vascular tissue handling?|DeBakey forceps|Kocher forceps|Allis forceps|Towel clip|0|DeBakey forceps have atraumatic vascular tips.
-Which instrument is commonly used to hold delicate tubular structures such as the bowel?|Kocher|Babcock|Backhaus|Bone rongeur|1|Babcock forceps provide relatively atraumatic grasping.
-Which scissors are preferred for delicate soft tissue dissection?|Wire scissors|Heavy Mayo scissors|Metzenbaum scissors|Plaster scissors|2|Metzenbaum scissors are designed for delicate dissection.
-Which instrument is used to hold a suture needle?|Sponge holder|Artery forceps|Skin hook|Mayo-Hegar needle holder|3|Mayo-Hegar is a commonly used needle holder.
-What is the principal sterilizing mechanism of an autoclave?|Saturated steam under pressure|Ultraviolet light|Dry filtration|Ionizing radiation|0|Moist heat denatures microbial proteins.
-Which biological indicator is commonly used for steam sterilization?|E. coli|Geobacillus stearothermophilus|Staphylococcus aureus|Candida albicans|1|These spores are highly resistant to moist heat.
-The Bowie-Dick test evaluates which function?|Water hardness|Instrument sharpness|Air removal and steam penetration|Electrical insulation|2|It assesses dynamic air removal in pre-vacuum steam sterilizers.
-A critical surgical instrument requires which level of processing?|Low-level disinfection|Water rinsing|Intermediate disinfection|Sterilization|3|Critical devices enter sterile tissue and must be sterile.
-Which additional precaution is commonly required for a patient with MRSA?|Contact precautions|Airborne precautions only|Radiation precautions|No precautions|0|MRSA commonly spreads through direct or indirect contact.
-Which OT ventilation arrangement helps protect a conventional operating room from corridor contamination?|Negative pressure|Positive pressure|Equal pressure only|No ventilation|1|Positive pressure helps limit entry of contaminated air.
-Which current is used in conventional electrosurgery?|Direct current only|Low-frequency household current|High-frequency alternating current|Static current|2|High-frequency AC produces controlled tissue heating.
-Where does current primarily pass during bipolar electrosurgery?|Through the entire body|Through the operating table|Through the floor|Between the two instrument tips|3|Bipolar current is concentrated between the electrodes.
-Which drug is a depolarizing neuromuscular blocker?|Succinylcholine|Rocuronium|Atracurium|Vecuronium|0|Succinylcholine causes persistent endplate depolarization.
-Which neuromuscular blocker undergoes substantial Hofmann elimination?|Pancuronium|Atracurium|Rocuronium|Vecuronium|1|Atracurium undergoes Hofmann elimination and ester hydrolysis.
-Which drug selectively reverses rocuronium blockade?|Naloxone|Flumazenil|Sugammadex|Protamine|2|Sugammadex encapsulates rocuronium molecules.
-Which drug is an antagonist of opioid receptors?|Neostigmine|Atropine|Dantrolene|Naloxone|3|Naloxone reverses opioid receptor effects.
-Which intravenous induction agent is particularly associated with dissociative anaesthesia?|Ketamine|Propofol|Thiopentone|Etomidate|0|Ketamine produces dissociative anaesthesia through NMDA antagonism.
-Which induction agent inhibits adrenal steroid synthesis?|Ketamine|Etomidate|Propofol|Midazolam|1|Etomidate inhibits adrenal 11-beta-hydroxylase.
-Which drug is used as specific rescue therapy for severe local anaesthetic systemic toxicity?|Calcium gluconate|Vitamin K|20% lipid emulsion|Protamine|2|Intravenous lipid emulsion is part of LAST rescue management.
-Spinal anaesthetic is injected into which space?|Epidural|Subdural|Intramuscular|Subarachnoid|3|Spinal anaesthesia involves injection into cerebrospinal fluid.
-Which physiological mechanism commonly causes hypotension after spinal anaesthesia?|Sympathetic blockade|Increased vascular resistance|Hypercalcaemia|Increased blood volume|0|Sympathetic blockade causes vasodilation.
-Which device provides continuous measurement of exhaled carbon dioxide?|Pulse oximeter|Capnograph|Spirometer only|ECG|1|Capnography measures exhaled carbon dioxide.
-What is the usual adult end-tidal carbon dioxide range?|10-15 mmHg|20-25 mmHg|35-45 mmHg|60-80 mmHg|2|Normal EtCO2 is commonly around 35-45 mmHg.
-Which method is preferred for confirming tracheal tube placement during anaesthesia?|Chest movement alone|Tube misting alone|Auscultation alone|Sustained waveform capnography|3|Sustained exhaled CO2 strongly supports tracheal placement.
-What is the recommended adult CPR compression rate?|100-120/min|40-60/min|60-80/min|140-160/min|0|Adult CPR uses 100-120 compressions per minute.
-Which cardiac rhythm is shockable?|Asystole|Ventricular fibrillation|Pulseless electrical activity|Sinus bradycardia|1|Ventricular fibrillation requires defibrillation.
-Which is the first-line medication for anaphylaxis?|Hydrocortisone|Chlorpheniramine|Adrenaline|Furosemide|2|Adrenaline is the first-line drug for anaphylaxis.
-Which ventilator parameter helps prevent end-expiratory alveolar collapse?|FiO2|Respiratory rate|Inspiratory flow|PEEP|3|PEEP maintains positive pressure at end expiration.
-Which blood group is generally preferred for emergency uncrossmatched red cells in females of childbearing potential?|O negative|AB positive|A positive|B positive|0|O negative red cells minimize ABO and RhD incompatibility risk.
-Which electrolyte abnormality is classically associated with peaked T waves?|Hypokalaemia|Hyperkalaemia|Hyponatraemia|Hypocalcaemia|1|Hyperkalaemia may produce tall peaked T waves.
-What is the immediate first action when an acute transfusion reaction is suspected?|Increase transfusion rate|Discard all records|Stop the transfusion|Administer another blood unit|2|Stop the transfusion and initiate reaction assessment.
-Which position increases the risk of common fibular nerve compression at the fibular head?|Supine only|Prone only|Sitting only|Lithotomy|3|Lithotomy supports may compress the common fibular nerve.
 In which year did the Kakori train action occur?|1925|1927|1930|1942|0|The Kakori train action occurred in 1925.
 Who was popularly known as the revolutionary Azad?|Rajguru|Chandrashekhar Azad|Lala Lajpat Rai|Gopal Krishna Gokhale|1|Chandrashekhar adopted the name Azad.
 Where did Subhas Chandra Bose hoist the national flag in the Andaman Islands in 1943?|Delhi|Kolkata|Port Blair|Mumbai|2|Bose hoisted the flag at Port Blair in December 1943.
-Who founded the Forward Bloc in 1939?|Bhagat Singh|Jawaharlal Nehru|Sardar Patel|Subhas Chandra Bose|3|Bose founded the Forward Bloc in 1939.
-Who wrote the essay Why I Am an Atheist?|Bhagat Singh|Ram Prasad Bismil|Rajguru|Ashfaqulla Khan|0|Bhagat Singh wrote the essay in 1930.
-Who was a prominent revolutionary associated with the Kakori case?|Dadabhai Naoroji|Ashfaqulla Khan|Gopal Krishna Gokhale|Surendranath Banerjee|1|Ashfaqulla Khan was a prominent Kakori revolutionary.
-The Hindustan Socialist Republican Association was reorganized in which year?|1919|1925|1928|1947|2|The HSRA was reorganized in 1928.
-Who led the Chittagong Armoury Raid?|Khudiram Bose|Batukeshwar Dutt|Udham Singh|Surya Sen|3|Surya Sen led the Chittagong revolutionary group.
-The Ghadar Party was established in which year?|1913|1920|1935|1942|0|The Ghadar Party was established in 1913.
-Who founded the Indian National Army in its initial form in 1942?|Subhas Chandra Bose|Mohan Singh|Rash Behari Bose|Bhagat Singh|1|Mohan Singh organized the initial INA in 1942.
-Who gave the slogan Do or Die during the Quit India Movement?|Bal Gangadhar Tilak|Subhas Chandra Bose|Mahatma Gandhi|Lala Lajpat Rai|2|Gandhi gave this slogan in August 1942.
-The Rani of Jhansi Regiment of the INA was led by whom?|Sarojini Naidu|Aruna Asaf Ali|Sucheta Kripalani|Lakshmi Sahgal|3|Lakshmi Sahgal led the women's regiment.
-Which is the largest ocean on Earth?|Pacific Ocean|Atlantic Ocean|Indian Ocean|Arctic Ocean|0|The Pacific is the largest ocean by area.
-The Tropic of Cancer passes through how many Indian states?|6|8|10|12|1|The Tropic of Cancer crosses eight Indian states.
-Which is the largest Indian state by geographical area?|Madhya Pradesh|Maharashtra|Rajasthan|Uttar Pradesh|2|Rajasthan has the largest area.
-Which river flows through a rift valley in central India?|Ganga|Yamuna|Godavari|Narmada|3|The Narmada flows through a rift valley.
-Which Indian woman won two medals at the Paris 2024 Olympics?|Manu Bhaker|P V Sindhu|Mirabai Chanu|Lovlina Borgohain|0|Manu Bhaker won two shooting bronze medals.
-Operation Sindoor in May 2025 was associated with which country conducting the military operation?|Japan|India|France|Australia|1|Operation Sindoor was an Indian military operation.
-The 2024 Summer Olympic Games were hosted by which city?|Tokyo|Rome|Paris|London|2|Paris hosted the 2024 Summer Olympics.
-Neeraj Chopra competes in which sporting event?|Discus throw|Shot put|Hammer throw|Javelin throw|3|Neeraj Chopra is a javelin throw athlete.
-Which article of the Indian Constitution guarantees equality before law?|Article 14|Article 19|Article 21|Article 32|0|Article 14 guarantees equality before law.
-Fundamental Duties are contained in which article?|Article 21|Article 51A|Article 32|Article 368|1|Article 51A lists Fundamental Duties.
-Who appoints the Comptroller and Auditor General of India?|Prime Minister|Chief Justice|President|Lok Sabha Speaker|2|The President appoints the CAG.
-The voting age was reduced from 21 to 18 by which amendment?|42nd|44th|73rd|61st|3|The 61st Amendment reduced the voting age.
-Ten workers finish a task in 15 days. How many days will 20 equally efficient workers take?|7.5|10|12|30|0|Total work is 150 worker-days. Divide by 20.
-A can complete a task in 12 days and B in 6 days. Together they finish it in how many days?|3|4|6|9|1|Combined daily work is 1/12 + 1/6 = 1/4.
-A price increases by 20% and then decreases by 20%. What is the net change?|No change|4% increase|4% decrease|8% decrease|2|1.20 multiplied by 0.80 equals 0.96.
-The ratio of two numbers is 3:5 and their sum is 64. What is the larger number?|24|32|36|40|3|Five out of eight parts equals 40.
-What is the simple interest on Rs 5000 at 8% annually for 2 years?|Rs 800|Rs 400|Rs 1000|Rs 1200|0|Simple interest equals principal times rate times time divided by 100.
-A train travels 180 km in 3 hours. What is its average speed?|45 km/h|60 km/h|75 km/h|90 km/h|1|Speed equals distance divided by time.
-Find the next number: 3, 8, 15, 24, 35.|44|46|48|50|2|Successive differences are 5, 7, 9, 11 and 13.
-If CAT is coded as DBU, how is DOG coded?|CPH|FQI|DNG|EPH|3|Each letter moves one position forward.
-A person walks 5 km north and then 12 km east. How far is the starting point?|13 km|17 km|7 km|12 km|0|Pythagoras gives the square root of 25 plus 144.
-All surgeons are doctors. All doctors are graduates. Which conclusion follows?|All graduates are surgeons|All surgeons are graduates|No surgeons are graduates|All doctors are surgeons|1|The inclusion relationship is transitive.
-Choose the correct spelling.|Anasthesia|Anaesthecia|Anaesthesia|Anestheasia|2|Anaesthesia is the standard British English spelling.
-Choose the synonym of meticulous.|Careless|Rapid|Ordinary|Careful|3|Meticulous means very careful and precise.
-Choose the correct sentence.|He has completed the work.|He have completed the work.|He has complete the work.|He completing the work.|0|Has followed by the past participle forms the present perfect.
-Choose the antonym of abundant.|Plentiful|Scarce|Adequate|Ample|1|Scarce means insufficient or limited.
-Which computer memory is volatile?|ROM|SSD|RAM|Hard disk|2|RAM loses stored data when power is removed.
-Which protocol provides encrypted web communication?|FTP|HTTP|SMTP|HTTPS|3|HTTPS uses TLS to protect web communication.
-`.trim();
+Who founded the Forward Bloc in 1939?|Bhagat Singh|Jawaharlal Nehru|Sardar Patel|Subhas Chandra Bose|3|Bose founded the Forward Bloc in 1939.`.trim();
 
 const questions = raw.split('\n').map(line => {
   const [q,a,b,c,d,key,explanation] = line.split('|');
@@ -189,7 +97,7 @@ questions.forEach((item,i)=>{
   item.answer=(item.answer-shift+4)%4;
 });
 
-const previewQuestions=questions.slice(0,6).concat(questions.slice(60,64));questions.splice(0,questions.length,...previewQuestions);
+
 let section=0,pos=0,answers=Array(10).fill(null),marks=new Set(),deadline,timer,finished=false;
 const el=id=>document.getElementById(id);
 function start(){el('intro').hidden=true;el('exam').hidden=false;deadline=Date.now()+540000;render();tick();timer=setInterval(tick,250);}
