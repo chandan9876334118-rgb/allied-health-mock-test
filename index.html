@@ -151,7 +151,14 @@ footer {
 #courses [id^="study-"]:target{outline:3px solid #007d77}
 @media(max-width:940px){#pList{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#pList{grid-template-columns:1fr}.programme summary{min-height:0}.filters{padding:14px;gap:10px}.filters label{flex-basis:100%}#courses{padding:26px 14px}.gtop h2{font-size:28px}.pbar{gap:6px}.filters button{width:100%}}
-</style></head>
+</style><style>
+.academy-contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;max-width:960px;margin:22px auto 0}
+.academy-contact a{padding:20px 14px;border:1px solid #c8dde9;border-radius:12px;background:white;color:#006962;overflow-wrap:anywhere;text-decoration:none}
+.academy-contact strong{display:block;color:#073b65;font-size:18px}
+.academy-contact a:hover,.academy-contact a:focus-visible{border-color:#008478}
+.academy-contact a:hover span,.academy-contact a:focus-visible span{text-decoration:underline}
+</style>
+</head>
 
 <body>
 
@@ -398,11 +405,13 @@ footer {
     </div>
 </section>
 
-<section id="contact" class="about">
-    <h2>Contact Us</h2>
-    <p>Allied Health Care Academy</p>
-    <p>Chandan Singh</p>
-    <p>Contact details will be added soon.</p>
+<section id="contact" class="about" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact Us</h2>
+    <p><strong>Allied Health Care Academy</strong></p>
+    <div class="academy-contact">
+        
+        <a href="https://chandan9876334118-rgb.github.io/allied-health-mock-test/"><strong>Website</strong><span>Allied Health Care Academy ↗</span></a>
+    </div>
 </section>
 
 <footer>
