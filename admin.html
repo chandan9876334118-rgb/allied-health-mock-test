@@ -8,6 +8,7 @@
 <title>Admin Panel | Allied Health Care Academy</title>
 <style>
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{
   margin:0;
   font-family:Arial,sans-serif;
@@ -78,20 +79,20 @@ footer{
 
 <header>
 <h1>Allied Health Care Academy</h1>
-<p>Administrator Panel</p>
+<p>Administrator Panel · Updated login</p>
 </header>
 
 <main>
 <div class="card">
-<h2>Admin Login</h2><form id="loginForm"><button>Sign in</button></form><section id="panel" hidden><button id="logout" type="button">Sign out</button><h2>Student Management</h2><p id="counts"></p><label for="search">Search name or mobile</label><input id="search" type="search"><ul id="students" style="padding-left:20px;overflow-wrap:anywhere"></ul><h2>Student Approval</h2>
-<form id="approvalForm">
-
-<label for="adminToken">Admin Security Token</label>
+<h2>Admin Login</h2><form id="loginForm"><label for="adminToken">Admin Security Token</label>
 <input id="adminToken"
 type="password"
 minlength="32"
 autocomplete="off"
-required>
+required><button>Sign in</button></form><section id="panel" hidden><button id="logout" type="button">Sign out</button><h2>Student Management</h2><p id="counts"></p><label for="search">Search name or mobile</label><input id="search" type="search"><ul id="students" style="padding-left:20px;overflow-wrap:anywhere"></ul><h2>Student Approval</h2>
+<form id="approvalForm">
+
+
 
 <label for="mobile">Student Mobile Number</label>
 <input id="mobile"
@@ -131,11 +132,11 @@ Allied Health Care Academy &copy; 2026
 
 <script>
 const el=id=>document.getElementById(id);let token="",students=[],generation=0;
-async function api(path,body){const r=await fetch("https://allied-health-backend.onrender.com/students/admin/"+path,{method:body?"POST":"GET",cache:"no-store",headers:{Authorization:"Bearer "+token,...(body?{"Content-Type":"application/json"}:{})},...(body?{body:JSON.stringify(body)}:{})});if(!r.ok)throw Error("Access denied or service unavailable");return r.json();}
+async function api(path,body){const r=await fetch("https://allied-health-backend.onrender.com/students/admin/"+path,{method:body?"POST":"GET",cache:"no-store",headers:{Authorization:"Bearer "+token,...(body?{"Content-Type":"application/json"}:{})},...(body?{body:JSON.stringify(body)}:{})});if(!r.ok)throw Error(r.status===401?"Invalid admin token (401)":r.status===503?"Registration or database unavailable (503)":"Server response: "+r.status);return r.json();}
 function render(){const q=el("search").value.toLowerCase();el("students").replaceChildren();el("counts").textContent="Latest "+students.length+" accounts · "+students.filter(s=>s.approved_at).length+" approved · "+students.filter(s=>!s.approved_at).length+" pending";for(const s of students.filter(s=>(s.full_name+" "+s.mobile).toLowerCase().includes(q))){const li=document.createElement("li");li.textContent=s.full_name+" · "+s.mobile+" · "+(s.approved_at?"Approved":"Pending");el("students").append(li);}}
 async function load(){const g=generation,d=await api("dashboard");if(g!==generation)return;students=d.students;render();el("panel").hidden=false;el("loginForm").hidden=true;}
 function logout(){generation++;token="";students=[];el("students").replaceChildren();el("counts").textContent="";el("search").value="";el("panel").hidden=true;el("loginForm").hidden=false;el("loginForm").reset();el("approvalForm").reset();}
-el("loginForm").onsubmit=async e=>{e.preventDefault();generation++;token=el("adminToken").value;el("adminToken").value="";try{await load();el("status").textContent="Signed in";}catch{logout();el("status").textContent="Access denied or service unavailable";}};
+el("loginForm").onsubmit=async e=>{e.preventDefault();generation++;token=el("adminToken").value;el("adminToken").value="";try{await load();el("status").textContent="Signed in";}catch(error){logout();el("status").textContent=error.message;}};
 el("logout").onclick=()=>{logout();el("status").textContent="Signed out";};el("search").oninput=render;
 el("approvalForm").onsubmit=async e=>{e.preventDefault();const g=generation,mobile=el("mobile").value,code=el("code").value;if(!confirm("Confirm WhatsApp sender and approve "+mobile+"?"))return;el("approveButton").disabled=true;try{const d=await api("approve",{mobile,code});if(g!==generation)return;await load();if(g!==generation)return;el("status").textContent=d.success?"Student approved":"No matching pending student";el("approvalForm").reset();}catch{if(g===generation)el("status").textContent="Approval or refresh failed. Check student status before retrying.";}finally{el("approveButton").disabled=false;}};
 </script>
