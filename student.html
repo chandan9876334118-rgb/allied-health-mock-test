@@ -233,6 +233,13 @@ Study Materials
 <button id="closeReader" style="width:auto;margin:0;padding:8px">Close</button></div>
 <iframe sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" title="Private course reader" id="reader" style="border:0;width:100%;height:calc(100% - 85px)"></iframe>
 </dialog>
+<section style="padding:16px;background:#edf7fa;border-radius:12px">
+<h3>AIIMS CRE · Free practice</h3>
+<a class="btn" href="aiims-test.html" target="_blank" rel="noopener">Start 10 MCQs · English / हिन्दी ↗</a>
+<p id="previewScore" role="status"></p>
+<small>Scores are shared by everyone using this browser and are not linked to your account.</small>
+<button type="button" id="clearPreview" hidden>Clear practice scores</button>
+</section>
 <div id="aiimsPayment">
 
 <h3>AIIMS CRE Mock Test - 01</h3>
@@ -556,7 +563,7 @@ async function checkAiimsPayment(){
       btn.disabled=false;
       msg.textContent="Secure ₹99 payment via Razorpay.";
     }else{
-      msg.textContent="Live payments are not enabled.";
+      msg.textContent="Full test purchases are currently closed. You can try the free practice set above.";
     }
   }catch(error){
     if(token===session)msg.textContent="Could not check status. Please try again.";
@@ -739,6 +746,21 @@ window.addEventListener("pagehide",clearReader);
 window.addEventListener("pageshow",e=>{if(e.persisted&&token)checkCourse()});
 </script>
 
+<script>
+(()=>{
+ const key='ahca.preview.v1',clear=document.getElementById('clearPreview'),score=document.getElementById('previewScore');
+ function show(){
+ clear.hidden=true;
+ try{
+ const data=JSON.parse(localStorage.getItem(key)||'{}');
+ clear.hidden=![data.best,data.last].every(Number.isFinite);
+ score.textContent=clear.hidden?'No scores saved on this browser.':'Last score '+data.last+'/10 · Best score '+data.best+'/10';
+ }catch{score.textContent='Practice scores unavailable in this browser.'}
+ }
+ clear.onclick=()=>{try{localStorage.removeItem(key);show()}catch{score.textContent='Could not clear the scores.'}};
+ window.addEventListener('storage',show);window.addEventListener('focus',show);show();
+})();
+</script>
 </body>
 </html>
 
