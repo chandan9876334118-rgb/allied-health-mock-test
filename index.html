@@ -361,6 +361,7 @@ examSeries.map(exam => `
 </div>
 `).join("");
     
+document.getElementById("mockCards").insertAdjacentHTML("beforeend",'<div class="card"><h3>BHU · OT &amp; Anaesthesia</h3><p>Independent recruitment practice · Set 01</p><p>10 MCQs · 6 technical + 4 general</p><p>Instant score and answer explanations</p><a class="button" style="background:#04776e;color:white" href="practice.html?bhu">Start free test</a><p><small>Practice format, not an official BHU paper.</small></p></div>');
 const preview=document.querySelector("#mockCards .card button");
 preview.textContent="Free preview · 10 MCQs";
 preview.disabled=false;
