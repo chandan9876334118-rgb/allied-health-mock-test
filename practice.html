@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free practice | Allied Health Care Academy</title>
+<style>body{margin:0;background:#eff6fa;color:#123855;font:17px/1.55 system-ui}header{padding:18px;background:#073b65;text-align:center}header a{color:white}main{max-width:730px;margin:auto;padding:18px}article,#score{padding:20px;background:white;border-radius:15px;margin:16px 0}label{display:block;padding:10px;border:1px solid #bdd5e4;border-radius:9px;margin:7px 0;cursor:pointer}label:has(:checked){background:#d5f6ec}button{font:inherit;color:white;padding:12px;border:0;border-radius:9px;background:#075985;cursor:pointer}small{color:#07665a}h1{line-height:1.2}a{color:#075985}</style>
+<header><a href="index.html#mockseries">← Allied Health Care Academy</a></header>
+<main><small>FREE PREVIEW · SET 01</small><h1></h1><p>Independent practice • 6 technical and 4 general questions. Each correct answer earns 1 mark. Wrong answers cost 0.25. Skipped questions score 0.</p>
+<div id="score" tabindex="-1" hidden></div><form></form><p><a href="index.html#revision">Revision notes</a> · <a href="index.html#mockseries">More tests</a></p></main>
+<script>
+const sets={"sgpgi":[["Which membrane directly covers the lung surface?","Parietal pleura","Pericardium","Visceral pleura","Peritoneum","2","Visceral pleura adheres to the lung while parietal pleura lines the chest wall."],["Which device measures the pressure inside a tracheal tube cuff?","Flowmeter","Spirometer","Cuff manometer","Vaporizer","2","A manometer measures pressure rather than gas flow."],["What is the main purpose of a cylinder pressure regulator?","Add water vapour","Reduce high pressure","Remove CO₂","Measure tidal volume","1","The regulator supplies gas at a lower controlled working pressure."],["What is tidal volume?","Gas left after maximal expiration","Maximum exhaled volume after full inspiration","Breaths per minute","Volume of one normal breath","3","Tidal volume refers to air moved during one quiet respiratory cycle."],["Which drug is a benzodiazepine?","Morphine","Thiopental","Glycopyrrolate","Midazolam","3","Midazolam enhances GABA-A receptor activity."],["Which circuit requires a separate patient return electrode in conventional electrosurgery?","Monopolar","Bipolar","Ultrasonic","Mechanical stapling","0","Monopolar current passes through tissue to a dispersive return electrode."],["A 5:3 ratio divides 64 items. Find the larger share.","40","24","32","48","0","Each of eight parts is 8, so five parts give 40."],["Complete 4, 9, 16, 25, …","30","32","49","36","3","These are consecutive squares from 2 onward."],["Choose a synonym of rapid.","Delayed","Slow","Late","Swift","3","Swift describes quick movement."],["Which device converts a paper page into a digital image?","Printer","Scanner","Speaker","Projector","1","A scanner captures paper content digitally."]],"kgmu":[["Which artery is commonly palpated on the thumb side of the wrist?","Ulnar","Radial","Brachial","Femoral","1","The radial artery runs superficially near the distal radius."],["Which plasma protein is converted into fibrin during clotting?","Fibrinogen","Albumin","Globulin","Transferrin","0","Thrombin cleaves fibrinogen to form fibrin."],["Which volume remains after maximal forced expiration?","Residual volume","Tidal volume","Vital capacity","Inspiratory reserve","0","Residual gas cannot be expelled voluntarily."],["Which change can indicate rebreathing on a capnogram?","Absent ECG P wave","Elevated inspiratory baseline","Increased pulse amplitude","Lower cuff pressure","1","Inspired CO₂ keeps the trace above zero during inspiration."],["Which drug inhibits acetylcholinesterase?","Neostigmine","Adrenaline","Bupivacaine","Dexamethasone","0","Reduced breakdown increases acetylcholine at the neuromuscular junction."],["Which instrument is designed for atraumatic vascular handling?","Allis forceps","Towel clip","Bone nibbler","DeBakey forceps","3","Fine longitudinal serrations help minimise damage to vessel walls."],["A box has 18 blue and 12 white gloves. Find the ratio of blue to white.","2:3","3:5","4:3","3:2","3","Divide both counts by six."],["Complete 2, 6, 12, 20, 30, …","40","44","46","42","3","Differences increase by two, so add 12."],["Choose a synonym for accurate.","Correct","Vague","Unclear","False","0","An accurate statement is correct."],["What does PDF stand for?","Personal Digital File","Printed Data Form","Portable Document Format","Public Document Folder","2","PDF preserves document layout across systems."]]};
+const exam=location.search==='?kgmu'?'kgmu':'sgpgi',bank=sets[exam],form=document.forms[0],score=document.getElementById('score');
+document.querySelector('h1').textContent=exam.toUpperCase()+' • OT & Anaesthesia';
+function start(){
+score.hidden=true;
+form.innerHTML=bank.map(([q,...rest],i)=>'<article><small>'+(i+1)+' / 10 · '+(i<6?'Technical':'General')+'</small><h3>'+q+'</h3>'+rest.slice(0,4).map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+o+'</label>').join('')+'<button type="button" onclick="this.parentNode.querySelectorAll(\'input\').forEach(r=>r.checked=false)">Clear</button></article>').join('')+'<button>Submit & review</button>';
+window.scrollTo(0,0)
+}
+form.onsubmit=e=>{
+e.preventDefault();
+let right=0,wrong=0;
+const data=new FormData(form);
+form.querySelectorAll('article').forEach((card,i)=>{
+const r=bank[i],ans=data.get('q'+i),correct=ans===r[5];
+if(correct)right++;else if(ans!==null)wrong++;
+card.querySelector('button').remove();
+card.querySelectorAll('input').forEach(el=>el.disabled=true);
+card.insertAdjacentHTML('beforeend','<p><b>'+(ans===null?'Skipped':correct?'Correct':'Incorrect')+' · Answer — '+r[+r[5]+1]+'</b></p>'+r[6])
+});
+score.hidden=false;score.textContent='Score '+(right-.25*wrong)+'/10 · '+right+' correct · '+wrong+' incorrect · '+(10-right-wrong)+' skipped';
+form.lastElementChild.outerHTML='<button type="button" onclick="start()">Try again</button>';score.focus();score.scrollIntoView()
+};
+start()
+</script></html>
