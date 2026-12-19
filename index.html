@@ -310,7 +310,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.classList.conta
 #mockCards h2{font-size:22px}
 #mockseries,#courses,#test,#notes,#videos,#papers{scroll-margin-top:95px}
 </style>
-<div class="quickRow" role="navigation" aria-label="Quick links"><a href="#courses">Courses</a><a href="#notes">Notes</a><a href="#test">MCQs</a><a href="#mockseries">Mock Tests</a><a href="#papers">Past Papers</a><a href="student.html">Student Login</a></div>
+<div class="quickRow" role="navigation" aria-label="Quick links"><a href="#courses">Courses</a><a href="#revision">Free Notes</a><a href="#videos">Videos</a><a href="#test">MCQs</a><a href="#mockseries">Mock Tests</a><a href="#papers">Past Papers</a><a href="student.html">Student Login</a></div>
 <section id="mockseries">
 <h2>OT & Anaesthesia Mock Test Series</h2>
 <p style="text-align:center;">
@@ -373,6 +373,13 @@ preview.disabled=false;
 preview.style.background="#04776e";
 preview.onclick=()=>location.href="aiims-test.html";
 preview.insertAdjacentHTML("afterend",'<p>English / हिन्दी · No login</p><a href="student.html">Full test access</a>');
+for(const [i,name] of [[1,"sgpgi"],[2,"kgmu"]]){
+ const btn=document.querySelectorAll("#mockCards .card button")[i];
+ btn.disabled=false;btn.textContent="Free preview · 10 MCQs";
+ btn.style.background="#04776e";
+ btn.onclick=()=>location.href="practice.html?"+name;
+ btn.insertAdjacentHTML("afterend","<p>English · No login</p><small>Full set purchases are closed.</small>");
+}
 document.querySelectorAll("#mockCards button").forEach(btn => {
     if (
         btn.textContent.trim() === "Coming Soon" &&
@@ -579,6 +586,26 @@ document.querySelectorAll("#mockCards button").forEach(btn => {
     </div>
 </section>
 
+<style>#revision{max-width:980px;margin:auto;scroll-margin-top:90px}#revision details{margin:10px 0;padding:16px;border-radius:12px;background:white;text-align:left;line-height:1.65}#revision summary{cursor:pointer;color:#07456b;font-weight:bold}#revision svg{width:100%;max-width:620px;display:block;margin:18px auto}#revision details details{background:#edf7f6}#revision a{color:#075985}</style>
+<section id="revision"><h2>Free revision notes · हिन्दी / English</h2>
+<details><summary>Human Anatomy · Pulmonary circulation</summary>
+<svg viewBox="0 0 510 64" role="img" aria-label="Right ventricle then Lungs then Left atrium"><rect x="0" y="4" width="150" height="56" rx="10" fill="#073b65"/><text x="75" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">Right ventricle</text><rect x="180" y="4" width="150" height="56" rx="10" fill="#076c68"/><text x="255" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">Lungs</text><rect x="360" y="4" width="150" height="56" rx="10" fill="#073b65"/><text x="435" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">Left atrium</text><path d="M154 32h21l-7 -7m7 7l-7 7M334 32h21l-7 -7m7 7l-7 7" fill="none" stroke="#08736f" stroke-width="3"/></svg>
+<p>The right ventricle pumps oxygen-poor blood through the pulmonary arteries. In the lung capillaries, carbon dioxide leaves the blood and oxygen enters it. Pulmonary veins return the oxygenated blood to the left atrium.</p><p lang="hi">धमनी हृदय से रक्त बाहर ले जाती है और शिरा रक्त वापस लाती है। नाम रक्त के प्रवाह की दिशा से तय होता है, ऑक्सीजन की मात्रा से नहीं।</p><details><summary>Which vessels bring oxygenated blood to the left atrium?</summary>Pulmonary veins.</details><a href="https://www.youtube.com/@paramedicalguide369/search?query=Pulmonary%20circulation" target="_blank" rel="noopener">Search this topic on the channel ↗</a></details>
+<details><summary>Human Physiology · Minute ventilation</summary>
+<svg viewBox="0 0 510 64" role="img" aria-label="500 mL / breath then × 12 breaths / min then 6 L / min"><rect x="0" y="4" width="150" height="56" rx="10" fill="#073b65"/><text x="75" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">500 mL / breath</text><rect x="180" y="4" width="150" height="56" rx="10" fill="#076c68"/><text x="255" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">× 12 breaths / min</text><rect x="360" y="4" width="150" height="56" rx="10" fill="#073b65"/><text x="435" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">6 L / min</text><path d="M154 32h21l-7 -7m7 7l-7 7M334 32h21l-7 -7m7 7l-7 7" fill="none" stroke="#08736f" stroke-width="3"/></svg>
+<p>Minute ventilation is the total volume of gas moved in one minute. Multiply tidal volume by respiratory rate. Here, 500 × 12 gives 6,000 mL per minute. Some gas stays in anatomical dead space and does not participate in gas exchange.</p><p lang="hi">एक मिनट में ली या छोड़ी गई हवा का कुल आयतन मिनट वेंटिलेशन है। गैसों के आदान-प्रदान में हिस्सा लेने वाली हवा के लिए हर साँस के आयतन से dead space घटाते हैं।</p><details><summary>With 150 mL dead space per breath in this example, what is alveolar ventilation?</summary>(500 − 150) × 12 = 4,200 mL/min, or 4.2 L/min.</details><a href="https://www.youtube.com/@paramedicalguide369/search?query=Minute%20ventilation" target="_blank" rel="noopener">Search this topic on the channel ↗</a></details>
+<details><summary>Operation Theatre Technology · WHO surgical safety checklist</summary>
+<svg viewBox="0 0 510 64" role="img" aria-label="Sign in then Time out then Sign out"><rect x="0" y="4" width="150" height="56" rx="10" fill="#073b65"/><text x="75" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">Sign in</text><rect x="180" y="4" width="150" height="56" rx="10" fill="#076c68"/><text x="255" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">Time out</text><rect x="360" y="4" width="150" height="56" rx="10" fill="#073b65"/><text x="435" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">Sign out</text><path d="M154 32h21l-7 -7m7 7l-7 7M334 32h21l-7 -7m7 7l-7 7" fill="none" stroke="#08736f" stroke-width="3"/></svg>
+<p>Sign in precedes induction of anaesthesia. The team confirms identity, procedure, site and consent. Time out is a team pause before incision. Sign out covers counts, specimen identification and recovery concerns before the patient leaves the operating room.</p><p lang="hi">बेहोशी देने से पहले Sign in, चीरा लगाने से पहले Time out और मरीज़ को OT से बाहर ले जाने से पहले Sign out होता है। यह सारांश है। क्लिनिकल काम में अस्पताल की पूरी चेकलिस्ट अपनाएँ।</p><details><summary>Which stage immediately precedes the skin incision?</summary>Time out.</details><a href="https://www.youtube.com/@paramedicalguide369/search?query=WHO%20surgical%20safety%20checklist" target="_blank" rel="noopener">Search this topic on the channel ↗</a></details>
+<details><summary>Anaesthesia Technology · CO₂ removal in a circle system</summary>
+<svg viewBox="0 0 510 64" role="img" aria-label="Expired gas then CO₂ absorber then Gas for reuse"><rect x="0" y="4" width="150" height="56" rx="10" fill="#073b65"/><text x="75" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">Expired gas</text><rect x="180" y="4" width="150" height="56" rx="10" fill="#076c68"/><text x="255" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">CO₂ absorber</text><rect x="360" y="4" width="150" height="56" rx="10" fill="#073b65"/><text x="435" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">Gas for reuse</text><path d="M154 32h21l-7 -7m7 7l-7 7M334 32h21l-7 -7m7 7l-7 7" fill="none" stroke="#08736f" stroke-width="3"/></svg>
+<p>One-way valves guide the direction of flow. An absorbent such as soda lime removes carbon dioxide from exhaled gas so that part of the gas can be reused. The diagram shows the role of absorption only. Fresh gas supplies oxygen and anaesthetic as required.</p><p lang="hi">सोडा लाइम साँस से निकली CO₂ सोखता है। यह ऑक्सीजन नहीं बनाता। एकतरफ़ा वाल्व गैस को सही दिशा में रखते हैं। यह चित्र मशीन जोड़ने का निर्देश नहीं है।</p><details><summary>Do the one-way valves absorb CO₂?</summary>No. They control direction. The absorbent removes CO₂.</details><a href="https://www.youtube.com/@paramedicalguide369/search?query=CO%E2%82%82%20removal%20in%20a%20circle%20system" target="_blank" rel="noopener">Search this topic on the channel ↗</a></details>
+<details><summary>Surgical Instruments · Choosing a tissue forceps</summary>
+<svg viewBox="0 0 510 64" role="img" aria-label="Jaw design then Tissue contact then Tissue effect"><rect x="0" y="4" width="150" height="56" rx="10" fill="#073b65"/><text x="75" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">Jaw design</text><rect x="180" y="4" width="150" height="56" rx="10" fill="#076c68"/><text x="255" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">Tissue contact</text><rect x="360" y="4" width="150" height="56" rx="10" fill="#073b65"/><text x="435" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">Tissue effect</text><path d="M154 32h21l-7 -7m7 7l-7 7M334 32h21l-7 -7m7 7l-7 7" fill="none" stroke="#08736f" stroke-width="3"/></svg>
+<p>Babcock forceps have rounded, fenestrated jaws that distribute pressure across delicate tubular tissue. Allis forceps have interlocking teeth for a stronger grip on tougher tissue. DeBakey forceps have fine serrations suited to vascular handling.</p><p lang="hi">Babcock की गोल और खुली पकड़ नाज़ुक ऊतक पर दबाव बाँटती है। Allis के दाँत मज़बूत पकड़ देते हैं और नाज़ुक ऊतक को चोट पहुँचा सकते हैं।</p><details><summary>Which of these has rounded fenestrated jaws?</summary>Babcock forceps.</details><a href="https://www.youtube.com/@paramedicalguide369/search?query=Choosing%20a%20tissue%20forceps" target="_blank" rel="noopener">Search this topic on the channel ↗</a></details>
+<details><summary>Infection Control · Spaulding classification</summary>
+<svg viewBox="0 0 510 64" role="img" aria-label="Contact site then Risk category then Processing level"><rect x="0" y="4" width="150" height="56" rx="10" fill="#073b65"/><text x="75" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">Contact site</text><rect x="180" y="4" width="150" height="56" rx="10" fill="#076c68"/><text x="255" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">Risk category</text><rect x="360" y="4" width="150" height="56" rx="10" fill="#073b65"/><text x="435" y="37" text-anchor="middle" font-family="Arial" font-size="16" fill="white">Processing level</text><path d="M154 32h21l-7 -7m7 7l-7 7M334 32h21l-7 -7m7 7l-7 7" fill="none" stroke="#08736f" stroke-width="3"/></svg>
+<p>Critical items enter sterile tissue and require sterilisation. Semicritical items contact mucous membranes or non-intact skin and require at least high-level disinfection. Noncritical items touch intact skin and generally require low-level disinfection. Cleaning comes first.</p><p lang="hi">उपकरण किस ऊतक को छूता है, इससे उसकी श्रेणी तय होती है। पहले सफाई करें। इसके बाद उपकरण के निर्माता और अस्पताल के स्वीकृत निर्देशों के अनुसार प्रक्रिया चुनें।</p><details><summary>Why does a surgical implant require sterilisation?</summary>It enters sterile tissue and is classified as critical.</details><a href="https://www.youtube.com/@paramedicalguide369/search?query=Spaulding%20classification" target="_blank" rel="noopener">Search this topic on the channel ↗</a></details></section>
 <section id="about" class="about">
     <h2>About Our Academy</h2>
     <p>Allied Health Care Academy is an educational platform
@@ -592,15 +619,14 @@ document.querySelectorAll("#mockCards button").forEach(btn => {
 
     <div class="courses">
 
-        <div class="card" id="papers"><h3>Previous question papers</h3><p>Search the official Kerala PSC archive by post or exam. Try “Operation Theatre Technician”.</p><a href="https://www.keralapsc.gov.in/previous-question-papers" target="_blank" rel="noopener">Kerala PSC archive ↗</a></div>
+        <div class="card" id="papers"><h3>Previous question papers</h3><p>Search the official Kerala PSC archive by post or exam. Try “Operation Theatre Technician”.</p><a href="https://www.keralapsc.gov.in/previous-question-papers" target="_blank" rel="noopener">Kerala PSC archive ↗</a><p><a href="https://upsc.gov.in/examinations/previous-question-papers" target="_blank" rel="noopener">UPSC archive · General studies ↗</a></p><small>External archives. These are not SGPGI or KGMU papers.</small></div>
         <div class="card" id="videos">
             <h3>Video Classes</h3>
-            <p>Video lessons are being prepared.</p>
-            <a href="anatomy.html">Read the free Anatomy lesson</a><p></p>
+            <p><a href="https://www.youtube.com/@paramedicalguide369/videos" target="_blank" rel="noopener">Watch on YouTube ↗</a></p><a href="#revision">Search by topic in revision notes</a>
         </div>
 
         <div class="card" id="notes">
-            <h3>Study Material</h3>
+            <h3>Study Material</h3><a href="#revision">6 free revision lessons</a>
             <p>Six subjects · ₹399 each</p><a href="#subjects">Browse subjects</a> · <a href="anatomy.html">Free Anatomy demo</a>
         </div>
 
