@@ -327,40 +327,77 @@ Independent practice tests for exam preparation.
 </section>
 
 <script>
+
 const examSeries = [
-    {name:"AIIMS CRE",technical:80,nontechnical:20,price:99},
-    {name:"SGPGI",technical:60,nontechnical:40,price:99},
-    {name:"KGMU",technical:60,nontechnical:40,price:99},
-    {name:"RMLIMS",technical:60,nontechnical:40,price:99}
+    {
+        name:"AIIMS CRE",
+        technical:80,
+        nontechnical:20,
+        price:99,
+        paymentLink:"https://rzp.io/rzp/j0FapLJY"
+    },
+    {
+        name:"SGPGI",
+        technical:60,
+        nontechnical:40,
+        price:99,
+        paymentLink:"https://rzp.io/rzp/msJtEaVi"
+    },
+    {
+        name:"KGMU",
+        technical:60,
+        nontechnical:40,
+        price:99,
+        paymentLink:"https://rzp.io/rzp/4sOOPo4i"
+    },
+    {
+        name:"RMLIMS",
+        technical:60,
+        nontechnical:40,
+        price:99,
+        paymentLink:"https://rzp.io/rzp/I3mcpqo"
+    }
 ];
+
+const paymentsEnabled = false;
 
 document.getElementById("mockCards").innerHTML =
 examSeries.map(exam => `
 <div class="card">
     <p style="color:#0891b2;font-weight:bold;">
-    MOCK TEST - SET 01
+        MOCK TEST - SET 01
     </p>
+
     <h3>${exam.name}</h3>
     <p>Total Questions: 100</p>
     <p>Technical MCQs: ${exam.technical}</p>
     <p>Non-Technical MCQs: ${exam.nontechnical}</p>
+
     <hr>
+
     <p>Exam Level Practice</p>
     <p>Detailed Answer Explanations</p>
     <p>Instant Result & Analysis</p>
-    <h2 style="color:#078344;">Full set · ₹${exam.price}</h2>
-    <button disabled style="
-        background:#075985;
-        color:white;
-        padding:12px;
-        border:0;
-        border-radius:8px;
-        width:100%;">
-        Coming Soon
+
+    <h2 style="color:#078344;">
+        Full set · ₹${exam.price}
+    </h2>
+
+    <button
+        ${paymentsEnabled ? "" : "disabled"}
+        onclick="window.location.href='${exam.paymentLink}'"
+        style="
+            background:#075985;
+            color:white;
+            padding:12px;
+            border:0;
+            border-radius:8px;
+            width:100%;">
+        ${paymentsEnabled ? `Pay ₹${exam.price}` : "Coming Soon"}
     </button>
 </div>
 `).join("");
-    
+
 document.getElementById("mockCards").insertAdjacentHTML("beforeend",'<div class="card"><h3>BHU · OT &amp; Anaesthesia</h3><p>Independent recruitment practice · Set 01</p><p>100 MCQs · 60 technical + 40 general</p><p>Instant score and answer explanations</p><a class="button" style="background:#04776e;color:white" href="practice.html?bhu">Start free test</a><p><small>Practice format, not an official BHU paper.</small></p></div>');
 document.getElementById("mockCards").insertAdjacentHTML("beforeend",'<div class="card"><h3>OT &amp; Anaesthesia · General Model Test</h3><p>100 technical MCQs · Answer explanations</p><a href="practice.html?ot">Start model practice</a></div>');
 const preview=document.querySelector("#mockCards .card button");
