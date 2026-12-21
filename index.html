@@ -399,36 +399,6 @@ examSeries.map(exam => `
 `).join("");
 
 document.getElementById("mockCards").insertAdjacentHTML("beforeend",'<div class="card"><h3>BHU · OT &amp; Anaesthesia</h3><p>Independent recruitment practice · Set 01</p><p>100 MCQs · 60 technical + 40 general</p><p>Instant score and answer explanations</p><a class="button" style="background:#04776e;color:white" href="practice.html?bhu">Start free test</a><p><small>Practice format, not an official BHU paper.</small></p></div>');
-document.getElementById("mockCards").insertAdjacentHTML("beforeend",'<div class="card"><h3>OT &amp; Anaesthesia · General Model Test</h3><p>100 technical MCQs · Answer explanations</p><a href="practice.html?ot">Start model practice</a></div>');
-const preview=document.querySelector("#mockCards .card button");
-preview.textContent="Free preview · 10 MCQs";
-preview.disabled=false;
-preview.style.background="#04776e";
-preview.onclick=()=>location.href="aiims-test.html";
-preview.insertAdjacentHTML("afterend",'<a href="practice.html?aiims">100-question model practice</a>');
-for(const [i,name] of [[1,"sgpgi"],[2,"kgmu"]]){
- const btn=document.querySelectorAll("#mockCards .card button")[i];
- btn.disabled=false;btn.textContent="Model practice · 100 MCQs";
- btn.style.background="#04776e";
- btn.onclick=()=>location.href="practice.html?"+name;
-
-}
-document.querySelectorAll("#mockCards button").forEach(btn => {
-    if (
-        btn.textContent.trim() === "Coming Soon" &&
-        btn.parentElement.textContent.includes("RMLIMS")
-    ) {
-        btn.textContent = "Start Test";
-        btn.disabled = false;
-        btn.style.background = "#16a34a";
-        btn.onclick = function () {
-            window.location.href = "rml-test.html";
-        };
-    }
-});
-
-
-
 </script>
 
 
