@@ -243,11 +243,11 @@ Study Materials
 </section>
 <div id="aiimsPayment">
 
-<h3>AIIMS CRE Mock Test - 01</h3>
+<h3 id="paidExamTitle">Full Mock Test - 01</h3><label for="paidExam">Select exam</label><select id="paidExam"><option value="aiims">AIIMS CRE</option><option value="rml">RMLIMS</option><option value="kgmu">KGMU</option><option value="sgpgi">SGPGI</option></select><div id="paidQuestions"></div>
 
 <p>100 Questions | 90 Minutes</p>
 
-<p>80 Technical + 20 Non-Technical</p>
+<p id="paidExamPattern">Technical and non-technical questions</p>
 
 <h2 style="color:green;">₹99</h2>
 
@@ -500,7 +500,7 @@ el("login").addEventListener(
 
   }catch(error){
 
-    token = null; clearReader();
+    token = null; clearReader(); el("paidQuestions").replaceChildren();
 
     el("dashboard").hidden = true;
     el("registerCard").hidden = false;
@@ -541,6 +541,31 @@ el("logout").addEventListener("click",()=>{
 
 });
 
+const examPath=()=>el("paidExam").value==="aiims"?"/students/aiims":"/students/exams/"+el("paidExam").value;
+const initialExam=new URLSearchParams(location.search).get("exam");
+if(["aiims","rml","kgmu","sgpgi"].includes(initialExam))el("paidExam").value=initialExam;
+el("paidExam").onchange=()=>{el("paidQuestions").replaceChildren();checkAiimsPayment()};
+async function openOtherExam(session){
+ const path=examPath(), data=await request(path+"/test");
+ if(token!==session||path!==examPath())return;
+ const host=el("paidQuestions");host.replaceChildren();
+ const f=document.createElement("form");
+ data.questions.forEach((q,i)=>{
+  const field=document.createElement("fieldset"), legend=document.createElement("legend");
+  legend.textContent=(i+1)+". "+q[0];field.append(legend);
+  q.slice(1,5).forEach((answer,j)=>{
+   const label=document.createElement("label"),radio=document.createElement("input");
+   radio.type="radio";radio.name="q"+i;radio.value=j;radio.required=true;
+   label.append(radio,document.createTextNode(answer));field.append(label,document.createElement("br"));
+  });f.append(field);
+ });
+ const submit=document.createElement("button");submit.textContent="Submit full test";f.append(submit);host.append(f);
+ f.onsubmit=async e=>{e.preventDefault();if(token!==session||path!==examPath())return;submit.disabled=true;
+ try{const answers=data.questions.map((_,i)=>Number(new FormData(f).get("q"+i)));const result=await request(path+"/test",{answers});
+ if(token!==session||path!==examPath())return;host.replaceChildren();const p=document.createElement("p");p.textContent="Score: "+result.correct+"/"+result.total;host.append(p);
+ for(const row of result.review){const item=document.createElement("p");item.textContent=row.question+" — "+row.answer+" — "+row.explanation;host.append(item);}
+ }catch{submit.disabled=false;el("aiimsPaymentStatus").textContent="Submission failed. Retry."}};
+}
 async function checkAiimsPayment(){
   const btn=el("aiimsBuy"), msg=el("aiimsPaymentStatus"), session=token;
   btn.disabled=true;
@@ -548,7 +573,7 @@ async function checkAiimsPayment(){
   if(!session)return;
   msg.textContent="Checking payment status...";
   try{
-    const data=await request("/students/aiims/access");
+    const data=await request(examPath()+"/access");
     if(token!==session)return;
     if(data.purchased===true){
       btn.textContent="Start Mock Test";
@@ -572,6 +597,7 @@ async function checkAiimsPayment(){
 }
 el("aiimsRefresh").addEventListener("click",checkAiimsPayment);
 async function openPaidTest(session){
+ if(el("paidExam").value!=="aiims") return openOtherExam(session);
   const response=await fetch(API+"/students/aiims/test",{
     headers:{Authorization:"Bearer "+session},
     cache:"no-store"
@@ -589,10 +615,10 @@ el("aiimsBuy").addEventListener("click",async()=>{
   const btn=el("aiimsBuy"),msg=el("aiimsPaymentStatus"),session=token;
   btn.disabled=true;
   el("aiimsRefresh").disabled=true;
-  el("logout").disabled=true;
+  el("logout").disabled=true; el("paidExam").disabled=true;
   let checkoutOpen=false;
   try{
-    const access=await request("/students/aiims/access");
+    const access=await request(examPath()+"/access");
     if(token!==session)throw new Error("Session changed");
     if(access.purchased===true){
       msg.textContent="Opening your mock test...";
@@ -601,7 +627,7 @@ el("aiimsBuy").addEventListener("click",async()=>{
     }
     if(access.pending || access.mode!=="live" || access.liveEnabled!==true)
       throw new Error("Payment not available or pending. Check status.");
-    const order=await request("/students/aiims/order",{});
+    const order=await request(examPath()+"/order",{});
     if(order.purchased===true){
       await openPaidTest(session);
       return;
@@ -612,20 +638,20 @@ el("aiimsBuy").addEventListener("click",async()=>{
        !order.orderId.startsWith("order_")) throw new Error("Invalid live payment order");
     let verifying=false;
     const release=()=>{
-      el("logout").disabled=false;
+      el("logout").disabled=false; el("paidExam").disabled=false;
       el("aiimsRefresh").disabled=false;
     };
     const checkout=new Razorpay({
       key:order.keyId,amount:order.amount,currency:"INR",
       order_id:order.orderId,name:"Allied Health Care Academy",
-      description:"AIIMS CRE Mock Test - 01",
+      description:el("paidExam").selectedOptions[0].textContent+" Mock Test - 01",
       handler:async function(payment){
         verifying=true;
         try{
           if(token!==session || payment.razorpay_order_id!==order.orderId)
             throw new Error("Invalid payment session");
           msg.textContent="Verifying payment...";
-          const result=await request("/students/aiims/verify",{
+          const result=await request(examPath()+"/verify",{
             razorpay_payment_id:payment.razorpay_payment_id,
             razorpay_order_id:payment.razorpay_order_id,
             razorpay_signature:payment.razorpay_signature
@@ -655,7 +681,7 @@ el("aiimsBuy").addEventListener("click",async()=>{
     msg.textContent=error.message;
   }finally{
     if(!checkoutOpen){
-      el("logout").disabled=false;
+      el("logout").disabled=false; el("paidExam").disabled=false;
       el("aiimsRefresh").disabled=false;
     }
   }
