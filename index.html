@@ -359,7 +359,7 @@ const examSeries = [
     }
 ];
 
-const paymentsEnabled = false;
+const paymentsEnabled = true;
 
 document.getElementById("mockCards").innerHTML =
 examSeries.map(exam => `
@@ -385,7 +385,7 @@ examSeries.map(exam => `
 
     <button
         ${paymentsEnabled ? "" : "disabled"}
-        onclick="window.location.href='${exam.paymentLink}'"
+        onclick="window.location.href='checkout.html?exam=${({'AIIMS CRE':'aiims','SGPGI':'sgpgi','KGMU':'kgmu','RMLIMS':'rml'})[exam.name]}'"
         style="
             background:#075985;
             color:white;
