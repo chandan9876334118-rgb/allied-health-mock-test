@@ -380,7 +380,7 @@ examSeries.map(exam => `
     <p>Instant Result & Analysis</p>
 
     <h2 style="color:#078344;">
-        Full set · ₹${exam.price}
+        ₹${exam.price}
     </h2>
 
     <button
@@ -405,13 +405,13 @@ preview.textContent="Free preview · 10 MCQs";
 preview.disabled=false;
 preview.style.background="#04776e";
 preview.onclick=()=>location.href="aiims-test.html";
-preview.insertAdjacentHTML("afterend",'<p>English / हिन्दी · No login</p><a href="practice.html?aiims">100-question model practice</a><p><a href="student.html">Full test access</a></p>');
+preview.insertAdjacentHTML("afterend",'<a href="practice.html?aiims">100-question model practice</a>');
 for(const [i,name] of [[1,"sgpgi"],[2,"kgmu"]]){
  const btn=document.querySelectorAll("#mockCards .card button")[i];
  btn.disabled=false;btn.textContent="Model practice · 100 MCQs";
  btn.style.background="#04776e";
  btn.onclick=()=>location.href="practice.html?"+name;
- btn.insertAdjacentHTML("afterend","<p>English · No login</p><small>Full set purchases are closed.</small>");
+
 }
 document.querySelectorAll("#mockCards button").forEach(btn => {
     if (
