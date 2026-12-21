@@ -206,7 +206,7 @@ autocomplete="current-password" required>
 <p id="welcome"></p>
 <p id="studentMobile"></p>
 <p>Account Status: Approved</p>
-<section style="padding:16px;background:#edf7fa;border-radius:12px;margin:16px 0"><h3>My Performance</h3><p id="performanceStatus" role="status"></p><div id="performanceStats" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"></div><h4>Account-linked free mock test</h4><select id="performanceExam" style="width:100%;padding:10px"><option value="sgpgi">SGPGI</option><option value="kgmu">KGMU</option><option value="bhu">BHU</option><option value="aiims">AIIMS</option><option value="ot">OT</option><option value="rml">RMLIMS</option></select><button type="button" id="performanceStart">Start 10 free questions</button><form id="performanceQuiz" hidden></form><h4>Test history (latest 100)</h4><div id="performanceHistory"></div></section>
+<section style="padding:16px;background:#edf7fa;border-radius:12px;margin:16px 0"><h3>My Performance</h3><p id="performanceStatus" role="status"></p><div id="performanceStats" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"></div><form id="performanceQuiz" hidden></form><h4>Test history (latest 100)</h4><div id="performanceHistory"></div></section>
 
 <a class="btn" href="index.html#mockseries">
 Explore Mock Tests
@@ -234,13 +234,7 @@ Study Materials
 <button id="closeReader" style="width:auto;margin:0;padding:8px">Close</button></div>
 <iframe sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" title="Private course reader" id="reader" style="border:0;width:100%;height:calc(100% - 85px)"></iframe>
 </dialog>
-<section style="padding:16px;background:#edf7fa;border-radius:12px">
-<h3>AIIMS CRE · Free practice</h3>
-<a class="btn" href="aiims-test.html" target="_blank" rel="noopener">Start 10 MCQs · English / हिन्दी ↗</a>
-<p id="previewScore" role="status"></p>
-<small>Scores are shared by everyone using this browser and are not linked to your account.</small>
-<button type="button" id="clearPreview" hidden>Clear practice scores</button>
-</section>
+
 <div id="aiimsPayment">
 
 <h3>AIIMS CRE Mock Test - 01</h3>
@@ -564,7 +558,7 @@ async function checkAiimsPayment(){
       btn.disabled=false;
       msg.textContent="Secure ₹99 payment via Razorpay.";
     }else{
-      msg.textContent="Full test purchases are currently closed. You can try the free practice set above.";
+      msg.textContent="Payment is currently unavailable.";
     }
   }catch(error){
     if(token===session)msg.textContent="Could not check status. Please try again.";
@@ -747,21 +741,7 @@ window.addEventListener("pagehide",clearReader);
 window.addEventListener("pageshow",e=>{if(e.persisted&&token)checkCourse()});
 </script>
 
-<script>
-(()=>{
- const key='ahca.preview.v1',clear=document.getElementById('clearPreview'),score=document.getElementById('previewScore');
- function show(){
- clear.hidden=true;
- try{
- const data=JSON.parse(localStorage.getItem(key)||'{}');
- clear.hidden=![data.best,data.last].every(Number.isFinite);
- score.textContent=clear.hidden?'No scores saved on this browser.':'Last score '+data.last+'/10 · Best score '+data.best+'/10';
- }catch{score.textContent='Practice scores unavailable in this browser.'}
- }
- clear.onclick=()=>{try{localStorage.removeItem(key);show()}catch{score.textContent='Could not clear the scores.'}};
- window.addEventListener('storage',show);window.addEventListener('focus',show);show();
-})();
-</script>
+
 <script>
 async function refreshPerformance(){
  const session=token, status=el("performanceStatus"), stats=el("performanceStats"), history=el("performanceHistory");
@@ -775,14 +755,6 @@ async function refreshPerformance(){
  status.textContent=results.length?"Results saved to your account.":"No attempts yet.";
  }catch{if(session===token)status.textContent="Results service unavailable. Try again after login.";}
 }
-el("performanceStart").onclick=async()=>{
- const session=token,exam=el("performanceExam").value,f=el("performanceQuiz");f.replaceChildren();f.hidden=true;
- try{const {questions}=await request("/students/preview/"+exam);if(!session||session!==token)return;
- questions.forEach((q,i)=>{const field=document.createElement("fieldset"),legend=document.createElement("legend");legend.textContent=(i+1)+". "+q[0];field.append(legend);q.slice(1).forEach((v,j)=>{const l=document.createElement("label"),a=document.createElement("input");a.type="radio";a.name="q"+i;a.value=j;a.required=true;l.append(a,document.createTextNode(v));field.append(l,document.createElement("br"));});f.append(field);});
- const submit=document.createElement("button");submit.textContent="Submit and save result";f.append(submit);f.hidden=false;
- f.onsubmit=async e=>{e.preventDefault();if(session!==token||submit.disabled)return;submit.disabled=true;try{const answers=questions.map((_,i)=>Number(new FormData(f).get("q"+i)));await request("/students/preview/"+exam,{answers});if(session===token)await refreshPerformance();}catch{if(session===token){submit.disabled=false;el("performanceStatus").textContent="Could not save result. Please retry.";}}};
- }catch{if(session===token)el("performanceStatus").textContent="Could not load test.";}
-};
 </script></body>
 </html>
 
