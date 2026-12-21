@@ -19,7 +19,7 @@ let [x,m,p]=location.hash.slice(1).split('/'),n=+x||1;if(!data[n-1])n=1;sel.valu
 let practice=m==='practice',ans=saved[n]??={};
 $('read').className=practice?'':'active';$('quiz').className=practice?'active':'';
 v.innerHTML='<h2>'+titles[n-1]+'</h2>';
-if(!practice){v.innerHTML+='<p>'+intro[n-1]+'</p>'+data[n-1].map(r=>'<article>'+note(r)+'</article>').join('')+'<button class=green onclick="go(1)">Begin practice</button>';return}
+if(!practice){v.innerHTML+='<p><a href="baott-semester-chapters.html#unit'+n+'">Read semester chapter →</a>'+(n===28?' · <a href="baott-semester-chapters.html#unit29">Surgical internship →</a>':'')+'</p>'+'<p>'+intro[n-1]+'</p>'+data[n-1].map(r=>'<article>'+note(r)+'</article>').join('')+'<button class=green onclick="go(1)">Begin practice</button>';return}
 let b=bank(n),start=(page-1)*10;
 v.innerHTML+='<p>Ten sets of ten. Review the same concepts through definitions, examples, reverse recall and paired clues.</p><nav>'+Array.from({length:10},(_,j)=>'<button class="'+(page===j+1?'active':'')+'" onclick="go('+(j+1)+')">'+(j+1)+'</button>').join('')+'</nav><div id="progress" aria-live="polite"></div>';
 function score(){let keys=Object.keys(ans);$('progress').textContent=keys.filter(i=>ans[i]===b[i].a).length+' correct · '+keys.length+' of 100 attempted'}
