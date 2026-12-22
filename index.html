@@ -858,6 +858,6 @@ const requestedField=new URLSearchParams(location.search).get('field');
 const fieldPicker=document.getElementById('pField');
 if(requestedField && fieldPicker && [...fieldPicker.options].some(option=>option.value===requestedField)){
   fieldPicker.value=requestedField;
-  fieldPicker.dispatchEvent(new Event('change',{bubbles:true}));
+  fieldPicker.dispatchEvent(new Event('input',{bubbles:true}));
 }
 </script>
