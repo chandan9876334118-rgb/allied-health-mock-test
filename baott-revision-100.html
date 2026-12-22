@@ -10,7 +10,7 @@ for(let k=0;k<10;k++){
 let seed=n*7193+i*117+k*373, col=k%4+1,reverse=k>=4&&k<8,pair=k>=8;
 let stem=pair?(k===8?'Which description and example fit ':'Which feature and learning point fit ')+r[0]+'?':reverse?['Which topic matches this description','Which topic is linked to this feature','Which topic best fits this example','Which topic does this learning point address'][col-1]+'? '+r[col]:['Which description best fits ','Which feature is associated with ','Which example best illustrates ','Which learning point applies most directly to '][col-1]+r[0]+'?';
 let option=x=>pair?(k===8?x[1]+' — '+x[3]:x[2]+' — '+x[4]):x[reverse?0:col];
-let a=option(r),others=mix(rows.filter(x=>x!==r),seed).slice(0,3).map(option);
+let a=option(r),others=[...new Set(mix(rows.filter(x=>x!==r),seed).map(option))].filter(answer=>answer!==a).slice(0,3);
 out.push({stem,a,opts:mix([a,...others],seed*313),r})
 }});return mix(out,2341*n)}
 function note(r){return '<h3>'+r[0]+'</h3><p>'+r[1][0].toUpperCase()+r[1].slice(1)+' · '+r[2]+'</p><p><b>Example or clue</b> — '+r[3]+'</p><aside>'+r[4]+'.</aside>'}
@@ -21,7 +21,7 @@ $('read').className=practice?'':'active';$('quiz').className=practice?'active':'
 v.innerHTML='<h2>'+titles[n-1]+'</h2>';
 if(!practice){v.innerHTML+='<p><a href="baott-semester-chapters.html#unit'+({29:16,30:17,31:12}[n]||n)+'">Read semester chapter →</a>'+(n===28?' · <a href="baott-semester-chapters.html#unit29">Surgical internship →</a>':'')+'</p>'+'<p>'+intro[n-1]+'</p>'+data[n-1].map(r=>'<article>'+note(r)+'</article>').join('')+'<button class=green onclick="go(1)">Begin practice</button>';return}
 let b=bank(n),start=(page-1)*10;
-v.innerHTML+='<p>Ten sets of ten. Review the same concepts through definitions, examples, reverse recall and paired clues.</p><nav>'+Array.from({length:10},(_,j)=>'<button class="'+(page===j+1?'active':'')+'" onclick="go('+(j+1)+')">'+(j+1)+'</button>').join('')+'</nav><div id="progress" aria-live="polite"></div>';
+v.innerHTML+='<p>Ten sets of ten for topic revision. The sets test the same core topics through different prompts.</p><nav>'+Array.from({length:10},(_,j)=>'<button class="'+(page===j+1?'active':'')+'" onclick="go('+(j+1)+')">'+(j+1)+'</button>').join('')+'</nav><div id="progress" aria-live="polite"></div>';
 function score(){let keys=Object.keys(ans);$('progress').textContent=keys.filter(i=>ans[i]===b[i].a).length+' correct · '+keys.length+' of 100 attempted'}
 score();
 b.slice(start,start+10).forEach((q,j)=>{
