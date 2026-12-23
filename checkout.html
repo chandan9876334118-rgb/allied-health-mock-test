@@ -5,7 +5,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #0c88
 @media (max-width:480px){main{padding:12px}article{padding:12px}button{min-height:44px}.mock-clock-bar{font-size:16px}}
 </style><main><a href="index.html#mockseries">← Mock Tests</a><h1 id="title"></h1><section id="purchase"><h2>₹99</h2><form id="buy"><label>Full name<input id="name" required minlength="2" maxlength="100" autocomplete="name"></label><label>Mobile number<input id="mobile" required pattern="[6-9][0-9]{9}" inputmode="numeric" autocomplete="tel"></label><button id="pay">Pay ₹99</button></form><button id="check">Check payment / Open test</button><details><summary>Recover purchase</summary><p>Keep your private access code to reopen this test on another device. Do not share it.</p><input id="recovery" aria-label="Private access code"><button id="restore">Restore access</button></details></section><p id="status" role="status"></p><form id="quiz" hidden></form></main><script src="https://checkout.razorpay.com/v1/checkout.js"></script><script src="mock-timer.js"></script><script>
 const names={aiims:"AIIMS CRE",sgpgi:"SGPGI",kgmu:"KGMU",rml:"RMLIMS"},exam=new URLSearchParams(location.search).get("exam"),el=id=>document.getElementById(id),api="https://allied-health-backend.onrender.com/mock/",storage="ahca.guest."+exam;
-if(!Object.hasOwn(names,exam)){location.replace("index.html#mockseries");throw Error("Invalid exam")}
+if(!Object.hasOwn(names,exam)){location.replace("index.html#mockseries")}else{
 el("title").textContent=names[exam]+" Mock Test – Set 01";
 let secret=localStorage.getItem(storage);if(!/^[a-f0-9]{64}$/.test(secret||"")){secret=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,"0")).join("");localStorage.setItem(storage,secret)}
 el("recovery").value=secret;
@@ -16,4 +16,6 @@ async function openTest(){const {questions}=await request("test");el("purchase")
 async function check(){try{const r=await request("access");if(r.paid)await openTest();else status("Payment not yet confirmed. Please check again.")}catch(e){status(e.message)}}
 el("check").onclick=check;el("restore").onclick=()=>{const s=el("recovery").value.trim();if(!/^[a-f0-9]{64}$/.test(s))return status("Invalid access code.");secret=s;localStorage.setItem(storage,s);check()};
 el("buy").onsubmit=async e=>{e.preventDefault();el("pay").disabled=true;try{const name=el("name").value.trim(),mobile=el("mobile").value,r=await request("order",{name,mobile});if(r.paid){await openTest();return}if(!window.Razorpay)throw Error("Checkout could not load.");new Razorpay({key:r.keyId,amount:r.amount,currency:"INR",order_id:r.orderId,name:"Allied Health Care Academy",description:names[exam],prefill:{name,contact:mobile},handler:check,modal:{ondismiss:()=>{el("pay").disabled=false;status("Checkout closed. Check payment before retrying.")}}}).open()}catch(e){status(e.message)}finally{el("pay").disabled=false}};
+
+}
 </script></html>
