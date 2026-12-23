@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chandan9876334118-rgb.github.io/allied-health-mock-test/sitemap.xml
