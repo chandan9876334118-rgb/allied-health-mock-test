@@ -218,21 +218,21 @@ Study Materials
 
 <section style="margin:20px 0;border-top:1px solid #bfdbec;border-bottom:1px solid #bfdbec;padding-bottom:18px">
 <h2>My courses</h2>
-<a href="anatomy.html" target="_blank" rel="noopener">Free Anatomy demo</a>
-<label for="coursePicker">Full course · ₹399 each</label>
+
+<label for="coursePicker">Theory notes · ₹399 each</label>
 <select id="coursePicker" style="width:100%;padding:12px;font-size:16px;border-radius:8px"></select>
 <p id="courseMsg" role="status"></p>
 <button type="button" hidden id="courseBuy">Buy selected course · ₹399</button>
-<button type="button" hidden id="readCourse">Open course</button>
+<fieldset hidden id="courseLock" style="margin:15px 0;padding:12px;min-width:0;border:1px solid #548b89;border-radius:10px"><legend>Course password</legend><label><span id="coursePrompt"></span><input type="password" autocomplete="off" maxlength="128" id="coursePass"></label><label id="courseRepeat">Repeat password<input type="password" autocomplete="new-password" maxlength="128" id="courseConfirm"></label></fieldset><button type="button" hidden id="readCourse">Open course</button>
 <button type="button" id="courseRefresh" style="background:#116b61">Check course payment</button>
 </section>
 <dialog id="readerDialog" style="width:min(1060px,98vw);height:96dvh;border:0;border-radius:12px;padding:5px">
 <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:5px">
-<b id="readerTitle" style="margin-right:auto"></b>
+<b id="readerTitle" style="margin-right:auto;max-width:100%;font-size:14px"></b>
 <button id="lessons" style="width:auto;margin:0;padding:8px">Lessons</button>
 <button id="revision" style="width:auto;margin:0;padding:8px">Sem 1–8</button>
 <button id="closeReader" style="width:auto;margin:0;padding:8px">Close</button></div>
-<iframe sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" title="Private course reader" id="reader" style="border:0;width:100%;height:calc(100% - 85px)"></iframe>
+<iframe sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" title="Private course reader" id="reader" style="border:0;width:100%;height:calc(100% - 110px)"></iframe>
 </dialog>
 
 <div id="aiimsPayment">
@@ -245,7 +245,7 @@ Study Materials
 
 <h2 style="color:green;">₹99</h2>
 
-<button type="button" id="aiimsBuy" disabled>
+<fieldset hidden id="testLock" style="margin:15px 0;padding:12px;min-width:0;border:1px solid #548b89;border-radius:10px"><legend>Mock test password</legend><label><span id="testPrompt"></span><input type="password" autocomplete="off" maxlength="128" id="testPass"></label><label id="testRepeat">Repeat password<input type="password" autocomplete="new-password" maxlength="128" id="testConfirm"></label></fieldset><button type="button" id="aiimsBuy" disabled>
 Buy Full Mock Test - ₹99
 </button>
 
@@ -520,7 +520,7 @@ el("logout").addEventListener("click",()=>{
   el("welcome").textContent = "";
   el("studentMobile").textContent = "";
 
-  el("aiimsBuy").disabled = true;
+  setLock("test");el("aiimsBuy").disabled = true;
 
   el("aiimsBuy").textContent =
     "Buy Full Mock Test - ₹99";
@@ -544,7 +544,7 @@ async function checkAiimsPayment(){
   try{
     const data=await request("/students/aiims/access");
     if(token!==session)return;
-    if(data.purchased===true){
+    if(data.purchased===true){setLock("test",data);
       btn.textContent="Start Mock Test";
       btn.disabled=false;
       msg.textContent="Payment verified. Your full test is available.";
@@ -567,16 +567,16 @@ async function checkAiimsPayment(){
 el("aiimsRefresh").addEventListener("click",checkAiimsPayment);
 async function openPaidTest(session){
   const response=await fetch(API+"/students/aiims/test",{
-    headers:{Authorization:"Bearer "+session},
+    method:"POST",body:JSON.stringify(credentials("test")),headers:{"Content-Type":"application/json",Authorization:"Bearer "+session},
     cache:"no-store"
   });
-  if(!response.ok || token!==session)throw new Error("Test access could not be verified.");
+  if(!response.ok || token!==session)throw new Error("Check your test password and refresh payment status.");
   if(!(response.headers.get("Content-Type")||"").startsWith("text/html"))
     throw new Error("Test unavailable.");
   const html=await response.text();
   if(token!==session)return;
   const url=URL.createObjectURL(new Blob([html],{type:"text/html;charset=UTF-8"}));
-  location.assign(url);
+  setLock("test",{});location.assign(url);
 }
 el("aiimsBuy").addEventListener("click",async()=>{
   if(!token || el("aiimsBuy").disabled)return;
@@ -588,7 +588,7 @@ el("aiimsBuy").addEventListener("click",async()=>{
   try{
     const access=await request("/students/aiims/access");
     if(token!==session)throw new Error("Session changed");
-    if(access.purchased===true){
+    if(access.purchased===true){if(el("testLock").hidden){await checkAiimsPayment();return}
       msg.textContent="Opening your mock test...";
       await openPaidTest(session);
       return;
@@ -597,7 +597,7 @@ el("aiimsBuy").addEventListener("click",async()=>{
       throw new Error("Payment not available or pending. Check status.");
     const order=await request("/students/aiims/order",{});
     if(order.purchased===true){
-      await openPaidTest(session);
+      await checkAiimsPayment();
       return;
     }
     if(token!==session || typeof order.keyId!=="string" ||
@@ -657,19 +657,33 @@ el("aiimsBuy").addEventListener("click",async()=>{
 initialize();
 
 
-const catalog={"anatomy": "Human Anatomy", "physiology": "Human Physiology", "ot": "Operation Theatre Technology", "anaesthesia": "Anaesthesia Technology", "instruments": "Surgical Instruments", "infection": "Infection Control", "baott": "BAOTT Semester Notes (1–8)"};
+const catalog={"anatomy":"Human Anatomy","physiology":"Human Physiology","ot":"Operation Theatre Technology","anaesthesia":"Anaesthesia Technology","instruments":"Surgical Instruments","infection":"Infection Control","baott":"Bachelor in Anaesthesia & Operation Theatre Technology","daott":"Diploma in Anaesthesia & Operation Theatre Technology","dpt":"Diploma in Physiotherapy","bpt":"Bachelor of Physiotherapy","dmlt":"Diploma in Medical Laboratory Technology","bmls":"Bachelor of Medical Laboratory Science","dmrit":"Diploma in Medical Radiology and Imaging Technology","bmrit":"Bachelor in Medical Radiology and Imaging Technology","programme-8":"Diploma in Radiotherapy Technology","programme-9":"Bachelor of Radiation Therapy Technology","programme-10":"B.Sc. in Nuclear Medicine Technology","programme-11":"Post-M.Sc. Diploma in Medical / Radiological Physics","programme-12":"Diploma in Dialysis Technology","programme-13":"Bachelor of Dialysis Therapy Technology","programme-14":"Bachelor of Respiratory Technology","programme-15":"Bachelor of Emergency Medical Technology (Paramedic)","programme-16":"Bachelor of Occupational Therapy","programme-17":"Diploma in Ophthalmic Assistant","programme-18":"Bachelor of Optometry","programme-19":"Bachelor of Nutrition and Dietetics","programme-20":"Bachelor in Psychology (Applied Psychology & Behavioural Health)","programme-21":"Bachelor in Medical and Psychiatric Social Work","programme-22":"Diploma in Health Information Management","programme-23":"B.Sc. in Health Information Management","programme-24":"Bachelor of Physician Associate Studies","programme-25":"Diploma in Medical Equipment Technology","programme-26":"Master in Anaesthesia & Operation Theatre Technology","programme-27":"PhD in Anaesthesia & Operation Theatre Technology","programme-28":"Master of Physiotherapy","programme-29":"PhD in Physiotherapy","programme-30":"Clinical Fellowship in Physiotherapy","programme-31":"Master of Medical Laboratory Science","programme-32":"Master in Medical Radiology and Imaging Technology","programme-33":"PhD in Medical Radiology and Imaging Technology","programme-34":"Master of Radiation Therapy Technology","programme-35":"M.Sc. in Nuclear Medicine Technology","programme-36":"Nuclear Medicine Technology Residency / Internship","programme-37":"PhD in Nuclear Medicine Technology","programme-38":"M.Sc. in Medical Physics","programme-39":"Advanced Master’s in Radiological / Medical Physics","programme-40":"Medical Physics Residency","programme-41":"PhD in Medical Physics","programme-42":"Master of Dialysis Therapy","programme-43":"PhD in Dialysis Therapy","programme-44":"Master of Respiratory Technology","programme-45":"PhD in Respiratory Technology","programme-46":"Master of Advanced Care Paramedic","programme-47":"Burn Care Technologist","programme-48":"PhD in Trauma and Burn Care","programme-49":"Master of Occupational Therapy","programme-50":"PhD in Occupational Therapy","programme-51":"Master of Optometry","programme-52":"PhD in Optometry","programme-53":"Master of Nutrition and Dietetics","programme-54":"PhD in Nutrition and Dietetics","programme-55":"Master in Medical Social Work","programme-56":"Master in Psychiatric Social Work","programme-57":"PhD in Medical / Psychiatric Social Work","programme-58":"M.Sc. in Health Information Management","programme-59":"PhD in Health Information Management","programme-60":"Master of Physician Associate Studies","programme-61":"PhD in Physician Associate Studies","programme-62":"B.Sc. in Perfusion Technology","programme-63":"Diploma in Emergency Medical and Trauma Care Technology","programme-64":"Undergraduate Programme in Biomedical Engineering","nursing":"B.Sc. Nursing","cpet":"CPET 2027 preparation","cnet":"CNET 2027 preparation","ncahp":"NCAHP preparation"},scope={"anatomy":"Subject notes and revision","physiology":"Subject notes and revision","ot":"Subject notes and revision","anaesthesia":"Subject notes and revision","instruments":"Subject notes and revision","infection":"Subject notes and revision","baott":"Semesters 1–8 · 29 chapters","daott":"Semester notes and cases","dpt":"Related topics only · 2 selected topics and case practice","bpt":"5 selected topics and case practice","dmlt":"Semester notes and cases","bmls":"Semester notes and cases","dmrit":"Semester notes and cases","bmrit":"Semester notes and cases","programme-8":"5 selected topics and case practice","programme-9":"7 selected topics and case practice","programme-10":"7 selected topics and case practice","programme-11":"2 selected topics and case practice","programme-12":"5 selected topics and case practice","programme-13":"7 selected topics and case practice","programme-14":"7 selected topics and case practice","programme-15":"7 selected topics and case practice","programme-16":"5 selected topics and case practice","programme-17":"4 selected topics and case practice","programme-18":"9 selected topics and case practice","programme-19":"8 selected topics and case practice","programme-20":"8 selected topics and case practice","programme-21":"8 selected topics and case practice","programme-22":"5 selected topics and case practice","programme-23":"7 selected topics and case practice","programme-24":"7 selected topics and case practice","programme-25":"5 selected topics and case practice","programme-26":"4 selected topics and case practice","programme-27":"2 selected topics and case practice","programme-28":"2 selected topics and case practice","programme-29":"2 selected topics and case practice","programme-30":"2 selected topics and case practice","programme-31":"4 selected topics and case practice","programme-32":"4 selected topics and case practice","programme-33":"2 selected topics and case practice","programme-34":"4 selected topics and case practice","programme-35":"4 selected topics and case practice","programme-36":"2 selected topics and case practice","programme-37":"2 selected topics and case practice","programme-38":"5 selected topics and case practice","programme-39":"3 selected topics and case practice","programme-40":"2 selected topics and case practice","programme-41":"2 selected topics and case practice","programme-42":"4 selected topics and case practice","programme-43":"2 selected topics and case practice","programme-44":"4 selected topics and case practice","programme-45":"2 selected topics and case practice","programme-46":"4 selected topics and case practice","programme-47":"Related topics only · 2 selected topics and case practice","programme-48":"Related topics only · 2 selected topics and case practice","programme-49":"2 selected topics and case practice","programme-50":"2 selected topics and case practice","programme-51":"4 selected topics and case practice","programme-52":"2 selected topics and case practice","programme-53":"4 selected topics and case practice","programme-54":"2 selected topics and case practice","programme-55":"4 selected topics and case practice","programme-56":"2 selected topics and case practice","programme-57":"2 selected topics and case practice","programme-58":"4 selected topics and case practice","programme-59":"2 selected topics and case practice","programme-60":"4 selected topics and case practice","programme-61":"2 selected topics and case practice","programme-62":"Draft outline · 7 selected topics and case practice","programme-63":"Draft outline · 5 selected topics and case practice","programme-64":"Draft outline · 8 selected topics and case practice","nursing":"Semester notes and cases","cpet":"Provisional exam revision","cnet":"Provisional exam revision","ncahp":"Provisional exam revision"};
+function setLock(id,state){
+ el(id+"Lock").hidden=!state;
+ el(id+"Pass").value=el(id+"Confirm").value="";
+ el(id+"Prompt").textContent=state?.needsPassword?"Create a separate password (10–128 characters). Save it securely.":"Enter your password for this purchase";
+ el(id+"Repeat").hidden=!state?.needsPassword;
+}
+function credentials(id){
+ const passphrase=el(id+"Pass").value;
+ if(passphrase.trim().length<10)throw Error("Enter at least 10 characters.");
+ if(el(id+"Repeat").hidden)return {passphrase};
+ const confirm=el(id+"Confirm").value;
+ if(confirm!==passphrase)throw Error("Passwords do not match.");
+ return {passphrase,confirm};
+}
 const chosen=new URLSearchParams(location.search).get("course");
 const picker=el("coursePicker");
 for(const [id,name] of Object.entries(catalog)) picker.add(new Option(name,id));
 if(Object.hasOwn(catalog,chosen)){
  picker.value=chosen;
  el("courseIntro").hidden=false;
- el("courseIntro").textContent=catalog[chosen]+" · ₹399 — Sign in to check access or purchase this course.";
+ el("courseIntro").textContent=catalog[chosen]+" · "+scope[chosen]+" · ₹399 — Sign in to check access or purchase this course.";
 }
 let courseSession=0;
 const cmsg=el("courseMsg"),buy=el("courseBuy"),openReader=el("readCourse");
 function clearReader(){
- courseSession++;
+ courseSession++;setLock("course");
  el("reader").removeAttribute("srcdoc");
  el("readerDialog").close();
  el("revision").onclick=null;
@@ -685,14 +699,14 @@ async function checkCourse(){
  try{
   const state=await request("/students/courses/"+picker.value+"/access");
   if(current!==courseSession)return;
-  if(state.purchased){
+  if(state.purchased){setLock("course",state);
    openReader.hidden=false;
    cmsg.textContent="Purchased · Access confirmed.";
   }else if(state.pending){
    cmsg.textContent="Payment pending. Check status before paying again.";
   }else if(state.liveEnabled && state.mode==="live" && window.Razorpay){
    buy.hidden=false;
-   cmsg.textContent="₹399 for "+catalog[picker.value]+" only.";
+   cmsg.textContent=scope[picker.value]+" · ₹399 for "+catalog[picker.value]+" only.";
   }else cmsg.textContent="₹399 · Enrolment is not open yet. No payment will be taken.";
  }catch{
   if(current===courseSession)cmsg.textContent="Access check unavailable. Please retry before paying.";
@@ -706,10 +720,10 @@ el("courseRefresh").onclick=checkCourse;
 openReader.onclick=async()=>{
  const current=courseSession;
  try{
-  const data=await request("/students/courses/"+picker.value+"/read");
+  const data=await request("/students/courses/"+picker.value+"/read",credentials("course"));
   if(current!==courseSession||!token)return;
   if(!data.success||!data.html)throw Error();
-  el("readerTitle").textContent=catalog[picker.value];
+  setLock("course",{});el("readerTitle").textContent=catalog[picker.value];
   el("revision").hidden=el("lessons").hidden=!data.revision;
   el("revision").onclick=()=>el("reader").srcdoc=data.revision;
   const reader=el("reader");
@@ -733,8 +747,9 @@ openReader.onclick=async()=>{
   el("lessons").onclick=()=>reader.srcdoc=data.html;
   el("lessons").click();
   el("readerDialog").showModal();
- }catch{if(current===courseSession)cmsg.textContent="Unable to open. Check access again."}
+ }catch(e){if(current===courseSession)cmsg.textContent=e.message||"Check payment and password."}
 };
+el("readerDialog").onclose=()=>{el("reader").removeAttribute("srcdoc");el("revision").onclick=el("lessons").onclick=null;};
 el("closeReader").onclick=()=>el("readerDialog").close();
 el("readerDialog").onclose=()=>{el("reader").onload=null;el("reader").removeAttribute("srcdoc");el("lessons").onclick=el("revision").onclick=null;};
 buy.onclick=async()=>{
@@ -749,7 +764,7 @@ buy.onclick=async()=>{
   if(order.purchased){unlock();return checkCourse()}
   if(order.amount!==39900||order.currency!=="INR"||!order.keyId?.startsWith("rzp_live_")||!order.orderId?.startsWith("order_"))throw Error();
   const checkout=new Razorpay({key:order.keyId,amount:39900,currency:"INR",order_id:order.orderId,
-    name:"Allied Health Care Academy",description:catalog[id]+" · Full course",
+    name:"Allied Health Care Academy",description:catalog[id]+" · Theory notes",
     modal:{ondismiss:pending},handler:async p=>{
      if(current!==courseSession||p.razorpay_order_id!==order.orderId){pending();return}
      cmsg.textContent="Verifying your payment…";
@@ -772,7 +787,7 @@ async function refreshPerformance(){
  const total=results.reduce((n,r)=>n+r.total,0),correct=results.reduce((n,r)=>n+r.correct,0);
  for(const [label,value] of [["Recent attempts",results.length],["Latest score",results.length?results[0].correct+"/"+results[0].total:"—"],["Best score",results.length?Math.max(...results.map(r=>Math.round(100*r.correct/r.total)))+"%":"—"],["Accuracy",total?Math.round(100*correct/total)+"%":"—"]]){
  const p=document.createElement("p");p.textContent=label+": "+value;stats.append(p);}
- for(const r of results){const d=document.createElement("details"),t=document.createElement("summary");t.textContent=r.exam.toUpperCase()+" · "+r.correct+"/"+r.total+" · "+new Date(r.created_at).toLocaleDateString();d.append(t);for(const q of r.review){const p=document.createElement("p");p.textContent=q.question+" — Correct: "+q.answer+". "+q.explanation;d.append(p);}history.append(d);}
+ for(const r of results){const d=document.createElement("details"),t=document.createElement("summary");t.textContent=r.exam.toUpperCase()+" · "+r.correct+"/"+r.total+" · "+new Date(r.created_at).toLocaleDateString();d.append(t);for(const q of r.review||[]){const p=document.createElement("p");p.textContent=q.question+" — Correct: "+q.answer+". "+q.explanation;d.append(p);}history.append(d);}
  status.textContent=results.length?"Results saved to your account.":"No attempts yet.";
  }catch{if(session===token)status.textContent="Results service unavailable. Try again after login.";}
 }
