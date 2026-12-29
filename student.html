@@ -657,7 +657,7 @@ el("aiimsBuy").addEventListener("click",async()=>{
 initialize();
 
 
-const catalog={"anatomy": "Human Anatomy", "physiology": "Human Physiology", "ot": "Operation Theatre Technology", "anaesthesia": "Anaesthesia Technology", "instruments": "Surgical Instruments", "infection": "Infection Control"};
+const catalog={"anatomy": "Human Anatomy", "physiology": "Human Physiology", "ot": "Operation Theatre Technology", "anaesthesia": "Anaesthesia Technology", "instruments": "Surgical Instruments", "infection": "Infection Control", "baott": "BAOTT Semester Notes (1–8)"};
 const chosen=new URLSearchParams(location.search).get("course");
 const picker=el("coursePicker");
 for(const [id,name] of Object.entries(catalog)) picker.add(new Option(name,id));
@@ -698,7 +698,10 @@ async function checkCourse(){
   if(current===courseSession)cmsg.textContent="Access check unavailable. Please retry before paying.";
  }
 }
-picker.onchange=checkCourse;
+picker.onchange=()=>{
+ el("courseIntro").hidden=picker.value!==chosen;
+ checkCourse();
+};
 el("courseRefresh").onclick=checkCourse;
 openReader.onclick=async()=>{
  const current=courseSession;
@@ -709,13 +712,31 @@ openReader.onclick=async()=>{
   el("readerTitle").textContent=catalog[picker.value];
   el("revision").hidden=el("lessons").hidden=!data.revision;
   el("revision").onclick=()=>el("reader").srcdoc=data.revision;
-  el("lessons").onclick=()=>el("reader").srcdoc=data.html;
+  const reader=el("reader");
+  reader.onload=()=>{
+   if(current!==courseSession || picker.value!=="baott" || !reader.hasAttribute("srcdoc"))return;
+   const doc=reader.contentDocument;
+   if(!doc)return;
+   function showSection(hash){
+    if(!/^#(sem[1-8]|unit[1-9][0-9]?)$/.test(hash))return;
+    const dest=doc.getElementById(hash.slice(1));
+    if(!dest)return;
+    const chapter=dest.matches("details") ? dest : dest.querySelector("details");
+    if(chapter)chapter.open=true;
+    dest.scrollIntoView();
+   }
+   doc.querySelectorAll('nav a[href^="#sem"]').forEach(link=>{
+    link.onclick=e=>{e.preventDefault();showSection(link.getAttribute("href"))};
+   });
+   if(chosen==="baott")showSection(location.hash);
+  };
+  el("lessons").onclick=()=>reader.srcdoc=data.html;
   el("lessons").click();
   el("readerDialog").showModal();
  }catch{if(current===courseSession)cmsg.textContent="Unable to open. Check access again."}
 };
 el("closeReader").onclick=()=>el("readerDialog").close();
-el("readerDialog").onclose=()=>el("reader").removeAttribute("srcdoc");
+el("readerDialog").onclose=()=>{el("reader").onload=null;el("reader").removeAttribute("srcdoc");el("lessons").onclick=el("revision").onclick=null;};
 buy.onclick=async()=>{
  if(!token||buy.hidden||buy.disabled)return;
  const id=picker.value,current=courseSession,path="/students/courses/"+id;
