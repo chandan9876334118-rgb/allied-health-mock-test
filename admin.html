@@ -64,6 +64,15 @@ button:disabled{
   opacity:.5;
   cursor:not-allowed;
 }
+.payment-table{overflow-x:auto;margin:12px 0;border:1px solid #cbd5e1;border-radius:8px}
+.payment-table table{width:100%;border-collapse:collapse;min-width:620px;font-size:14px;text-align:left}
+.payment-table th,.payment-table td{border-bottom:1px solid #e2e8f0;padding:9px;vertical-align:top;overflow-wrap:anywhere}
+.payment-table th{background:#eaf2fa}
+.payment-table button{width:auto;margin:0;padding:8px 12px;font-size:14px}
+.payment-actions{display:flex;gap:8px;flex-wrap:wrap}
+.payment-actions button{flex:1 1 180px;margin:0}
+.payment-note{font-size:14px;line-height:1.5;color:#43596e}
+#paymentStatus{font-size:14px;font-weight:bold;overflow-wrap:anywhere}
 #status{
   text-align:center;
   font-weight:bold;
@@ -119,7 +128,15 @@ before approving the student.
 Approve Student
 </button>
 
-</form></section>
+</form>
+<section aria-labelledby="paymentHeading">
+<h2 id="paymentHeading">Payment verification</h2>
+<p class="payment-note">Read-only verification of existing student and guest orders. The academy ledger is not proof of Razorpay capture. A provider check does not create a payment, refund an order, or grant access.</p>
+<div class="payment-actions"><button type="button" id="loadPayments">Load / refresh orders</button><button type="button" id="verifyAll" disabled>Verify loaded orders</button></div>
+<p id="paymentStatus" role="status" aria-live="polite">Load the existing orders to begin.</p>
+<div class="payment-table" id="paymentTable" hidden><table><thead><tr><th scope="col">Order / product</th><th scope="col">Amount / mode</th><th scope="col">Academy ledger</th><th scope="col">Razorpay status</th><th scope="col">Check</th></tr></thead><tbody id="paymentRows"></tbody></table></div>
+<p class="payment-note">The ledger returns up to 100 student orders and 100 guest orders. Provider checks require the matching Razorpay mode and do not establish whether a student can unlock the course.</p>
+</section></section>
 
 <p id="status" role="status" aria-live="polite"></p>
 
@@ -132,12 +149,56 @@ Allied Health Care Academy &copy; 2026
 
 <script>
 const el=id=>document.getElementById(id);let token="",students=[],generation=0;
+let payments=[],paymentEpoch=0,paymentBusy=false;
 async function api(path,body){const r=await fetch("https://allied-health-backend.onrender.com/students/admin/"+path,{method:body?"POST":"GET",cache:"no-store",headers:{Authorization:"Bearer "+token,...(body?{"Content-Type":"application/json"}:{})},...(body?{body:JSON.stringify(body)}:{})});if(!r.ok)throw Error(r.status===401?"Invalid admin token (401)":r.status===503?"Registration or database unavailable (503)":"Server response: "+r.status);return r.json();}
 function render(){const q=el("search").value.toLowerCase();el("students").replaceChildren();el("counts").textContent="Latest "+students.length+" accounts · "+students.filter(s=>s.approved_at).length+" approved · "+students.filter(s=>!s.approved_at).length+" pending";for(const s of students.filter(s=>(s.full_name+" "+s.mobile).toLowerCase().includes(q))){const li=document.createElement("li");li.textContent=s.full_name+" · "+s.mobile+" · "+(s.approved_at?"Approved":"Pending");el("students").append(li);}}
 async function load(){const g=generation,d=await api("dashboard");if(g!==generation)return;students=d.students;render();el("panel").hidden=false;el("loginForm").hidden=true;}
-function logout(){generation++;token="";students=[];el("students").replaceChildren();el("counts").textContent="";el("search").value="";el("panel").hidden=true;el("loginForm").hidden=false;el("loginForm").reset();el("approvalForm").reset();}
+function logout(){generation++;token="";students=[];resetPayments();el("students").replaceChildren();el("counts").textContent="";el("search").value="";el("panel").hidden=true;el("loginForm").hidden=false;el("loginForm").reset();el("approvalForm").reset();}
 el("loginForm").onsubmit=async e=>{e.preventDefault();generation++;token=el("adminToken").value;el("adminToken").value="";try{await load();el("status").textContent="Signed in";}catch(error){logout();el("status").textContent=error.message;}};
 el("logout").onclick=()=>{logout();el("status").textContent="Signed out";};el("search").oninput=render;
+function resetPayments(){paymentEpoch++;payments=[];paymentBusy=false;el("paymentRows").replaceChildren();el("paymentTable").hidden=true;el("loadPayments").disabled=false;el("verifyAll").disabled=true;el("paymentStatus").textContent="Load the existing orders to begin.";}
+function paymentControls(){el("loadPayments").disabled=paymentBusy;el("verifyAll").disabled=paymentBusy||!payments.length;}
+function renderPayments(){
+ const body=el("paymentRows");body.replaceChildren();
+ for(const item of payments){
+  const tr=document.createElement("tr");const fields=[item.order_id+" · "+item.product_id+" · "+item.kind,Number.isSafeInteger(item.amount)?"₹"+(item.amount/100).toFixed(2)+" · "+item.mode:"Unknown amount · "+item.mode,item.recorded,item.provider||"Not checked"];
+  for(const value of fields){const td=document.createElement("td");td.textContent=String(value);tr.append(td);}
+  const td=document.createElement("td"),button=document.createElement("button");button.type="button";button.textContent="Verify";button.disabled=paymentBusy;button.onclick=()=>checkPayments([item]);td.append(button);tr.append(td);body.append(tr);
+ }
+ el("paymentTable").hidden=!payments.length;paymentControls();
+}
+el("loadPayments").onclick=async()=>{
+ const g=generation,epoch=++paymentEpoch;payments=[];paymentBusy=true;renderPayments();el("paymentStatus").textContent="Loading existing orders…";
+ try{
+  const d=await api("payments");if(g!==generation||epoch!==paymentEpoch)return;
+  if(!Array.isArray(d.payments))throw Error("Unexpected order response");
+  payments=d.payments.filter(x=>x&&typeof x.order_id==="string"&&/^order_[A-Za-z0-9]{1,80}$/.test(x.order_id)).map(x=>({...x,provider:"Not checked",captured:null}));
+  el("paymentStatus").textContent=payments.length+" order(s) loaded. No provider status has been checked.";
+ }catch(e){if(g!==generation||epoch!==paymentEpoch)return;el("paymentStatus").textContent="Order lookup failed: "+e.message;}
+ finally{if(g===generation&&epoch===paymentEpoch){paymentBusy=false;renderPayments();}}
+};
+async function checkPayments(items){
+ if(paymentBusy||!items.length)return;
+ const g=generation,epoch=++paymentEpoch;paymentBusy=true;renderPayments();let complete=0,errors=0;
+ for(const item of items){
+  if(g!==generation||epoch!==paymentEpoch)return;
+  el("paymentStatus").textContent="Checking order "+(complete+1)+" of "+items.length+"…";
+  try{
+   const d=await api("payment-status",{orderId:item.order_id});
+   if(g!==generation||epoch!==paymentEpoch)return;
+   if(d.orderId!==item.order_id||typeof d.status!=="string"||typeof d.captured!=="boolean")throw Error("Unexpected provider response");
+   item.captured=d.captured;item.provider=d.status+(d.checkedAt?" · "+new Date(d.checkedAt).toLocaleString():"");
+  }catch(e){
+   if(g!==generation||epoch!==paymentEpoch)return;
+   errors++;item.captured=null;item.provider="Unable to verify: "+e.message;
+  }
+  complete++;renderPayments();
+ }
+ paymentBusy=false;renderPayments();
+ const captured=items.filter(x=>x.captured===true).length;
+ el("paymentStatus").textContent="Checked "+(complete-errors)+" of "+items.length+" · "+captured+" captured and not refunded · "+(complete-errors-captured)+" not confirmed captured · "+errors+" unable to verify. No payment created.";
+}
+el("verifyAll").onclick=()=>checkPayments(payments.slice());
 el("approvalForm").onsubmit=async e=>{e.preventDefault();const g=generation,mobile=el("mobile").value,code=el("code").value;if(!confirm("Confirm WhatsApp sender and approve "+mobile+"?"))return;el("approveButton").disabled=true;try{const d=await api("approve",{mobile,code});if(g!==generation)return;await load();if(g!==generation)return;el("status").textContent=d.success?"Student approved":"No matching pending student";el("approvalForm").reset();}catch{if(g===generation)el("status").textContent="Approval or refresh failed. Check student status before retrying.";}finally{el("approveButton").disabled=false;}};
 </script>
 </body>
